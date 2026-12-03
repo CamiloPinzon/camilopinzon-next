@@ -5,6 +5,10 @@ anterior. Las reglas de uso están en `SKILL.md`, en "Lista mensual de artículo
 
 Formato: `AAAA-MM-DD | slug | temas o hechos cubiertos | estado`
 
+## 2026-12
+
+- 2026-12-02 | search-console-ai-clicks-ctr | Google Search Central (1 dic): clics y CTR en los informes de IA generativa de Search Console (Search y Discover), grupos de búsquedas con cuota de impresiones en Insights (despliegue gradual), informes de IA para propiedades de plataforma (YouTube, Instagram, TikTok, X), grupos de propiedades (despliegue gradual); guía "How to be heard within the AI search conversation" (contenido propio, búsquedas multimodales 1 de cada 5 en AI Mode, participación auténtica, mismos sistemas de ranking) | Publicado en blog con `--skip-linkedin`; newsletter sin envíos (0 suscriptores activos). LinkedIn lo publica Camilo a mano. No cubre: Favoritos (Preferred Sources + Follows), perfil de Search ni Connected Apps de la misma guía.
+
 ## 2026-11
 
 - 2026-11-03 | nextjs-security-updates-october-november-2026 | Next.js: avisos de seguridad del 14 de octubre (16.4.1 y 15.5.28) y parche de seguridad de noviembre | Publicado. El 2026-11-06 Camilo dio el parche de noviembre por hecho: no proponerlo de nuevo.
