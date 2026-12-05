@@ -1,0 +1,62 @@
+{
+  "slug": "nextjs-december-2026-security-release",
+  "tag": "Next.js",
+  "readTime": "4 min",
+  "publishedAt": "2026-12-05",
+  "source": {
+    "name": "Next.js Blog",
+    "url": "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "Next.js publicará el 15 de diciembre un parche con ocho fallos de seguridad de gravedad alta, y solo llegará a la versión 16.5. Si tu sitio está en la 16.4 o en una anterior, conviene actualizarlo ya y no el mismo día del parche. Explicamos qué pasó y qué pedirle a tu equipo."
+  },
+  "translations": {
+    "en": {
+      "title": "Next.js will fix 10 security flaws on December 15: why your site should move to 16.5 first",
+      "excerpt": "On December 15, Next.js will release a patch for eight high-severity security flaws. It only ships for version 16.5, released on December 2, so if your site runs an older version it's worth upgrading before then.",
+      "coverImageAlt": "Next.js 16.4 with an arrow to 16.5, and ten squares for the flaws fixed in the December 15 patch",
+      "faqs": [
+        {
+          "question": "Is my site at risk right now?",
+          "answer": "We don't know yet which versions are vulnerable: Next.js will publish that on December 15. What we do know is that the patch only ships for 16.5, so it's worth being on that version before then."
+        },
+        {
+          "question": "Why can't I just wait until the 15th and upgrade that day?",
+          "answer": "You can, but if you're on 16.4 or older you'll have to make two jumps at once that day: move to 16.5 and apply the patch. Version 16.5 brings changes that deserve calm testing, not a rush right after the flaws go public."
+        },
+        {
+          "question": "Could my site break when moving to 16.5?",
+          "answer": "It's unlikely, but a release with new features changes more than a patch does. That's why Next.js gave two weeks of notice. Your team should test it before going live."
+        },
+        {
+          "question": "Will there be a patch for older versions, like 15?",
+          "answer": "The announcement doesn't say. It only says the patch will be on 16.5. We'll know on December 15, when the full advisories are published."
+        }
+      ]
+    },
+    "es": {
+      "title": "Next.js corregirá 10 fallos de seguridad el 15 de diciembre: por qué tu sitio debe pasar antes a la 16.5",
+      "excerpt": "El 15 de diciembre Next.js publicará un parche con ocho fallos de seguridad de gravedad alta. Solo llegará a la versión 16.5, que salió el 2 de diciembre, así que si tu sitio está en una versión anterior conviene actualizarlo antes de esa fecha.",
+      "coverImageAlt": "Next.js 16.4 con una flecha hacia la 16.5 y diez cuadros por los fallos que corrige el parche del 15 de diciembre",
+      "faqs": [
+        {
+          "question": "¿Mi sitio está en peligro ahora mismo?",
+          "answer": "Todavía no se sabe qué versiones son vulnerables: Next.js lo publicará el 15 de diciembre. Lo que sí se sabe es que el parche solo llegará a la 16.5, así que conviene estar en esa versión antes de esa fecha."
+        },
+        {
+          "question": "¿Por qué no puedo esperar al 15 y actualizar ese día?",
+          "answer": "Puedes, pero si estás en la 16.4 o antes, ese día tendrás que hacer dos saltos a la vez: pasar a la 16.5 y aplicar el parche. La 16.5 trae cambios que conviene probar con calma, y no con prisa justo después de que los fallos se hagan públicos."
+        },
+        {
+          "question": "¿Puede dejar de funcionar mi sitio al pasar a la 16.5?",
+          "answer": "Es poco probable, pero una versión con funciones nuevas cambia más cosas que un parche. Por eso Next.js dio dos semanas de aviso. Tu equipo debe probarla antes de publicarla."
+        },
+        {
+          "question": "¿Hay parche para versiones más antiguas, como la 15?",
+          "answer": "El anuncio no lo dice. Solo dice que el parche estará en la 16.5. Lo sabremos el 15 de diciembre, cuando se publiquen los avisos completos."
+        }
+      ]
+    }
+  }
+}

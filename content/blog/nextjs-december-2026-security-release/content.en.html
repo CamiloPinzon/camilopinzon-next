@@ -1,0 +1,28 @@
+<h2>What happened</h2>
+<p>On December 1, 2026, the Next.js team announced on its blog a security release scheduled for Tuesday, December 15. It will fix ten flaws in Next.js: eight rated high severity, one medium and one low. The same day, a medium-severity flaw in Vercel's Next.js integration will also be fixed. Vercel is the platform where many of these sites are hosted.</p>
+<p>There's one detail in the notice that matters: the fix will ship for version 16.5, which Next.js released the next day, December 2. That's why the team gave two weeks of notice instead of the usual one.</p>
+
+<h2>What it means</h2>
+<p>Next.js is the tool many websites and web apps are built with. If your site were a building, Next.js would be the foundation: you don't see it, but everything rests on it.</p>
+<p>A security patch is usually a small change, like swapping a lock. This time there's an extra step first. Think of your phone: sometimes a security fix only comes to the latest version of the operating system, so to get it you first have to install that version, which brings other changes along with it.</p>
+<p>Next.js works the same way here. If your site runs 16.4 or anything older, installing the patch on December 15 won't be enough. It will first need to move to 16.5. A release like 16.5 adds new features and internal changes, so it deserves more careful testing than a patch.</p>
+<p>We don't know yet which versions are affected or how easy the flaws are to exploit. Next.js will publish those details on December 15, alongside the patch.</p>
+
+<h2>How it affects you</h2>
+<p><strong>The good news.</strong> You have two weeks to prepare, and 16.5 is already out. If your team upgrades now, all that's left on December 15 is a small patch. Version 16.5 also includes an option that has an AI agent check every day for security advisories and prepare the upgrade for your team to review.</p>
+<p><strong>The bad news.</strong> Eight high-severity flaws is a lot for one release. Once the advisories are out, anyone can read which versions are vulnerable and look for sites that haven't been updated. If your site still has to move to 16.5, it will start that day a step behind.</p>
+<p><strong>If your site is hosted on Vercel</strong>, one of the flaws is in its Next.js integration. The announcement doesn't say whether you'll need to do anything on your end.</p>
+<p><strong>If you don't use Next.js</strong>, none of this affects you. If you're not sure what your site is built with, ask whoever built it.</p>
+
+<h2>What you can do</h2>
+<ol>
+  <li><strong>Ask your team which Next.js version your site runs.</strong> It takes them a minute to check.</li>
+  <li><strong>If it's older than 16.5, ask for the upgrade this week or next.</strong> That leaves time to test it before the 15th.</li>
+  <li><strong>Ask them to test what matters most.</strong> Your main pages, forms, login and payments, if you have them.</li>
+  <li><strong>Set aside time on December 15 or 16 for the patch.</strong> If you're already on 16.5, it will be a small change.</li>
+  <li><strong>Ask whether they have a maintenance plan.</strong> This is the third round of Next.js security fixes in two months: October, November and now December. A site that's updated every month gets to each patch with a small step.</li>
+</ol>
+<p>If your site is on 16.4 or older and you need help moving to 16.5, we can help.</p>
+
+<h2>Source</h2>
+<p>This post is based on two official posts on the Next.js blog: the <a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener noreferrer">Upcoming Next.js December Security Release</a> notice from December 1, 2026, and the <a href="https://nextjs.org/blog/next-16-5" target="_blank" rel="noopener noreferrer">Next.js 16.5</a> announcement from December 2, 2026. For the earlier patches, <a href="/en/blog/nextjs-security-updates-october-november-2026">our November post</a> covers the October and November releases.</p>
