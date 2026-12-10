@@ -1,0 +1,7 @@
+Chrome publicó su resumen de lo nuevo para construir páginas web en 2026: 33 funciones. Muchas resuelven sin código extra cosas que antes pedían JavaScript.
+
+En el carrusel están las ocho que más se notan en un negocio, en qué navegadores funcionan y por qué no hay prisa. Si estás por rediseñar tu sitio, conviene tenerlas en cuenta.
+
+La explicación completa está en nuestro blog: enlace en el perfil o camilopinzon.dev/es/blog
+
+#DesarrolloWeb #DiseñoWeb #CSS #Accesibilidad #Frontend
