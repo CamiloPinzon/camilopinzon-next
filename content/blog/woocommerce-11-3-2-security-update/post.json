@@ -1,0 +1,62 @@
+{
+  "slug": "woocommerce-11-3-2-security-update",
+  "tag": "WordPress",
+  "readTime": "4 min",
+  "publishedAt": "2026-12-15",
+  "source": {
+    "name": "WooCommerce Developer Blog",
+    "url": "https://developer.woocommerce.com/2026/12/10/security-update-for-woocommerce-9-8-7-11-3-1/"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "WooCommerce corrigió fallos de seguridad que podrían dar acceso a los datos de una tienda. Afectan de la versión 9.8.7 a la 11.3.1, así que quien actualizó en noviembre tiene que hacerlo otra vez. Publicamos la lista de parches por versión y qué revisar en tu tienda después de instalarlo."
+  },
+  "translations": {
+    "en": {
+      "title": "WooCommerce 11.3.2: how to tell if your store needs the security patch",
+      "excerpt": "On December 10, WooCommerce fixed flaws that could give someone access to your store's data. They affect versions 9.8.7 through 11.3.1. Here's how to check yours and what to look at after you update.",
+      "coverImageAlt": "11.3.1 in gray, a blue arrow and 11.3.2 in large type, above 16 blue squares, one per patched version",
+      "faqs": [
+        {
+          "question": "Was my store attacked?",
+          "answer": "The advisory doesn't mention any attacks, but it doesn't rule them out either. Update first, then check your administrators, plugins and activity logs."
+        },
+        {
+          "question": "I have automatic updates on. Am I covered?",
+          "answer": "Don't assume so. WooCommerce asks you to check the installed version even if automatic updates are on."
+        },
+        {
+          "question": "Do I have to move to 11.3.2?",
+          "answer": "It's what WooCommerce recommends. If your store needs to stay on an older line, install the patch for that line."
+        },
+        {
+          "question": "My version is older than 9.8.7. Does this affect me?",
+          "answer": "The advisory only covers 9.8.7 through 11.3.1 and says nothing about earlier versions. Don't read that as a guarantee. Talk to whoever maintains your store and plan an update."
+        }
+      ]
+    },
+    "es": {
+      "title": "WooCommerce 11.3.2: cómo saber si tu tienda necesita el parche de seguridad",
+      "excerpt": "El 10 de diciembre WooCommerce corrigió fallos que podrían dar acceso a los datos de tu tienda. Afectan de la versión 9.8.7 a la 11.3.1. Te explicamos cómo comprobar la tuya y qué revisar después de actualizar.",
+      "coverImageAlt": "11.3.1 en gris, una flecha azul y 11.3.2 en letras grandes, sobre 16 cuadros azules, uno por versión con parche",
+      "faqs": [
+        {
+          "question": "¿Atacaron mi tienda?",
+          "answer": "El aviso no dice que haya habido ataques, pero tampoco lo descarta. Actualiza primero y luego revisa administradores, plugins y registros de actividad."
+        },
+        {
+          "question": "Tengo actualizaciones automáticas. ¿Ya estoy a salvo?",
+          "answer": "No lo des por hecho. WooCommerce pide comprobar la versión instalada incluso con las actualizaciones automáticas activadas."
+        },
+        {
+          "question": "¿Tengo que pasar a la 11.3.2?",
+          "answer": "Es lo que recomienda WooCommerce. Si tu tienda necesita quedarse en una línea anterior, instala el parche de esa línea."
+        },
+        {
+          "question": "Mi versión es anterior a la 9.8.7. ¿Me afecta?",
+          "answer": "El aviso solo habla de la 9.8.7 a la 11.3.1 y no explica qué pasa con las anteriores. No lo tomes como garantía: habla con quien mantiene tu tienda y planifiquen la actualización."
+        }
+      ]
+    }
+  }
+}
