@@ -5,56 +5,56 @@
   "publishedAt": "2026-12-05",
   "source": {
     "name": "Next.js Blog",
-    "url": "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026"
+    "url": "https://nextjs.org/blog/december-2026-security-release"
   },
   "linkedin": {
     "lang": "es",
-    "text": "Next.js publicará el 15 de diciembre un parche con ocho fallos de seguridad de gravedad alta, y solo llegará a la versión 16.5. Si tu sitio está en la 16.4 o en una anterior, conviene actualizarlo ya y no el mismo día del parche. Explicamos qué pasó y qué pedirle a tu equipo."
+    "text": "Actualizamos nuestra nota: el parche de seguridad de Next.js ya salió y corrige ocho fallos. Si tu sitio lo usa, pide que lo pasen a la 16.5.2 o a la 15.5.31, porque instalar la 16.5 a secas no basta."
   },
   "translations": {
     "en": {
-      "title": "Next.js will fix 10 security flaws on December 15: why your site should move to 16.5 first",
-      "excerpt": "On December 15, Next.js will release a patch for eight high-severity security flaws. It only ships for version 16.5, released on December 2, so if your site runs an older version it's worth upgrading before then.",
-      "coverImageAlt": "Next.js 16.4 with an arrow to 16.5, and ten squares for the flaws fixed in the December 15 patch",
+      "title": "The Next.js security patch is out: which version your site should be on",
+      "excerpt": "On December 15, Next.js fixed eight security flaws. If your site uses it, ask for an upgrade to 16.5.2 or 15.5.31. Having plain 16.5 installed is not enough.",
+      "coverImageAlt": "Next.js versions 16.5.2 and 15.5.31, and eight squares for the flaws fixed in the December 15 patch",
       "faqs": [
         {
-          "question": "Is my site at risk right now?",
-          "answer": "We don't know yet which versions are vulnerable: Next.js will publish that on December 15. What we do know is that the patch only ships for 16.5, so it's worth being on that version before then."
+          "question": "I already upgraded to 16.5. Am I protected?",
+          "answer": "Only if you have 16.5.2. Versions 16.5.0 and 16.5.1 are affected."
         },
         {
-          "question": "Why can't I just wait until the 15th and upgrade that day?",
-          "answer": "You can, but if you're on 16.4 or older you'll have to make two jumps at once that day: move to 16.5 and apply the patch. Version 16.5 brings changes that deserve calm testing, not a rush right after the flaws go public."
+          "question": "Is there a patch for Next.js 15?",
+          "answer": "Yes, 15.5.31. It covers anyone on any 15 release."
         },
         {
-          "question": "Could my site break when moving to 16.5?",
-          "answer": "It's unlikely, but a release with new features changes more than a patch does. That's why Next.js gave two weeks of notice. Your team should test it before going live."
+          "question": "My site runs Next.js 14. What should I do?",
+          "answer": "Next.js did not publish a patched release for 14. Ask your team for a plan to move to a patched line."
         },
         {
-          "question": "Will there be a patch for older versions, like 15?",
-          "answer": "The announcement doesn't say. It only says the patch will be on 16.5. We'll know on December 15, when the full advisories are published."
+          "question": "Could something break when upgrading?",
+          "answer": "From 16.5 it's a small change. From an older version there are more differences, so test before going live."
         }
       ]
     },
     "es": {
-      "title": "Next.js corregirá 10 fallos de seguridad el 15 de diciembre: por qué tu sitio debe pasar antes a la 16.5",
-      "excerpt": "El 15 de diciembre Next.js publicará un parche con ocho fallos de seguridad de gravedad alta. Solo llegará a la versión 16.5, que salió el 2 de diciembre, así que si tu sitio está en una versión anterior conviene actualizarlo antes de esa fecha.",
-      "coverImageAlt": "Next.js 16.4 con una flecha hacia la 16.5 y diez cuadros por los fallos que corrige el parche del 15 de diciembre",
+      "title": "Ya salió el parche de seguridad de Next.js: a qué versión debe pasar tu sitio",
+      "excerpt": "El 15 de diciembre Next.js corrigió ocho fallos de seguridad. Si tu sitio lo usa, pide que lo actualicen a la versión 16.5.2 o a la 15.5.31. Instalar la 16.5 a secas no basta.",
+      "coverImageAlt": "Las versiones 16.5.2 y 15.5.31 de Next.js, y ocho cuadros por los fallos que corrige el parche del 15 de diciembre",
       "faqs": [
         {
-          "question": "¿Mi sitio está en peligro ahora mismo?",
-          "answer": "Todavía no se sabe qué versiones son vulnerables: Next.js lo publicará el 15 de diciembre. Lo que sí se sabe es que el parche solo llegará a la 16.5, así que conviene estar en esa versión antes de esa fecha."
+          "question": "Ya actualicé a la 16.5. ¿Estoy protegido?",
+          "answer": "Solo si tienes la 16.5.2. La 16.5.0 y la 16.5.1 están afectadas."
         },
         {
-          "question": "¿Por qué no puedo esperar al 15 y actualizar ese día?",
-          "answer": "Puedes, pero si estás en la 16.4 o antes, ese día tendrás que hacer dos saltos a la vez: pasar a la 16.5 y aplicar el parche. La 16.5 trae cambios que conviene probar con calma, y no con prisa justo después de que los fallos se hagan públicos."
+          "question": "¿Hay parche para Next.js 15?",
+          "answer": "Sí, la 15.5.31. Cubre a quienes están en cualquier versión 15."
         },
         {
-          "question": "¿Puede dejar de funcionar mi sitio al pasar a la 16.5?",
-          "answer": "Es poco probable, pero una versión con funciones nuevas cambia más cosas que un parche. Por eso Next.js dio dos semanas de aviso. Tu equipo debe probarla antes de publicarla."
+          "question": "Mi sitio usa Next.js 14. ¿Qué hago?",
+          "answer": "Next.js no publicó una versión corregida para la 14. Pide a tu equipo un plan para pasar a una línea con parche."
         },
         {
-          "question": "¿Hay parche para versiones más antiguas, como la 15?",
-          "answer": "El anuncio no lo dice. Solo dice que el parche estará en la 16.5. Lo sabremos el 15 de diciembre, cuando se publiquen los avisos completos."
+          "question": "¿Puede dejar de funcionar algo al actualizar?",
+          "answer": "Desde la 16.5 el cambio es pequeño. Desde una versión más antigua hay más diferencias, así que conviene probar antes de publicar."
         }
       ]
     }
