@@ -42,3 +42,6 @@ next-env.d.ts
 
 # firebase service account keys (sensitive credentials, never commit)
 *-firebase-adminsdk-*.json
+
+# Plan WBS (independiente de la rama)
+.wbs/
