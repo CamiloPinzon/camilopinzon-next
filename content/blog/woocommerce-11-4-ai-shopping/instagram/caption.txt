@@ -1,0 +1,7 @@
+WooCommerce 11.4 salió el 17 de diciembre con algo nuevo: un asistente de IA puede buscar en tu tienda y armar el carrito de un cliente. El pago lo sigue haciendo el cliente, en tu página de pago de siempre.
+
+Activarlo no te pone en ChatGPT ni en Google por sí solo. Lo que sí vale la pena es correr la revisión que trae la versión, porque te dice qué les falta a tus productos. En el carrusel está cómo funciona y qué revisar.
+
+La explicación completa está en nuestro blog: enlace en el perfil o camilopinzon.dev/es/blog
+
+#WooCommerce #WordPress #TiendaOnline #Ecommerce #InteligenciaArtificial
