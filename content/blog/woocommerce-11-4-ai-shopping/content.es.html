@@ -1,0 +1,39 @@
+<h2>Qué pasó</h2>
+<p>El 17 de diciembre WooCommerce publicó la versión 11.4. La primera versión estable es la 11.4.1, y es la que vas a ver al actualizar. Trae varias cosas, pero hay una que le toca a cualquier dueño de tienda: una opción para que asistentes de IA compren en tu tienda en nombre de un cliente, con una revisión que te dice qué le falta a tu catálogo para que esos asistentes lo entiendan.</p>
+
+<h2>Qué significa</h2>
+<p>Hoy el recorrido es conocido: el cliente te encuentra, entra, busca, agrega al carrito y paga. Con esta opción, una parte la puede hacer un asistente de IA. El cliente le pide algo, el asistente busca en tu catálogo, arma el carrito, aplica un cupón si lo hay y empieza la compra.</p>
+<p>El pago no lo hace la IA. El cliente recibe un enlace a tu tienda, revisa el pedido y paga en tu página de pago de siempre. Para ti, ese pedido llega como cualquier otro.</p>
+<p>Para que esto funcione, WooCommerce usa UCP (Universal Commerce Protocol), un estándar abierto para este tipo de compras. Piensa en un enchufe universal: en lugar de que cada asistente aprenda a leer cada tienda a su manera, todas exponen sus productos, precios y carrito de la misma forma, y cualquier asistente compatible sabe dónde buscar.</p>
+
+<h2>Cómo te afecta</h2>
+<h3>Lo que te sirve</h3>
+<ul>
+  <li>No necesitas instalar nada aparte. La opción está dentro de WooCommerce, en Ajustes, en la sección de herramientas de IA (en inglés, WooCommerce → Settings → AI tools).</li>
+  <li>La revisión compara tus productos con los datos que piden ChatGPT, Google y Copilot: precio, imágenes, marca y código de barras (GTIN). También revisa la tienda: que use HTTPS, que tenga métodos de pago, páginas de políticas, mapa del sitio y datos estructurados. Y te ordena lo que hay que arreglar, empezando por lo que afecta a más productos.</li>
+  <li>El pedido sigue siendo tuyo: se cobra en tu página de pago y lo gestionas desde WooCommerce como siempre.</li>
+</ul>
+<h3>Lo que conviene saber</h3>
+<ul>
+  <li>Activarlo no te pone en ChatGPT ni en Google al día siguiente. La documentación de WooCommerce dice que cada servicio de compras tiene sus propios requisitos para aceptar tiendas y mostrar productos.</li>
+  <li>Si tu tienda ya existía, actualizar no cambia nada: conservas la configuración que tenías. Las tiendas nuevas, en cambio, traen las compras con IA activadas desde la instalación. Si te están montando una tienda ahora, decide con quien la monta si lo dejan así.</li>
+  <li>Algunos tipos de producto todavía no se pueden comprar a través de un asistente. La revisión te muestra cuáles, aunque WooCommerce no publica la lista.</li>
+  <li>La actualización cambia la base de datos. WooCommerce dice que es compatible con lo anterior, pero un cambio así ya es razón suficiente para hacer copia de seguridad antes.</li>
+</ul>
+<h3>Otros cambios que vas a notar</h3>
+<p>Los botones del carrito y del pago ahora toman el diseño de tu tema. Puedes decidir si la página de pago empieza con un método de pago ya elegido o deja que el cliente lo escoja. Los filtros de productos tienen un diseño nuevo en forma de lista desplegable, donde el cliente puede marcar varias opciones a la vez, como talla y color. Y cuando alguien comparte un producto en redes, WooCommerce ayuda a que se vea la vista previa.</p>
+<p>Para equipos técnicos, la 11.4 también amplía lo que un asistente de IA puede gestionar en el panel (productos, pedidos, clientes, cupones, envíos, impuestos) a través de MCP, que es la forma en que estos asistentes se conectan a otras herramientas. Eso es para administrar la tienda, no para comprar en ella.</p>
+
+<h2>Qué puedes hacer</h2>
+<ol>
+  <li>Haz copia de seguridad y actualiza a la 11.4.1. Si tienes una copia de prueba de tu sitio, actualiza primero ahí.</li>
+  <li>Haz una compra de prueba. Cambiaron los botones del carrito y del pago, así que mira que se vean bien y que el cobro funcione.</li>
+  <li>Corre la revisión. Entra a la sección de herramientas de IA, abre la tarjeta de compras con IA y busca la revisión de preparación para ventas (Sales readiness → Run checks). Te dice qué falta, y no tienes que activar nada para verla.</li>
+  <li>Arregla primero lo que afecta a más productos. La revisión ya te lo entrega en ese orden.</li>
+  <li>Elige tus páginas de políticas: devoluciones, envíos, privacidad, términos, preguntas frecuentes y garantía. WooCommerce también usa esas páginas en el resto de la tienda.</li>
+  <li>Decide si lo activas. Si no lo tienes claro, déjalo apagado; no pierdes nada. Los pasos 3 a 5 sí te los recomendamos igual, porque son datos que tu tienda debería tener completos de todas formas.</li>
+</ol>
+
+<h2>Fuente</h2>
+<p>WooCommerce Developer Blog, <a href="https://developer.woocommerce.com/2026/12/17/woocommerce-11-4-release-notes/" target="_blank" rel="noopener noreferrer">WooCommerce 11.4 Release Notes</a>, 17 de diciembre de 2026.</p>
+<p>También: documentación de WooCommerce, <a href="https://woocommerce.com/document/woocommerce-ai/agentic-commerce/" target="_blank" rel="noopener noreferrer">Set up AI shopping in WooCommerce</a>.</p>

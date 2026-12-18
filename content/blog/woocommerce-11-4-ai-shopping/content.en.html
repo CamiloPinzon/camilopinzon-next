@@ -1,0 +1,39 @@
+<h2>What happened</h2>
+<p>On December 17, WooCommerce released version 11.4. The first stable build is 11.4.1, and that's the one you'll see when you update. There's a lot in it, but one change matters to every store owner: a setting that lets AI assistants shop your store on a customer's behalf, plus a check that tells you what your catalog is missing for those assistants to make sense of it.</p>
+
+<h2>What it means</h2>
+<p>You know how it usually goes: a customer finds you, comes in, browses, adds to cart and pays. With this setting, an AI assistant can handle part of that. The customer asks for something, the assistant searches your catalog, builds the cart, applies a coupon if there is one and starts the checkout.</p>
+<p>The AI doesn't pay. The customer gets a link to your store, reviews the order and pays on your usual checkout page. On your end, the order shows up like any other.</p>
+<p>To make this work, WooCommerce uses UCP (Universal Commerce Protocol), an open standard for this kind of shopping. Think of it as a universal plug: instead of every assistant learning to read every store its own way, stores share their products, prices and cart in the same format, so any compatible assistant knows where to look.</p>
+
+<h2>How it affects you</h2>
+<h3>What helps</h3>
+<ul>
+  <li>There's nothing extra to install. The setting lives inside WooCommerce, under WooCommerce → Settings → AI tools.</li>
+  <li>The check compares your products against the data ChatGPT, Google and Copilot ask for: price, images, brand and barcode number (GTIN). It also looks at the store itself: HTTPS, payment methods, policy pages, sitemap and structured data. Then it sorts the fixes, starting with whatever affects the most products.</li>
+  <li>The order is still yours. It's paid on your checkout page and you manage it in WooCommerce as usual.</li>
+</ul>
+<h3>What to keep in mind</h3>
+<ul>
+  <li>Turning it on won't put you in ChatGPT or Google the next day. WooCommerce's documentation says each shopping service has its own requirements for accepting stores and showing products.</li>
+  <li>If your store already existed, updating changes nothing: you keep whatever setting you had. New stores, on the other hand, come with AI shopping switched on at install. If someone is building a store for you right now, decide together whether to leave it that way.</li>
+  <li>Some product types can't be bought through an assistant yet. The check shows you which of yours are affected, though WooCommerce doesn't publish the list.</li>
+  <li>The update changes the database. WooCommerce says it's backwards compatible, but a change like that is reason enough to back up first.</li>
+</ul>
+<h3>Other changes you'll notice</h3>
+<p>Cart and checkout buttons now match your theme's design. You can choose whether checkout starts with a payment method already selected or lets the customer pick one. Product filters have a new dropdown design where shoppers can tick several options at once, like size and color. And when someone shares a product on social media, WooCommerce helps the preview show up.</p>
+<p>For technical teams, 11.4 also expands what an AI assistant can manage in your dashboard (products, orders, customers, coupons, shipping, taxes) through MCP, which is how these assistants connect to other tools. That's for running the store, not for shopping in it.</p>
+
+<h2>What you can do</h2>
+<ol>
+  <li>Back up and update to 11.4.1. If you have a test copy of your site, update that first.</li>
+  <li>Place a test order. The cart and checkout buttons changed, so check that they look right and that payment goes through.</li>
+  <li>Run the check. Go to AI tools, open the AI shopping card and find Sales readiness → Run checks. It tells you what's missing, and you don't have to turn anything on to see it.</li>
+  <li>Fix whatever affects the most products first. The check already lists things in that order.</li>
+  <li>Choose your policy pages: refunds and returns, shipping, privacy, terms, FAQ and warranty. WooCommerce uses those pages across the rest of your store too.</li>
+  <li>Decide whether to turn it on. If you're not sure, leave it off; you lose nothing. We'd still do steps 3 to 5 either way, because that's data your store should have filled in anyway.</li>
+</ol>
+
+<h2>Source</h2>
+<p>WooCommerce Developer Blog, <a href="https://developer.woocommerce.com/2026/12/17/woocommerce-11-4-release-notes/" target="_blank" rel="noopener noreferrer">WooCommerce 11.4 Release Notes</a>, December 17, 2026.</p>
+<p>Also: WooCommerce documentation, <a href="https://woocommerce.com/document/woocommerce-ai/agentic-commerce/" target="_blank" rel="noopener noreferrer">Set up AI shopping in WooCommerce</a>.</p>

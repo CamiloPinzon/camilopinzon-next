@@ -1,0 +1,62 @@
+{
+  "slug": "woocommerce-11-4-ai-shopping",
+  "tag": "WordPress",
+  "readTime": "5 min",
+  "publishedAt": "2026-12-18",
+  "source": {
+    "name": "WooCommerce Developer Blog",
+    "url": "https://developer.woocommerce.com/2026/12/17/woocommerce-11-4-release-notes/"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "WooCommerce 11.4 permite que un asistente de IA busque en tu tienda y arme el carrito de un cliente, que luego paga en tu página de pago como siempre. Activarlo no te pone en ChatGPT ni en Google por sí solo, pero la versión trae una revisión que te dice qué les falta a tus productos. Explicamos qué cambia y por qué conviene correr esa revisión aunque no actives nada."
+  },
+  "translations": {
+    "en": {
+      "title": "WooCommerce 11.4 opens your store to AI shopping: what to check before you turn it on",
+      "excerpt": "WooCommerce 11.4, released December 17, lets an AI assistant search your store and build a customer's cart. It comes with a check that tells you what to fix in your products, and it's worth running even if you don't plan to turn anything on.",
+      "coverImageAlt": "11.4 in large type next to a four-item checklist, three ticked in blue and one still open",
+      "faqs": [
+        {
+          "question": "Does the AI charge my customers?",
+          "answer": "No. The assistant finds products and builds the cart. The customer follows a link to your store, reviews the order and pays on your checkout page."
+        },
+        {
+          "question": "If I update to 11.4, is my store open to AI assistants?",
+          "answer": "Only if it's a new store. Existing stores keep their current setting, so you'd have to turn it on yourself under AI tools."
+        },
+        {
+          "question": "Will turning it on get me into ChatGPT or Google?",
+          "answer": "Not on its own. Each shopping service has its own requirements for accepting stores and showing products."
+        },
+        {
+          "question": "What's a GTIN and where do I find it?",
+          "answer": "It's the number on a product's barcode. It's usually on the label, or your manufacturer or supplier can give it to you."
+        }
+      ]
+    },
+    "es": {
+      "title": "WooCommerce 11.4 abre tu tienda a las compras con IA: qué revisar antes de activarlo",
+      "excerpt": "El 17 de diciembre salió WooCommerce 11.4, que permite que un asistente de IA busque en tu tienda y arme el carrito de un cliente. Trae una revisión que te dice qué corregir en tus productos, y vale la pena correrla aunque no pienses activar nada.",
+      "coverImageAlt": "11.4 en letras grandes junto a una lista de cuatro tareas, tres marcadas en azul y una pendiente",
+      "faqs": [
+        {
+          "question": "¿La IA les cobra a mis clientes?",
+          "answer": "No. El asistente busca productos y arma el carrito. El cliente sigue un enlace a tu tienda, revisa el pedido y paga en tu página de pago."
+        },
+        {
+          "question": "Si actualizo a la 11.4, ¿mi tienda queda abierta a los asistentes de IA?",
+          "answer": "Solo si la tienda es nueva. Si ya existía, conserva tu configuración y tienes que activarlo tú desde la sección de herramientas de IA."
+        },
+        {
+          "question": "¿Activarlo me hace aparecer en ChatGPT o en Google?",
+          "answer": "No por sí solo. Cada servicio de compras tiene sus propios requisitos para aceptar tiendas y mostrar productos."
+        },
+        {
+          "question": "¿Qué es el GTIN y dónde lo encuentro?",
+          "answer": "Es el número del código de barras de un producto. Suele venir en la etiqueta o te lo da el fabricante o tu proveedor."
+        }
+      ]
+    }
+  }
+}
