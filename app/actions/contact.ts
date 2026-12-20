@@ -2,7 +2,11 @@
 
 import { adminDb } from "@/lib/firebase/admin";
 import { Resend } from "resend";
-import { contactSchema } from "@/lib/validation/schemas";
+import {
+  contactSchema,
+  CONTACT_CHANNELS,
+  CONTACT_PACKAGES,
+} from "@/lib/validation/schemas";
 import { getTranslations } from "@/lib/i18n/translations";
 import {
   renderContactAutoReplyHtml,
@@ -11,12 +15,33 @@ import {
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// El aviso interno siempre va en español, sin importar el idioma del visitante.
+const CHANNEL_LABELS_ES: Record<(typeof CONTACT_CHANNELS)[number], string> = {
+  instagram: "Instagram",
+  whatsapp: "WhatsApp",
+  physical: "Tienda física",
+  marketplace: "Marketplace (Mercado Libre, Rappi, etc.)",
+  none: "Todavía no vende",
+  other: "Otro",
+};
+
+const PACKAGE_LABELS_ES: Record<(typeof CONTACT_PACKAGES)[number], string> = {
+  starter: "Arranque",
+  store: "Tienda lista para vender",
+  automation: "Automatización de WhatsApp",
+  care: "Plan Cuidado",
+  unsure: "No sabe, quiere que le recomendemos",
+};
+
 export async function submitContact(formData: FormData) {
   try {
     const raw = {
       name: formData.get("name"),
       email: formData.get("email"),
-      message: formData.get("message"),
+      sells: formData.get("sells"),
+      channel: formData.get("channel"),
+      package: formData.get("package"),
+      whatsapp: formData.get("whatsapp") ?? "",
     };
     const recaptchaToken = formData.get("recaptchaToken") as string | null;
     const lang = (formData.get("lang") as string) || "en";
@@ -31,7 +56,7 @@ export async function submitContact(formData: FormData) {
       return { success: false, error: firstError };
     }
 
-    const { name, email, message } = parsed.data;
+    const { name, email, sells, channel, package: pkg, whatsapp } = parsed.data;
 
     // 2. Validar reCAPTCHA (Solo en Producción)
     const secretKey = process.env.RECAPTCHA_SECRET_KEY;
@@ -62,7 +87,10 @@ export async function submitContact(formData: FormData) {
     await contactRef.set({
       name,
       email,
-      message,
+      sells,
+      channel,
+      package: pkg,
+      whatsapp: whatsapp ?? null,
       lang,
       createdAt: new Date(),
       status: "new",
@@ -77,12 +105,16 @@ export async function submitContact(formData: FormData) {
       await resend.emails.send({
         from: `Website <${senderEmail}>`,
         to: myEmail,
-        subject: `Nuevo contacto en la web (${lang.toUpperCase()}): ${name}`,
+        subject: `Nueva solicitud de diagnóstico (${lang.toUpperCase()}): ${name}`,
+        replyTo: email,
         html: renderAdminContactNotificationHtml({
           name,
           email,
           lang,
-          message,
+          sells,
+          channel: CHANNEL_LABELS_ES[channel],
+          packageName: PACKAGE_LABELS_ES[pkg],
+          whatsapp,
         }),
       });
 
