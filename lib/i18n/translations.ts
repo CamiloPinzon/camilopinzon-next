@@ -20,10 +20,10 @@ const translations = {
       contactBtn: "Contact us",
       eyebrow: "Websites and online stores for businesses that sell on WhatsApp and Instagram",
       headline1: "Your website,",
-      headlineEm: "ready to sell",
-      headline2: "through WhatsApp.",
+      headlineEm: "ready to",
+      headline2: "sell.",
       subtext:
-        "We build websites and online stores in Spanish and English for businesses that already sell on WhatsApp and Instagram. From 7 business days, at a fixed price.",
+        "We build websites and online stores in Spanish and English for businesses that already sell on WhatsApp and Instagram. From 7 business days.",
       btnDiagnostic: "Book your free assessment",
       btnPackages: "See packages and prices",
       whatsappMessage: "Hi, I'd like to book a free assessment for my business.",
@@ -89,7 +89,7 @@ const translations = {
       titleEm: "and prices",
       learnMore: "Learn more →",
       subtitle:
-        "Four packages with a fixed price and a clear deadline. Everything comes in Spanish and English.",
+        "Four packages with a clear deadline. Everything comes in Spanish and English.",
       fromLabel: "From",
       footnote:
         "Prices are in Colombian pesos, final and without VAT. You pay 30% to start and 70% on delivery, before we publish. Deadlines count from the day we receive all the material we need. Every Starter and every Store is signed with a Care Plan for at least 6 months, billed from the month after delivery.",
@@ -260,10 +260,10 @@ const translations = {
       contactBtn: "Contáctanos",
       eyebrow: "Páginas y tiendas para negocios que venden por WhatsApp e Instagram",
       headline1: "Tu web,",
-      headlineEm: "lista para vender",
-      headline2: "por WhatsApp.",
+      headlineEm: "lista para",
+      headline2: "vender.",
       subtext:
-        "Hacemos páginas y tiendas en español e inglés para negocios que ya venden por WhatsApp e Instagram. Desde 7 días hábiles, con precio cerrado.",
+        "Hacemos páginas y tiendas en español e inglés para negocios que ya venden por WhatsApp e Instagram. Desde 7 días hábiles.",
       btnDiagnostic: "Agenda tu diagnóstico gratis",
       btnPackages: "Ver paquetes y precios",
       whatsappMessage: "Hola, quiero agendar un diagnóstico gratis para mi negocio.",
@@ -329,7 +329,7 @@ const translations = {
       titleEm: "y precios",
       learnMore: "Ver detalles →",
       subtitle:
-        "Cuatro paquetes con precio fijo y plazo claro. Todo viene en español e inglés.",
+        "Cuatro paquetes con plazo claro. Todo viene en español e inglés.",
       fromLabel: "Desde",
       footnote:
         "Precios en pesos colombianos, finales y sin IVA. Pagas 30 % para empezar y 70 % contra entrega, antes de publicar. Los plazos cuentan desde que recibimos todo el material necesario. Cada Arranque y cada Tienda se firma con Plan Cuidado por mínimo 6 meses, cobrado desde el mes siguiente a la entrega.",
