@@ -43,5 +43,12 @@ next-env.d.ts
 # firebase service account keys (sensitive credentials, never commit)
 *-firebase-adminsdk-*.json
 
+# local test-account passwords written by scripts/create-test-accounts.mts (never commit)
+scripts/.test-accounts.local.json
 # Plan WBS (independiente de la rama)
 .wbs/
+
+# Trabajo local de Camilo que no se versiona (cuentas de prueba y borradores del blog)
+scripts/create-test-accounts.mts
+content/blog/chatgpt-wallet-agentic-payments/
+content/blog/nextjs-december-2026-security-release/instagram-actualizacion/
