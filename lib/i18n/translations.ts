@@ -111,7 +111,7 @@ const translations = {
         {
           title: "Ready-to-sell store",
           description:
-            "An online store in Spanish and English that takes payments on its own and notifies you of every order on WhatsApp.",
+            "An online store in Spanish and English that takes payments on its own and notifies you of every order.",
           price: "COP 7,900,000",
           priceSuffix: "",
           termLabel: "Delivery",
@@ -351,7 +351,7 @@ const translations = {
         {
           title: "Tienda lista para vender",
           description:
-            "Una tienda en español e inglés que cobra sola y te avisa de cada pedido por WhatsApp.",
+            "Una tienda en español e inglés que cobra sola y te avisa de cada pedido.",
           price: "7.900.000 COP",
           priceSuffix: "",
           termLabel: "Plazo",
