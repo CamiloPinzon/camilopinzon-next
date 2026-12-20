@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { getTranslations } from "@/lib/i18n/translations";
 import { executeRecaptcha } from "@/lib/recaptcha";
 import { submitContact } from "@/app/actions/contact";
+import { CONTACT_CHANNELS, CONTACT_PACKAGES } from "@/lib/validation/schemas";
 import Button from "@/components/ui/button/button";
 import styles from "./contact.module.scss";
 import { useReveal } from "@/lib/hooks/use-reveal";
@@ -71,7 +72,9 @@ function ContactFormInner({
     <div className={styles.card}>
       <header className="section-header" style={{ marginBottom: "24px" }}>
         <span className="section-label">{t.contact.sectionLabel}</span>
-        <h2 className="section-title">{t.contact.title}</h2>
+        <h2 className="section-title">
+          {t.contact.title} <em>{t.contact.titleEm}</em>
+        </h2>
       </header>
 
       <p className={styles.description}>{t.contact.description}</p>
@@ -137,17 +140,86 @@ function ContactFormInner({
           </div>
 
           <div className={styles.inputGroup}>
-            <label htmlFor="message" className={styles.label}>
-              {t.contact.messageLabel}
+            <label htmlFor="sells" className={styles.label}>
+              {t.contact.sellsLabel}
             </label>
             <textarea
-              id="message"
-              name="message"
+              id="sells"
+              name="sells"
               required
+              minLength={5}
+              maxLength={1000}
               className={styles.textarea}
-              placeholder={t.contact.messagePlaceholder}
+              placeholder={t.contact.sellsPlaceholder}
               disabled={loading}
             />
+          </div>
+
+          <div className={styles.inputGroup}>
+            <label htmlFor="channel" className={styles.label}>
+              {t.contact.channelLabel}
+            </label>
+            <select
+              id="channel"
+              name="channel"
+              required
+              defaultValue=""
+              className={styles.select}
+              disabled={loading}
+            >
+              <option value="" disabled>
+                {t.contact.channelPlaceholder}
+              </option>
+              {CONTACT_CHANNELS.map((key) => (
+                <option key={key} value={key}>
+                  {t.contact.channels[key]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className={styles.inputGroup}>
+            <label htmlFor="package" className={styles.label}>
+              {t.contact.packageLabel}
+            </label>
+            <select
+              id="package"
+              name="package"
+              required
+              defaultValue=""
+              className={styles.select}
+              disabled={loading}
+            >
+              <option value="" disabled>
+                {t.contact.packagePlaceholder}
+              </option>
+              {CONTACT_PACKAGES.map((key) => (
+                <option key={key} value={key}>
+                  {t.contact.packages[key]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className={styles.inputGroup}>
+            <label htmlFor="whatsapp" className={styles.label}>
+              {t.contact.whatsappLabel}
+            </label>
+            <input
+              type="tel"
+              id="whatsapp"
+              name="whatsapp"
+              inputMode="tel"
+              autoComplete="tel"
+              maxLength={25}
+              className={styles.input}
+              placeholder={t.contact.whatsappPlaceholder}
+              aria-describedby="whatsapp-hint"
+              disabled={loading}
+            />
+            <p id="whatsapp-hint" className={styles.hint}>
+              {t.contact.whatsappHint}
+            </p>
           </div>
 
           <Button type="submit" style={{ marginTop: "8px" }} disabled={loading}>

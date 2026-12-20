@@ -1,5 +1,22 @@
 import { z } from "zod";
 
+export const CONTACT_CHANNELS = [
+  "instagram",
+  "whatsapp",
+  "physical",
+  "marketplace",
+  "none",
+  "other",
+] as const;
+
+export const CONTACT_PACKAGES = [
+  "starter",
+  "store",
+  "automation",
+  "care",
+  "unsure",
+] as const;
+
 export const contactSchema = z.object({
   name: z
     .string()
@@ -12,10 +29,28 @@ export const contactSchema = z.object({
     .email("El correo electrónico no es válido.")
     .max(254, "El correo no puede superar 254 caracteres."),
 
-  message: z
+  sells: z
     .string()
-    .min(10, "El mensaje debe tener al menos 10 caracteres.")
-    .max(5000, "El mensaje no puede superar 5000 caracteres."),
+    .trim()
+    .min(5, "Cuéntanos qué vendes (mínimo 5 caracteres).")
+    .max(1000, "Lo que vendes no puede superar 1000 caracteres."),
+
+  channel: z.enum(CONTACT_CHANNELS, {
+    message: "Elige dónde vendes hoy.",
+  }),
+
+  package: z.enum(CONTACT_PACKAGES, {
+    message: "Elige un paquete de interés.",
+  }),
+
+  // Opcional: cadena vacía = no lo dio. Se normaliza a undefined.
+  whatsapp: z
+    .string()
+    .trim()
+    .max(25, "El número de WhatsApp es demasiado largo.")
+    .regex(/^(\+?[\d\s()-]{7,25})?$/, "El número de WhatsApp no es válido.")
+    .transform((v) => (v === "" ? undefined : v))
+    .optional(),
 });
 
 export const newsletterSchema = z.object({

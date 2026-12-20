@@ -42,6 +42,7 @@
 }
 
 .input,
+.select,
 .textarea {
   background: rgba(12, 13, 15, 0.05); /* Ghost white input feel */
   border: 1px solid rgba(15, 16, 18, 0.08); /* Subtle border */
@@ -68,8 +69,18 @@
 }
 
 .textarea {
-  min-height: 150px;
+  min-height: 110px;
   resize: vertical;
+}
+
+.select {
+  cursor: pointer;
+}
+
+.hint {
+  margin: 0 0 0 4px;
+  font-size: 0.8125rem;
+  color: var(--color-slate-comment);
 }
 
 @media (max-width: 768px) {

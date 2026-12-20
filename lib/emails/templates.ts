@@ -132,15 +132,52 @@ interface AdminNotificationProps {
   name: string;
   email: string;
   lang: string;
-  message: string;
+  sells: string;
+  channel: string;
+  packageName: string;
+  whatsapp?: string;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function adminMetaRow(label: string, valueHtml: string): string {
+  return `
+                    <tr>
+                      <td class="meta-label fg-tertiary" width="100" valign="top" style="width:100px; padding:10px 0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:#8f8f8f;">${label}</td>
+                      <td class="meta-value fg-primary" valign="top" style="padding:10px 0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:15px; line-height:1.5; color:#0f1012;">${valueHtml}</td>
+                    </tr>
+                    <tr><td class="meta-divider" colspan="2" style="background-color:rgba(15,16,18,0.06); height:1px; line-height:1px; font-size:0;">&nbsp;</td></tr>`;
 }
 
 export function renderAdminContactNotificationHtml({
-  name,
-  email,
+  name: rawName,
+  email: rawEmail,
   lang,
-  message,
+  sells: rawSells,
+  channel: rawChannel,
+  packageName: rawPackage,
+  whatsapp: rawWhatsapp,
 }: AdminNotificationProps): string {
+  const name = escapeHtml(rawName);
+  const email = escapeHtml(rawEmail);
+  const sells = escapeHtml(rawSells);
+  const channel = escapeHtml(rawChannel);
+  const packageName = escapeHtml(rawPackage);
+  const whatsappRow = rawWhatsapp
+    ? adminMetaRow(
+        "WhatsApp",
+        `<a class="accent-text" href="https://wa.me/${encodeURIComponent(
+          rawWhatsapp.replace(/\D/g, ""),
+        )}" style="color:#0071e3; text-decoration:none; border-bottom:1px solid rgba(0,113,227,0.3);">${escapeHtml(rawWhatsapp)}</a>`,
+      )
+    : "";
   return `
     <!DOCTYPE html>
     <html lang="es" dir="ltr" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -152,7 +189,7 @@ export function renderAdminContactNotificationHtml({
       <meta name="format-detection" content="telephone=no, date=no, address=no">
       <meta name="color-scheme" content="light dark">
       <meta name="supported-color-schemes" content="light dark">
-      <title>Nuevo mensaje de contacto</title>
+      <title>Nueva solicitud de diagnóstico</title>
       <!--[if mso]>
       <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
       <style>table, td, div, h1, h2, p { font-family: Arial, Helvetica, sans-serif !important; }</style>
@@ -203,7 +240,7 @@ export function renderAdminContactNotificationHtml({
     </head>
     <body class="bg-page" style="margin:0; padding:0; background-color:#f2f2f4; color:#0f1012; font-family:'PP Neue Montreal','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased;">
       <div style="display:none; overflow:hidden; line-height:1px; opacity:0; max-height:0; max-width:0;">
-        Nuevo mensaje de ${name}. &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+        Nueva solicitud de diagn&oacute;stico de ${name}. &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
       </div>
       <table role="presentation" class="bg-page wrap-pad" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#f2f2f4; padding:40px 20px;">
         <tr>
@@ -223,7 +260,7 @@ export function renderAdminContactNotificationHtml({
                       </td>
                       <td align="right" valign="middle">
                         <span class="pill" style="display:inline-block; padding:4px 10px; background-color:rgba(0,113,227,0.08); color:#0071e3; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:11px; font-weight:600; letter-spacing:0.04em; border-radius:26px;">
-                          Web &middot; Contacto
+                          Web &middot; Diagn&oacute;stico
                         </span>
                       </td>
                     </tr>
@@ -233,7 +270,7 @@ export function renderAdminContactNotificationHtml({
               <tr>
                 <td class="px-outer" style="padding:22px 40px 6px 40px;">
                   <h1 class="heading-lg fg-primary" style="margin:0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:24px; font-weight:600; line-height:1.2; letter-spacing:-0.48px; color:#0f1012;">
-                    Nuevo mensaje de contacto
+                    Nueva solicitud de diagn&oacute;stico
                   </h1>
                 </td>
               </tr>
@@ -252,6 +289,9 @@ export function renderAdminContactNotificationHtml({
                       </td>
                     </tr>
                     <tr><td class="meta-divider" colspan="2" style="background-color:rgba(15,16,18,0.06); height:1px; line-height:1px; font-size:0;">&nbsp;</td></tr>
+                    ${whatsappRow}
+                    ${adminMetaRow("Vende en", channel)}
+                    ${adminMetaRow("Paquete", packageName)}
                     <tr>
                       <td class="meta-label fg-tertiary" width="100" valign="top" style="width:100px; padding:10px 0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:#8f8f8f;">Idioma</td>
                       <td class="meta-value" valign="top" style="padding:10px 0;">
@@ -263,7 +303,7 @@ export function renderAdminContactNotificationHtml({
               </tr>
               <tr>
                 <td class="px-outer" style="padding:18px 40px 8px 40px;">
-                  <p class="fg-tertiary" style="margin:0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:#8f8f8f;">Mensaje</p>
+                  <p class="fg-tertiary" style="margin:0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:#8f8f8f;">Qu&eacute; vende</p>
                 </td>
               </tr>
               <tr>
@@ -271,7 +311,7 @@ export function renderAdminContactNotificationHtml({
                   <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" class="bg-quote accent-border-left" style="background-color:#f7f7f9; border-left:3px solid #0071e3; border-radius:0 8px 8px 0;">
                     <tr>
                       <td style="padding:18px 20px;">
-                        <p class="fg-secondary" style="margin:0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:15px; line-height:1.6; letter-spacing:-0.01em; color:#4a4a4d; white-space:pre-wrap;">${message}</p>
+                        <p class="fg-secondary" style="margin:0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:15px; line-height:1.6; letter-spacing:-0.01em; color:#4a4a4d; white-space:pre-wrap;">${sells}</p>
                       </td>
                     </tr>
                   </table>
