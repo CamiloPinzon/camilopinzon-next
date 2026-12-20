@@ -85,29 +85,70 @@ const translations = {
     services: {
       ariaLabel: "Services offered",
       sectionLabel: "Our Services",
-      title: "What We",
-      titleEm: "Offer",
+      title: "Packages",
+      titleEm: "and prices",
       learnMore: "Learn more →",
+      subtitle:
+        "Four packages with a fixed price and a clear deadline. Everything comes in Spanish and English.",
+      fromLabel: "From",
+      footnote:
+        "Prices are in Colombian pesos, final and without VAT. You pay 30% to start and 70% on delivery, before we publish. Deadlines count from the day we receive all the material we need. Every Starter and every Store is signed with a Care Plan for at least 6 months, billed from the month after delivery.",
       items: [
         {
-          title: "Web Applications (SaaS)",
+          title: "Starter",
           description:
-            "Development of robust and scalable platforms with React and Next.js. Focused on high performance and complex logic.",
+            "A website in Spanish and English that sends customers to your WhatsApp. It includes a catalog and your Google profile.",
+          price: "COP 2,400,000",
+          priceSuffix: "",
+          termLabel: "Delivery",
+          term: "7 business days",
+          note: "Two rounds of adjustments before we publish.",
+          cta: "Message us on WhatsApp",
+          ctaAria: "Message us on WhatsApp about the Starter package",
+          whatsappMessage:
+            "Hi, I'm interested in the Starter package for my business. How do we get started?",
         },
         {
-          title: "WordPress Development",
+          title: "Ready-to-sell store",
           description:
-            "Creation of corporate sites and self-manageable stores. Custom themes, fast and optimized for conversion.",
+            "An online store in Spanish and English that takes payments on its own and notifies you of every order on WhatsApp.",
+          price: "COP 7,900,000",
+          priceSuffix: "",
+          termLabel: "Delivery",
+          term: "15 business days",
+          note: "If it isn't taking payments in that time, we refund your deposit. The deadline counts from the day we receive all the material we need.",
+          cta: "Message us on WhatsApp",
+          ctaAria: "Message us on WhatsApp about the Ready-to-sell store package",
+          whatsappMessage:
+            "Hi, I'm interested in the Ready-to-sell store package. Can we talk about my products?",
         },
         {
-          title: "Frontend & UI Development",
+          title: "WhatsApp automation",
           description:
-            "We transform static designs into interactive, pixel-perfect code. Fluid and responsive interfaces on any device.",
+            "Your WhatsApp answers the usual questions and reminds people of their appointments, in Spanish or English.",
+          price: "COP 1,800,000",
+          priceSuffix: "",
+          termLabel: "Delivery",
+          term: "5 business days",
+          note: "You add it to a Starter or a Store, or on its own if you already have a WhatsApp Business account verified by Meta.",
+          cta: "Message us on WhatsApp",
+          ctaAria: "Message us on WhatsApp about the WhatsApp automation package",
+          whatsappMessage:
+            "Hi, I'm interested in the WhatsApp automation package. Can you tell me what I need to get started?",
         },
         {
-          title: "Performance & Technical SEO",
+          title: "Care Plan",
           description:
-            "Audit and optimization of Core Web Vitals. We improve load speed and accessibility to climb positions in search engines.",
+            "We keep your site up, updated and secure, with 2 hours a month for changes.",
+          price: "COP 290,000",
+          priceSuffix: "a month",
+          termLabel: "Commitment",
+          term: "6 months minimum",
+          note: "COP 290,000 a month for a Starter site, COP 490,000 a month for a Store.",
+          cta: "Message us on WhatsApp",
+          ctaAria: "Message us on WhatsApp about the Care Plan",
+          whatsappMessage:
+            "Hi, I'd like to know more about the Care Plan for my website.",
         },
       ],
     },
@@ -284,29 +325,72 @@ const translations = {
     services: {
       ariaLabel: "Servicios ofrecidos",
       sectionLabel: "Nuestros Servicios",
-      title: "Lo que",
-      titleEm: "Ofrecemos",
+      title: "Paquetes",
+      titleEm: "y precios",
       learnMore: "Ver detalles →",
+      subtitle:
+        "Cuatro paquetes con precio fijo y plazo claro. Todo viene en español e inglés.",
+      fromLabel: "Desde",
+      footnote:
+        "Precios en pesos colombianos, finales y sin IVA. Pagas 30 % para empezar y 70 % contra entrega, antes de publicar. Los plazos cuentan desde que recibimos todo el material necesario. Cada Arranque y cada Tienda se firma con Plan Cuidado por mínimo 6 meses, cobrado desde el mes siguiente a la entrega.",
       items: [
         {
-          title: "Aplicaciones Web (SaaS)",
+          title: "Arranque",
           description:
-            "Desarrollo de plataformas robustas y escalables con React y Next.js. Enfocado en alto rendimiento y lógica compleja.",
+            "Una página en español e inglés que lleva clientes a tu WhatsApp. Incluye catálogo y tu perfil de Google.",
+          price: "2.400.000 COP",
+          priceSuffix: "",
+          termLabel: "Plazo",
+          term: "7 días hábiles",
+          note: "Dos rondas de ajustes antes de publicar.",
+          cta: "Escríbenos por WhatsApp",
+          ctaAria: "Escríbenos por WhatsApp sobre el paquete Arranque",
+          whatsappMessage:
+            "Hola, me interesa el paquete Arranque para mi negocio. ¿Cómo empezamos?",
         },
         {
-          title: "Desarrollo WordPress",
+          title: "Tienda lista para vender",
           description:
-            "Creación de sitios corporativos y tiendas autogestionables. Temas a medida, rápidos y optimizados para conversión.",
+            "Una tienda en español e inglés que cobra sola y te avisa de cada pedido por WhatsApp.",
+          price: "7.900.000 COP",
+          priceSuffix: "",
+          termLabel: "Plazo",
+          term: "15 días hábiles",
+          note: "Si no está cobrando en ese plazo, te devolvemos el anticipo. El plazo cuenta desde que recibimos todo el material necesario.",
+          cta: "Escríbenos por WhatsApp",
+          ctaAria:
+            "Escríbenos por WhatsApp sobre el paquete Tienda lista para vender",
+          whatsappMessage:
+            "Hola, me interesa el paquete Tienda lista para vender. ¿Podemos hablar de mis productos?",
         },
         {
-          title: "Frontend & UI Development",
+          title: "Automatización de WhatsApp",
           description:
-            "Transformo diseños estáticos en código interactivo y pixel-perfect. Interfaces fluidas y responsivas en cualquier dispositivo.",
+            "Tu WhatsApp responde lo de siempre y recuerda las citas, en español o en inglés.",
+          price: "1.800.000 COP",
+          priceSuffix: "",
+          termLabel: "Plazo",
+          term: "5 días hábiles",
+          note: "Se suma a un Arranque o a una Tienda, o va sola si ya tienes una cuenta de WhatsApp Business verificada en Meta.",
+          cta: "Escríbenos por WhatsApp",
+          ctaAria:
+            "Escríbenos por WhatsApp sobre el paquete Automatización de WhatsApp",
+          whatsappMessage:
+            "Hola, me interesa el paquete Automatización de WhatsApp. ¿Qué necesito para empezar?",
         },
         {
-          title: "Performance & SEO Técnico",
+          title: "Plan Cuidado",
           description:
-            "Auditoría y optimización de Core Web Vitals. Mejoro la velocidad de carga y accesibilidad para escalar posiciones en Google.",
+            "Nos encargamos de que tu sitio siga arriba, actualizado y seguro, con 2 horas al mes para cambios.",
+          price: "290.000 COP",
+          priceSuffix: "al mes",
+          termLabel: "Compromiso",
+          term: "Mínimo 6 meses",
+          note: "290.000 COP al mes para un sitio de Arranque, 490.000 COP al mes para una Tienda.",
+          cta: "Escríbenos por WhatsApp",
+          ctaAria: "Escríbenos por WhatsApp sobre el Plan Cuidado",
+          whatsappMessage:
+            "Hola, quiero saber más del Plan Cuidado para mi sitio web.",
         },
       ],
     },

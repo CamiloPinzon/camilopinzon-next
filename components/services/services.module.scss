@@ -2,62 +2,165 @@
   padding: 120px 0;
 }
 
-.list {
-  display: flex;
-  flex-direction: column;
-}
-
-.item {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: var(--space-xl);
-  padding: var(--space-xl) 0;
-  border-top: 1px solid var(--color-border);
-  transition: opacity 0.3s;
-  
-  &:last-child {
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  &:hover {
-    .itemTitle {
-      color: var(--color-midnight-ink);
-    }
-  }
-}
-
-.itemTitle {
-  font-family: var(--font-primary);
-  font-size: 24px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--color-slate-comment);
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  transition: color 0.3s;
-}
-
-.itemNumber {
-  font-family: var(--font-secondary);
-  font-size: 13px;
-  color: var(--color-future-blue);
-}
-
-.itemDesc {
+.subtitle {
+  margin-top: var(--space-sm);
+  max-width: 560px;
   font-family: var(--font-secondary);
   font-size: 16px;
-  color: var(--color-slate-comment);
   line-height: 1.6;
-  max-width: 600px;
+  color: var(--color-slate-comment);
 }
 
-@media (max-width: 768px) {
-  .item {
-    grid-template-columns: 1fr;
-    gap: var(--space-md);
-    padding: var(--space-lg) 0;
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: var(--space-md);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-canvas);
+  transition: border-color 0.3s;
+
+  &:hover {
+    border-color: var(--color-slate-comment);
   }
+}
+
+/* Alinea título, precio, plazo y botón entre tarjetas de la misma fila */
+@supports (grid-template-rows: subgrid) {
+  .grid {
+    row-gap: 0;
+  }
+
+  .card {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    margin-bottom: var(--space-md);
+  }
+}
+
+.cardTitle {
+  font-family: var(--font-primary);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--color-midnight-ink);
+  overflow-wrap: anywhere;
+}
+
+.cardDesc {
+  margin-top: var(--space-sm);
+  font-family: var(--font-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-slate-comment);
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-secondary);
+}
+
+.priceFrom {
+  font-size: 13px;
+  color: var(--color-slate-comment);
+}
+
+.priceValue {
+  font-family: var(--font-primary);
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: var(--color-midnight-ink);
+}
+
+.priceSuffix {
+  font-size: 13px;
+  color: var(--color-slate-comment);
+}
+
+.term {
+  margin-top: var(--space-sm);
+  font-family: var(--font-secondary);
+  font-size: 14px;
+  color: var(--color-midnight-ink);
+}
+
+.termLabel {
+  margin-right: var(--space-xs);
+  color: var(--color-slate-comment);
+
+  &::after {
+    content: ":";
+  }
+}
+
+.note {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-slate-comment);
+}
+
+.cta {
+  margin-top: auto;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-future-blue);
+  color: var(--color-canvas);
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+
+  &:hover {
+    background: #0062c3;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-future-blue);
+    outline-offset: 3px;
+  }
+}
+
+.footnote {
+  margin-top: var(--space-xl);
+  max-width: 760px;
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-slate-comment);
 }
 
 @media (max-width: 480px) {
@@ -65,11 +168,11 @@
     padding: 80px 0;
   }
 
-  .itemTitle {
-    font-size: 20px;
+  .card {
+    padding: var(--space-md);
   }
 
-  .item {
-    padding: var(--space-md) 0;
+  .cardTitle {
+    font-size: 20px;
   }
 }
