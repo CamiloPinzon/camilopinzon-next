@@ -1,8 +1,16 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { Fragment, useRef, useState, useEffect } from "react";
+import type { CSSProperties } from "react";
 import { getTranslations } from "@/lib/i18n/translations";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 import styles from "./main-hero.module.scss";
+
+function scrollToSection(id: string): void {
+  document
+    .getElementById(id)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 interface CounterProps {
   value: number;
@@ -43,12 +51,11 @@ function Counter({ value, duration = 1200, delay = 0 }: CounterProps) {
 export default function MainHero({ lang }: { lang: string }) {
   const heroRef = useRef(null);
   const t = getTranslations(lang);
+  const whatsappUrl = getWhatsAppUrl(t.hero.whatsappMessage);
 
-  const headline1Words = t.hero.headline1.split(" ");
-  const headlineEmWords = t.hero.headlineEm.split(" ");
-  const headline2Words = t.hero.headline2.split(" ");
-  
-  let currentIdx = 0;
+  const headlineWords = [t.hero.headline1, t.hero.headlineEm, t.hero.headline2]
+    .join(" ")
+    .split(" ");
 
   return (
     <section
@@ -67,59 +74,50 @@ export default function MainHero({ lang }: { lang: string }) {
         <p className={styles.eyebrow}>{t.hero.eyebrow}</p>
         
         <h1 className={styles.headline}>
-          {headline1Words.map((word, idx) => {
-            const delay = currentIdx++;
-            return (
-              <span key={`h1-${idx}`} className={styles.wordContainer}>
+          {headlineWords.map((word, idx) => (
+            <Fragment key={`${word}-${idx}`}>
+              <span className={styles.wordContainer}>
                 <span className={styles.wordMask}>
-                  <span className={styles.word} style={{ "--word-index": delay } as React.CSSProperties}>
+                  <span
+                    className={styles.word}
+                    style={{ "--word-index": idx } as CSSProperties}
+                  >
                     {word}
                   </span>
                 </span>
-                {" "}
               </span>
-            );
-          })}
-          {headlineEmWords.map((word, idx) => {
-            const delay = currentIdx++;
-            return (
-              <span key={`hem-${idx}`} className={styles.wordContainer}>
-                <span className={styles.wordMask}>
-                  <span className={styles.word} style={{ "--word-index": delay } as React.CSSProperties}>
-                    {word}
-                  </span>
-                </span>
-                {" "}
-              </span>
-            );
-          })}
-          {headline2Words.map((word, idx) => {
-            const delay = currentIdx++;
-            return (
-              <span key={`h2-${idx}`} className={styles.wordContainer}>
-                <span className={styles.wordMask}>
-                  <span className={styles.word} style={{ "--word-index": delay } as React.CSSProperties}>
-                    {word}
-                  </span>
-                </span>
-                {idx < headline2Words.length - 1 && " "}
-              </span>
-            );
-          })}
+              {idx < headlineWords.length - 1 && " "}
+            </Fragment>
+          ))}
         </h1>
 
         <p className={styles.subtext}>{t.hero.subtext}</p>
 
         <div className={styles.actions}>
+          {whatsappUrl ? (
+            <a
+              className={styles.btnPrimary}
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.hero.btnDiagnostic}
+            </a>
+          ) : (
+            <button
+              type="button"
+              className={styles.btnPrimary}
+              onClick={() => scrollToSection("contacto")}
+            >
+              {t.hero.btnDiagnostic}
+            </button>
+          )}
           <button
-            className={styles.btnPrimary}
-            onClick={() => {
-              document
-                .getElementById("portafolio")
-                ?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
+            type="button"
+            className={styles.btnGhost}
+            onClick={() => scrollToSection("servicios")}
           >
-            {t.hero.btnProjects}
+            {t.hero.btnPackages}
           </button>
         </div>
 
@@ -129,14 +127,6 @@ export default function MainHero({ lang }: { lang: string }) {
           <li>
             <span>{t.hero.statYears}</span>
             <strong><Counter value={10} delay={900} />+</strong>
-          </li>
-          <li>
-            <span>{t.hero.statProjects}</span>
-            <strong><Counter value={100} delay={900} />+</strong>
-          </li>
-          <li>
-            <span>{t.hero.statTechs}</span>
-            <strong><Counter value={4} delay={900} /></strong>
           </li>
         </ul>
       </div>
