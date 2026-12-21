@@ -85,6 +85,17 @@ const translations = {
       backLink: "← Back to Home",
       faqTitle: "Frequently Asked Questions",
     },
+    packagePage: {
+      backLink: "← See all packages",
+      problemTitle: "The problem",
+      includesTitle: "What's included",
+      excludesTitle: "What's not included",
+      summaryLabel: "Price and timeline",
+      priceLabel: "Price",
+      guaranteeTitle: "Guarantee",
+      closingTitle: "Is this the package for you?",
+      closingText: "Send us a message and we'll tell you what we need to get started.",
+    },
     services: {
       ariaLabel: "Services offered",
       sectionLabel: "Our Services",
@@ -98,6 +109,7 @@ const translations = {
         "Prices are in Colombian pesos, final and without VAT. You pay 30% to start and 70% on delivery, before we publish. Deadlines count from the day we receive all the material we need. Every Starter and every Store is signed with a Care Plan for at least 6 months, billed from the month after delivery.",
       items: [
         {
+          slug: "arranque",
           title: "Starter",
           description:
             "A website in Spanish and English that sends customers to your WhatsApp. It includes a catalog and your Google profile.",
@@ -112,6 +124,7 @@ const translations = {
             "Hi, I'm interested in the Starter package for my business. How do we get started?",
         },
         {
+          slug: "tienda",
           title: "Ready-to-sell store",
           description:
             "An online store in Spanish and English that takes payments on its own and notifies you of every order.",
@@ -126,6 +139,7 @@ const translations = {
             "Hi, I'm interested in the Ready-to-sell store package. Can we talk about my products?",
         },
         {
+          slug: "automatizacion-whatsapp",
           title: "WhatsApp automation",
           description:
             "Your WhatsApp answers the usual questions and reminds people of their appointments, in Spanish or English.",
@@ -140,6 +154,7 @@ const translations = {
             "Hi, I'm interested in the WhatsApp automation package. Can you tell me what I need to get started?",
         },
         {
+          slug: "plan-cuidado",
           title: "Care Plan",
           description:
             "We keep your site up, updated and secure, with 2 hours a month for changes.",
@@ -352,6 +367,17 @@ const translations = {
       backLink: "← Volver al Inicio",
       faqTitle: "Preguntas Frecuentes",
     },
+    packagePage: {
+      backLink: "← Ver todos los paquetes",
+      problemTitle: "El problema",
+      includesTitle: "Qué incluye",
+      excludesTitle: "Qué no incluye",
+      summaryLabel: "Precio y plazo",
+      priceLabel: "Precio",
+      guaranteeTitle: "Garantía",
+      closingTitle: "¿Es el paquete que necesitas?",
+      closingText: "Escríbenos y te decimos qué necesitamos para empezar.",
+    },
     services: {
       ariaLabel: "Servicios ofrecidos",
       sectionLabel: "Nuestros Servicios",
@@ -365,6 +391,7 @@ const translations = {
         "Precios en pesos colombianos, finales y sin IVA. Pagas 30 % para empezar y 70 % contra entrega, antes de publicar. Los plazos cuentan desde que recibimos todo el material necesario. Cada Arranque y cada Tienda se firma con Plan Cuidado por mínimo 6 meses, cobrado desde el mes siguiente a la entrega.",
       items: [
         {
+          slug: "arranque",
           title: "Arranque",
           description:
             "Una página en español e inglés que lleva clientes a tu WhatsApp. Incluye catálogo y tu perfil de Google.",
@@ -379,6 +406,7 @@ const translations = {
             "Hola, me interesa el paquete Arranque para mi negocio. ¿Cómo empezamos?",
         },
         {
+          slug: "tienda",
           title: "Tienda lista para vender",
           description:
             "Una tienda en español e inglés que cobra sola y te avisa de cada pedido.",
@@ -394,6 +422,7 @@ const translations = {
             "Hola, me interesa el paquete Tienda lista para vender. ¿Podemos hablar de mis productos?",
         },
         {
+          slug: "automatizacion-whatsapp",
           title: "Automatización de WhatsApp",
           description:
             "Tu WhatsApp responde lo de siempre y recuerda las citas, en español o en inglés.",
@@ -409,6 +438,7 @@ const translations = {
             "Hola, me interesa el paquete Automatización de WhatsApp. ¿Qué necesito para empezar?",
         },
         {
+          slug: "plan-cuidado",
           title: "Plan Cuidado",
           description:
             "Nos encargamos de que tu sitio siga arriba, actualizado y seguro, con 2 horas al mes para cambios.",
