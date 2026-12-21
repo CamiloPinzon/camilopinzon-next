@@ -4,6 +4,7 @@ import FooterNewsletterForm from "./footer-newsletter-form";
 import styles from "./footer.module.scss";
 import { getTranslations } from "@/lib/i18n/translations";
 import { NAV_LINKS, CONTACT_HASH } from "@/lib/config/nav-links";
+import { PRIVACY_PATH } from "@/lib/config/privacy";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -47,9 +48,15 @@ export default function Footer({ lang = "en" }: { lang?: string }) {
           errorMsg={t.footer.newsletterError}
           lang={lang || "en"}
         />
+        <p className={styles.newsletterNote}>
+          {t.footer.newsletterNote}{" "}
+          <Link href={`/${lang}/${PRIVACY_PATH}`}>{t.footer.privacyLink}</Link>.
+        </p>
       </div>
       <p className={styles.copyright}>
-        {` © Copyright ${CURRENT_YEAR} Camilo Pinzón. All Rights Reserved. · Privacy Policy · Terms of Service`}
+        {` © Copyright ${CURRENT_YEAR} Camilo Pinzón. All Rights Reserved. · `}
+        <Link href={`/${lang}/${PRIVACY_PATH}`}>{t.footer.privacy}</Link>
+        {" · Terms of Service"}
       </p>
     </footer>
   );

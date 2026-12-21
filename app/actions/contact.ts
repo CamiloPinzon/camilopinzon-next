@@ -8,6 +8,7 @@ import {
   CONTACT_PACKAGES,
 } from "@/lib/validation/schemas";
 import { getTranslations } from "@/lib/i18n/translations";
+import { PRIVACY_POLICY_VERSION } from "@/lib/config/privacy";
 import {
   renderContactAutoReplyHtml,
   renderAdminContactNotificationHtml,
@@ -42,6 +43,7 @@ export async function submitContact(formData: FormData) {
       channel: formData.get("channel"),
       package: formData.get("package"),
       whatsapp: formData.get("whatsapp") ?? "",
+      privacy: formData.get("privacy"),
     };
     const recaptchaToken = formData.get("recaptchaToken") as string | null;
     const lang = (formData.get("lang") as string) || "en";
@@ -92,6 +94,10 @@ export async function submitContact(formData: FormData) {
       package: pkg,
       whatsapp: whatsapp ?? null,
       lang,
+      // Prueba de la autorización (art. 8 del decreto 1377 de 2013).
+      privacyAccepted: true,
+      privacyVersion: PRIVACY_POLICY_VERSION,
+      privacyAcceptedAt: new Date(),
       createdAt: new Date(),
       status: "new",
     });

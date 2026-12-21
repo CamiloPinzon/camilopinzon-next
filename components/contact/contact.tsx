@@ -8,6 +8,8 @@ import { CONTACT_CHANNELS, CONTACT_PACKAGES } from "@/lib/validation/schemas";
 import Button from "@/components/ui/button/button";
 import styles from "./contact.module.scss";
 import { useReveal } from "@/lib/hooks/use-reveal";
+import Link from "next/link";
+import { PRIVACY_PATH } from "@/lib/config/privacy";
 
 function ContactFormInner({
   t,
@@ -220,6 +222,28 @@ function ContactFormInner({
             <p id="whatsapp-hint" className={styles.hint}>
               {t.contact.whatsappHint}
             </p>
+          </div>
+
+          <div className={styles.consent}>
+            <input
+              type="checkbox"
+              id="privacy"
+              name="privacy"
+              required
+              className={styles.checkbox}
+              disabled={loading}
+            />
+            <label htmlFor="privacy" className={styles.consentLabel}>
+              {t.contact.privacyPre}{" "}
+              <Link
+                href={`/${lang}/${PRIVACY_PATH}`}
+                target="_blank"
+                rel="noopener"
+              >
+                {t.contact.privacyLink}
+              </Link>
+              .
+            </label>
           </div>
 
           <Button type="submit" style={{ marginTop: "8px" }} disabled={loading}>
