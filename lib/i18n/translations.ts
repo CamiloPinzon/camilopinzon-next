@@ -106,7 +106,7 @@ const translations = {
         "Four packages with a clear deadline. Everything comes in Spanish and English.",
       fromLabel: "From",
       footnote:
-        "Prices are in Colombian pesos, final and without VAT. You pay 30% to start and 70% on delivery, before we publish. Deadlines count from the day we receive all the material we need. Every Starter and every Store is signed with a Care Plan for at least 6 months, billed from the month after delivery.",
+        "Prices are in Colombian pesos, final and without VAT. You pay 30% to start and 70% on delivery, before we publish. Deadlines count from the day we receive all the material we need. The Care Plan is optional, with a 3-month minimum and 10% off if you sign it together with a Starter or a Store.",
       items: [
         {
           slug: "arranque",
@@ -161,8 +161,8 @@ const translations = {
           price: "COP 290,000",
           priceSuffix: "a month",
           termLabel: "Commitment",
-          term: "6 months minimum",
-          note: "COP 290,000 a month for a Starter site, COP 490,000 a month for a Store.",
+          term: "3 months minimum",
+          note: "Optional. COP 290,000 a month for a Starter site, COP 490,000 a month for a Store. 10% off if you sign it together with the package.",
           cta: "Message us on WhatsApp",
           ctaAria: "Message us on WhatsApp about the Care Plan",
           whatsappMessage:
@@ -388,7 +388,7 @@ const translations = {
         "Cuatro paquetes con plazo claro. Todo viene en español e inglés.",
       fromLabel: "Desde",
       footnote:
-        "Precios en pesos colombianos, finales y sin IVA. Pagas 30 % para empezar y 70 % contra entrega, antes de publicar. Los plazos cuentan desde que recibimos todo el material necesario. Cada Arranque y cada Tienda se firma con Plan Cuidado por mínimo 6 meses, cobrado desde el mes siguiente a la entrega.",
+        "Precios en pesos colombianos, finales y sin IVA. Pagas 30 % para empezar y 70 % contra entrega, antes de publicar. Los plazos cuentan desde que recibimos todo el material necesario. El Plan Cuidado es voluntario, por mínimo 3 meses, con 10 % de descuento si lo contratas junto con un Arranque o una Tienda.",
       items: [
         {
           slug: "arranque",
@@ -445,8 +445,8 @@ const translations = {
           price: "290.000 COP",
           priceSuffix: "al mes",
           termLabel: "Compromiso",
-          term: "Mínimo 6 meses",
-          note: "290.000 COP al mes para un sitio de Arranque, 490.000 COP al mes para una Tienda.",
+          term: "Mínimo 3 meses",
+          note: "Voluntario. 290.000 COP al mes para un sitio de Arranque, 490.000 COP al mes para una Tienda. 10 % de descuento si lo contratas junto con el paquete.",
           cta: "Escríbenos por WhatsApp",
           ctaAria: "Escríbenos por WhatsApp sobre el Plan Cuidado",
           whatsappMessage:
