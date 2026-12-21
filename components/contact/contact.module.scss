@@ -77,6 +77,33 @@
   cursor: pointer;
 }
 
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-left: 4px;
+}
+
+.checkbox {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--color-future-blue);
+  cursor: pointer;
+}
+
+.consentLabel {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-slate-comment);
+
+  a {
+    color: var(--color-future-blue);
+    text-decoration: underline;
+  }
+}
+
 .hint {
   margin: 0 0 0 4px;
   font-size: 0.8125rem;

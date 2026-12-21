@@ -51,6 +51,11 @@ export const contactSchema = z.object({
     .regex(/^(\+?[\d\s()-]{7,25})?$/, "El número de WhatsApp no es válido.")
     .transform((v) => (v === "" ? undefined : v))
     .optional(),
+
+  // Casilla de la política de datos (Ley 1581). Sin ella no se guarda nada.
+  privacy: z.literal("on", {
+    message: "Debes aceptar la política de datos para enviar la solicitud.",
+  }),
 });
 
 export const newsletterSchema = z.object({
