@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { getRecentPosts } from "@/lib/firebase/server-queries";
+import { getPackageSlugs } from "@/lib/packages/package-content";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://camilopinzon.com";
@@ -39,5 +40,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
-  return [...staticRoutes, ...dynamicPostRoutes];
+  const packageRoutes = getPackageSlugs().flatMap((slug) =>
+    langs.map((lang) => ({
+      url: `${baseUrl}/${lang}/servicios/${slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: {
+        languages: Object.fromEntries(
+          langs.map((l) => [l, `${baseUrl}/${l}/servicios/${slug}`])
+        ),
+      },
+    }))
+  );
+
+  return [...staticRoutes, ...packageRoutes, ...dynamicPostRoutes];
 }
