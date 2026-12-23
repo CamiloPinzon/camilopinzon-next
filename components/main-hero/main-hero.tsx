@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef, useState, useEffect } from "react";
+import { Fragment, useRef } from "react";
 import type { CSSProperties } from "react";
 import { getTranslations } from "@/lib/i18n/translations";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
@@ -11,42 +11,6 @@ function scrollToSection(id: string): void {
   document
     .getElementById(id)
     ?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-interface CounterProps {
-  value: number;
-  duration?: number;
-  delay?: number;
-}
-
-function Counter({ value, duration = 1200, delay = 0 }: CounterProps) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let startTimestamp: number | null = null;
-    let timerId: number;
-
-    const runCounter = () => {
-      const step = (timestamp: number) => {
-        if (!startTimestamp) startTimestamp = timestamp;
-        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        setCount(Math.floor(progress * value));
-        if (progress < 1) {
-          timerId = window.requestAnimationFrame(step);
-        }
-      };
-      timerId = window.requestAnimationFrame(step);
-    };
-
-    const delayTimer = setTimeout(runCounter, delay);
-
-    return () => {
-      clearTimeout(delayTimer);
-      if (timerId) window.cancelAnimationFrame(timerId);
-    };
-  }, [value, duration, delay]);
-
-  return <>{count}</>;
 }
 
 export default function MainHero({ lang }: { lang: string }) {
@@ -121,15 +85,6 @@ export default function MainHero({ lang }: { lang: string }) {
             {t.hero.btnPackages}
           </button>
         </div>
-
-        <div className={styles.divider} />
-
-        <ul className={styles.manifestoList}>
-          <li>
-            <span>{t.hero.statYears}</span>
-            <strong><Counter value={10} delay={900} />+</strong>
-          </li>
-        </ul>
       </div>
     </section>
   );
