@@ -1,6 +1,6 @@
 ---
 name: blog-pipeline
-description: Flujo recurrente para mantener actualizado el blog de camilopinzon.dev - revisión de noticias de fuentes oficiales (lunes, miércoles y viernes), borrador para aprobación, versión final en/es, imágenes en Claude Design con alt en/es, y publicación bilingüe en Firestore más LinkedIn y newsletter. Úsala cuando el usuario pida noticias para el blog, elija una noticia, apruebe un borrador o imágenes, o pida publicar una entrada.
+description: Flujo recurrente para mantener actualizado el blog de camilopinzon.dev - revisión de noticias de fuentes oficiales (lunes, miércoles y viernes), borrador para aprobación, versión final en/es, imágenes en Claude Design con alt en/es, y publicación bilingüe en Firestore más LinkedIn y newsletter. Incluye el cierre comercial de cada entrada (paquete según la categoría) y un tema semanal de venta para pymes (cobrar con Wompi, catálogo de WhatsApp, factura electrónica). Úsala cuando el usuario pida noticias para el blog, elija una noticia o el tema de venta, apruebe un borrador o imágenes, o pida publicar una entrada.
 ---
 
 # blog-pipeline — mantener el blog actualizado
@@ -41,6 +41,33 @@ se puede pedir a mano.
 - Si una noticia anuncia algo que todavía no salió (por ejemplo, un parche programado), decirlo y
   marcar en el borrador los datos que faltan con `[CONFIRMAR]`.
 
+### Tema semanal de venta para pymes
+
+Cada **lunes**, además de las noticias, la entrega trae una propuesta aparte: el tema de venta de
+la semana. No es una noticia; es una guía práctica para que una pyme venda mejor, y lleva al
+paquete que la resuelve. Camilo elige entre ella y las noticias; si prefiere una noticia, el tema
+queda para la semana siguiente.
+
+- **Los tres temas, en rotación:**
+
+  | Tema | Fuente oficial a leer | Tag del post | Cierre que dispara |
+  |---|---|---|---|
+  | Cobrar con Wompi | docs.wompi.co | `IA y pagos` | Tienda |
+  | Catálogo de WhatsApp | business.whatsapp.com y developers.facebook.com/docs/whatsapp | `Frontend y UI` | Arranque |
+  | Factura electrónica | dian.gov.co | `Negocio` (fuera de la tabla) | Diagnóstico gratis |
+
+- **Cuál toca:** el que lleva más tiempo sin publicarse según `articulos-del-mes.md` (las líneas
+  de venta llevan `[venta]` después del slug). Si ninguno se publicó, el orden de la tabla. Si dos
+  empatan, el de arriba.
+- **Qué lleva la propuesta:** el ángulo concreto (una pregunta que se hace una pyme, por ejemplo
+  "¿cómo cobro sin pasar datos de tarjeta por el chat?"), la fuente oficial verificada con fecha,
+  y el paquete con el que cierra. Nada de precios, comisiones, plazos o requisitos legales que la
+  fuente no diga: marcarlos `[CONFIRMAR]`.
+- **Mismo pipeline:** una vez elegido, sigue los pasos 2 a 7 como cualquier entrada, con las
+  mismas aprobaciones.
+- Si un tema ya se cubrió hace menos de un mes y la fuente no cambió, no repetirlo: pasar al
+  siguiente de la rotación y decirlo en una línea.
+
 ### Lista mensual de artículos
 
 `articulos-del-mes.md`, en esta misma carpeta, evita proponer dos veces el mismo tema.
@@ -65,8 +92,24 @@ se puede pedir a mano.
    significa, cómo te afecta (positivo y negativo), qué puedes hacer (si aplica) y
    fuente con enlace. Más título, slug, tag, tiempo de lectura, excerpt y 2-4 FAQs.
 3. Pasar el texto por `.claude/skills/humanizer/` como última pasada.
-4. Guardar el borrador en el scratchpad de la sesión (no en el repo) y mandarlo al usuario.
-5. **Aprobación 1.** Aplicar los cambios que pida y repetir hasta tener un "aprobado" explícito.
+4. **Elegir el cierre comercial.** La página pinta al final del post un bloque con el paquete
+   relacionado; se decide por el `tag` (la tabla vive en `lib/blog/commercial-close.ts`,
+   `CLOSE_BY_TAG`). No se escribe en el post: solo se elige el tag a propósito.
+
+   | Tag | Cierre |
+   |---|---|
+   | `WordPress`, `Next.js` | Plan Cuidado |
+   | `IA y pagos` | Tienda |
+   | `Rendimiento y SEO técnico`, `Frontend y UI` | Arranque |
+   | cualquier otro | Diagnóstico gratis de 20 minutos |
+
+   Escoger el tag que dé el cierre que de verdad le sirve al lector de esa entrada. No forzar un
+   paquete que no viene al caso: si ninguno encaja, dejar un tag fuera de la tabla. En el borrador,
+   decir en una línea qué cierre saldrá y por qué. Si un tema necesita un cierre que la tabla no
+   da, avisar para ajustar `CLOSE_BY_TAG`; no tocar el código desde este flujo.
+5. Guardar el borrador en el scratchpad de la sesión (no en el repo) y mandarlo al usuario.
+6. **Aprobación 1.** Aplicar los cambios que pida y repetir hasta tener un "aprobado" explícito.
+   Incluye el tag y el cierre elegidos.
 
 ## 3. Versión final en/es
 
@@ -147,7 +190,8 @@ algo de fondo, volver a pedir la aprobación 1.
    newsletter dentro de las 24 horas no repite el correo a quien ya lo recibió; pasado ese plazo,
    revisar en Resend a quién le llegó antes de reintentar.
 5. `--skip-linkedin` y `--skip-newsletter` omiten ese canal, únicamente si el usuario lo pide.
-6. Agregar el artículo a `articulos-del-mes.md`, con los temas o hechos que cubre.
+6. Agregar el artículo a `articulos-del-mes.md`, con los temas o hechos que cubre. Si es el tema
+   semanal de venta, escribir `[venta]` después del slug.
 7. **Siempre** hacer commit de `content/blog/<slug>/` y de la lista, y push a `origin/main`, sin
    incluir otros cambios pendientes. Antes del push, avisar si hay otros commits sin subir, porque
    un push a `main` despliega producción.
@@ -180,7 +224,8 @@ Por ahora es un paso aparte, con su propia aprobación: el "publica" del blog no
 
 - Las páginas usan `revalidate = 3600`: el post puede tardar hasta una hora en aparecer.
 - Revisar `https://camilopinzon.dev/en/blog/<slug>` y `/es/blog/<slug>`: título, portada, alt,
-  enlace a la fuente, FAQs y que aparezca en `/en/blog` y `/es/blog`.
+  enlace a la fuente, FAQs y que aparezca en `/en/blog` y `/es/blog`. Al final del post, el cierre
+  comercial es el que se aprobó (paquete, enlace y botón de WhatsApp) en los dos idiomas.
 - **Revisar en móvil y en escritorio** con el navegador integrado (`resize_window`) a 320, 375,
   768 y 1440 px de ancho: que la portada correcta se vea completa (4:5 por debajo de 640 px, 16:9
   desde 640) y que no haya scroll horizontal. Volver el viewport a `desktop` al terminar.
