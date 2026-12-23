@@ -84,6 +84,7 @@ const translations = {
     blogPost: {
       backLink: "← Back to Home",
       faqTitle: "Frequently Asked Questions",
+      ctaDetails: "See details and price",
     },
     packagePage: {
       backLink: "← See all packages",
@@ -397,6 +398,7 @@ const translations = {
     blogPost: {
       backLink: "← Volver al Inicio",
       faqTitle: "Preguntas Frecuentes",
+      ctaDetails: "Ver detalles y precio",
     },
     packagePage: {
       backLink: "← Ver todos los paquetes",

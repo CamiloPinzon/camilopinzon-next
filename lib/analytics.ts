@@ -10,12 +10,14 @@ export type WhatsAppLocation =
   | "how_we_work"
   | "package_card"
   | "package_page"
-  | "floating";
+  | "floating"
+  | "blog_cta";
 
 export type PackageLocation =
   | "card_cta"
   | "card_details"
-  | "menu";
+  | "menu"
+  | "blog_cta";
 
 interface ConversionEvents {
   /** Clic en un botón que abre WhatsApp. */
