@@ -1,0 +1,33 @@
+{
+  "slug": "nextjs-17-removes-webpack",
+  "tag": "Next.js",
+  "readTime": "3 min",
+  "publishedAt": "2026-12-21",
+  "source": { "name": "Next.js Blog", "url": "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack" },
+  "linkedin": {
+    "lang": "es",
+    "text": "Next.js 17, previsto para comienzos de 2027, quitará webpack y usará solo Turbopack. Si tu sitio está hecho con Next.js, hay margen: la versión 16 tendrá parches de seguridad hasta finales de 2028. Explicamos qué preguntarle a tu equipo y qué hacer si el proyecto tiene ajustes propios."
+  },
+  "translations": {
+    "en": {
+      "title": "Next.js 17 will drop webpack: what to check on your site before 2027",
+      "excerpt": "Next.js 17, due in early 2027, will no longer work with webpack. If your site still uses it, you have room: version 16 gets security updates through late 2028.",
+      "coverImageAlt": "A large 17 beside loose blocks packed into one blue box",
+      "faqs": [
+        { "question": "Will my site stop working when Next.js 17 comes out?", "answer": "No. A published site keeps running. The change applies when you upgrade to version 17." },
+        { "question": "Do I have to upgrade to 17 right away?", "answer": "No. Version 16 gets critical fixes and security updates through late 2028." },
+        { "question": "How do I know if I'm using webpack?", "answer": "Ask your team to check two things: whether the project's scripts include --webpack, and whether the Next.js config file has webpack settings." }
+      ]
+    },
+    "es": {
+      "title": "Next.js 17 quitará webpack: qué revisar en tu sitio antes de 2027",
+      "excerpt": "Next.js 17, previsto para comienzos de 2027, dejará de funcionar con webpack. Si tu sitio todavía lo usa, tienes margen: la versión 16 recibirá parches de seguridad hasta finales de 2028.",
+      "coverImageAlt": "Un 17 grande junto a bloques sueltos que se empacan en una sola caja azul",
+      "faqs": [
+        { "question": "¿Mi sitio va a dejar de funcionar cuando salga Next.js 17?", "answer": "No. Un sitio publicado sigue igual. El cambio aplica cuando actualizas a la versión 17." },
+        { "question": "¿Tengo que actualizar a la 17 apenas salga?", "answer": "No. La 16 tendrá correcciones críticas y de seguridad hasta finales de 2028." },
+        { "question": "¿Cómo sé si uso webpack?", "answer": "Pídele a tu equipo que revise dos cosas: si los comandos del proyecto incluyen --webpack y si el archivo de configuración de Next.js tiene ajustes de webpack." }
+      ]
+    }
+  }
+}
