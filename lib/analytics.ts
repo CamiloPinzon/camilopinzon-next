@@ -12,7 +12,8 @@ export type WhatsAppLocation =
   | "package_page"
   | "floating"
   | "blog_cta"
-  | "agency_page";
+  | "agency_page"
+  | "referral_page";
 
 export type PackageLocation =
   | "card_cta"
