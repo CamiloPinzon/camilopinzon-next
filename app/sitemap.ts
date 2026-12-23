@@ -8,12 +8,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   // Páginas estáticas principales
-  const staticRoutes = ["", "/blog", "/privacy"].flatMap((route) =>
+  const staticPriority: Record<string, number> = {
+    "": 1.0,
+    "/blog": 0.8,
+    "/agencias": 0.6,
+    "/privacy": 0.3,
+  };
+  const staticRoutes = Object.keys(staticPriority).flatMap((route) =>
     langs.map((lang) => ({
       url: `${baseUrl}/${lang}${route}`,
       lastModified: now,
       changeFrequency: route === "" ? ("weekly" as const) : ("daily" as const),
-      priority: route === "" ? 1.0 : route === "/privacy" ? 0.3 : 0.8,
+      priority: staticPriority[route],
       alternates: {
         languages: Object.fromEntries(
           langs.map((l) => [l, `${baseUrl}/${l}${route}`])

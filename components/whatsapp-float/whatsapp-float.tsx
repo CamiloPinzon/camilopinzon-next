@@ -4,15 +4,19 @@ import { usePathname } from "next/navigation";
 import { getTranslations } from "@/lib/i18n/translations";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import WhatsAppLink from "@/components/whatsapp-link/whatsapp-link";
+import { AGENCIES_PATH } from "@/lib/config/nav-links";
+import { getAgencyContent } from "@/lib/agencies/agency-content";
 import styles from "./whatsapp-float.module.scss";
 
 /**
  * Mensaje prellenado según la página: en la de un paquete habla de ese paquete,
- * en el blog de lo que leyó la persona y en el resto pide el diagnóstico.
+ * en el blog de lo que leyó la persona, en la de agencias pide los precios de
+ * marca blanca y en el resto pide el diagnóstico.
  */
 function pickMessage(
   t: ReturnType<typeof getTranslations>,
   segments: string[],
+  lang: string,
 ): { message: string; packageSlug?: string } {
   const [, section, slug] = segments;
 
@@ -21,6 +25,9 @@ function pickMessage(
     if (pkg) return { message: pkg.whatsappMessage, packageSlug: pkg.slug };
   }
   if (section === "blog") return { message: t.whatsappFloat.blogMessage };
+  if (section === AGENCIES_PATH) {
+    return { message: getAgencyContent(lang).whatsappMessage };
+  }
   return { message: t.hero.whatsappMessage };
 }
 
@@ -30,7 +37,7 @@ export default function WhatsAppFloat() {
   const lang = segments[0] === "es" ? "es" : "en";
   const t = getTranslations(lang);
 
-  const { message, packageSlug } = pickMessage(t, segments);
+  const { message, packageSlug } = pickMessage(t, segments, lang);
   const url = getWhatsAppUrl(message);
   if (!url) return null;
 
