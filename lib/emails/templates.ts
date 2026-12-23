@@ -114,7 +114,7 @@ export function renderContactAutoReplyHtml({
                 <td class="bg-footer" style="background-color:#fafafa; padding:18px 40px; border-top:1px solid rgba(15,16,18,0.04);" align="center">
                   <p class="fg-tertiary" style="margin:0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:12px; line-height:1.5; color:#8f8f8f;">
                     Este es un correo autom&aacute;tico generado desde
-                    <a class="fg-tertiary" href="https://camilopinzon.com" style="color:#8f8f8f; text-decoration:underline;">camilopinzon.com</a>.
+                    <a class="fg-tertiary" href="https://camilopinzon.dev" style="color:#8f8f8f; text-decoration:underline;">camilopinzon.dev</a>.
                     Por favor no respondas a este mensaje.
                   </p>
                 </td>
@@ -321,7 +321,7 @@ export function renderAdminContactNotificationHtml({
                 <td class="bg-footer" align="center" style="background-color:#fafafa; padding:16px 40px; border-top:1px solid rgba(15,16,18,0.04);">
                   <p class="fg-tertiary" style="margin:0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:12px; line-height:1.5; color:#8f8f8f;">
                     Generado autom&aacute;ticamente por el formulario de
-                    <a class="fg-tertiary" href="https://camilopinzon.com" style="color:#8f8f8f; text-decoration:underline;">camilopinzon.com</a>
+                    <a class="fg-tertiary" href="https://camilopinzon.dev" style="color:#8f8f8f; text-decoration:underline;">camilopinzon.dev</a>
                   </p>
                 </td>
               </tr>
@@ -433,7 +433,7 @@ export function renderNewsletterWelcomeHtml({
                 <td class="bg-footer" align="center" style="background-color:#fafafa; padding:16px 40px; border-top:1px solid rgba(15,16,18,0.04);">
                   <p class="fg-tertiary" style="margin:0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:12px; line-height:1.5; color:#8f8f8f;">
                     Te has suscrito para recibir las &uacute;ltimas publicaciones y actualizaciones de
-                    <a class="fg-tertiary" href="https://camilopinzon.com" style="color:#8f8f8f; text-decoration:underline;">camilopinzon.com</a>
+                    <a class="fg-tertiary" href="https://camilopinzon.dev" style="color:#8f8f8f; text-decoration:underline;">camilopinzon.dev</a>
                   </p>
                 </td>
               </tr>

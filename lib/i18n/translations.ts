@@ -42,6 +42,9 @@ const translations = {
       emptyState: "No articles in this category yet",
       viewAll: "View all",
       pageTitle: "The Blog",
+      metaTitle: "Blog: web news explained for business owners",
+      metaDescription:
+        "What changes in WooCommerce, Next.js, Google and AI, in plain words: who it affects and what to do about your site.",
       pageSubtitle:
         "Explore our thoughts, tutorials, and experiences on frontend development, UI/UX design, and industry insights.",
       noArticles: "No published articles yet.",
@@ -351,6 +354,9 @@ const translations = {
       emptyState: "No hay artículos en esta categoría aún",
       viewAll: "Ver todos",
       pageTitle: "El Blog",
+      metaTitle: "Blog: noticias web explicadas para dueños de negocio",
+      metaDescription:
+        "Qué cambia en WooCommerce, Next.js, Google y la IA, explicado sin jerga: a quién afecta y qué hacer con tu sitio.",
       pageSubtitle:
         "Explora nuestros pensamientos, tutoriales y experiencias sobre desarrollo frontend, diseño UI/UX y novedades del sector.",
       noArticles: "No hay artículos publicados aún.",

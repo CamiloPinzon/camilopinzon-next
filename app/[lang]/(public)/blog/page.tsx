@@ -1,8 +1,27 @@
 import { getRecentPosts } from "@/lib/firebase/server-queries";
 import BlogCard from "@/components/blog-highlights/blog-card/blog-card";
+import type { Metadata } from "next";
 import { getTranslations } from "@/lib/i18n/translations";
 
 export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const { blog } = getTranslations(lang);
+
+  return {
+    title: blog.metaTitle,
+    description: blog.metaDescription,
+    alternates: {
+      canonical: `/${lang}/blog`,
+      languages: { es: "/es/blog", en: "/en/blog" },
+    },
+  };
+}
 
 export default async function BlogIndexPage({
   params,

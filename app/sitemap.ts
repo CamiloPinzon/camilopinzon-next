@@ -1,9 +1,10 @@
 import { MetadataRoute } from "next";
 import { getRecentPosts } from "@/lib/firebase/server-queries";
 import { getPackageSlugs } from "@/lib/packages/package-content";
+import { SITE_URL } from "@/lib/constants";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://camilopinzon.com";
+  const baseUrl = SITE_URL;
   const langs = ["en", "es"];
   const now = new Date();
 
