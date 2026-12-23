@@ -18,5 +18,10 @@ export const NAV_LINKS: NavLink[] = [
   { labelKey: "blog", hash: "blogs" },
 ];
 
+/** Ruta de la página de un paquete: /es/servicios/arranque */
+export function packageHref(lang: string, slug: string): string {
+  return `/${lang}/servicios/${slug}`;
+}
+
 /** Contact CTA — rendered separately as a button in nav and footer */
 export const CONTACT_HASH = "contacto";

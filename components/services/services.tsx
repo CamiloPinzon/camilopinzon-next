@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { getTranslations } from "@/lib/i18n/translations";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
+import { packageHref } from "@/lib/config/nav-links";
 import WhatsAppLink from "@/components/whatsapp-link/whatsapp-link";
 import { useReveal } from "@/lib/hooks/use-reveal";
 import styles from "./services.module.scss";
@@ -62,30 +64,50 @@ export default function Services({ lang = "en" }: { lang?: string }) {
 
                 <p className={styles.note}>{pkg.note}</p>
 
-                {whatsappUrl ? (
-                  <WhatsAppLink
-                    className={styles.cta}
-                    href={whatsappUrl}
-                    location="package_card"
-                    packageSlug={pkg.slug}
-                    lang={lang}
-                    aria-label={pkg.ctaAria}
+                <div className={styles.actions}>
+                  <Link
+                    className={styles.details}
+                    href={packageHref(lang, pkg.slug)}
+                    aria-label={`${t.services.detailsLabel}: ${pkg.title}`}
                     onClick={() =>
-                      trackEvent("package_click", { package: pkg.slug, lang })
+                      trackEvent("package_click", {
+                        package: pkg.slug,
+                        lang,
+                        location: "card_details",
+                      })
                     }
                   >
-                    {pkg.cta}
-                  </WhatsAppLink>
-                ) : (
-                  <button
-                    type="button"
-                    className={styles.cta}
-                    onClick={scrollToContact}
-                    aria-label={pkg.ctaAria}
-                  >
-                    {pkg.cta}
-                  </button>
-                )}
+                    {t.services.detailsLabel} <span aria-hidden="true">→</span>
+                  </Link>
+                  {whatsappUrl ? (
+                    <WhatsAppLink
+                      className={styles.cta}
+                      href={whatsappUrl}
+                      location="package_card"
+                      packageSlug={pkg.slug}
+                      lang={lang}
+                      aria-label={pkg.ctaAria}
+                      onClick={() =>
+                        trackEvent("package_click", {
+                          package: pkg.slug,
+                          lang,
+                          location: "card_cta",
+                        })
+                      }
+                    >
+                      {pkg.cta}
+                    </WhatsAppLink>
+                  ) : (
+                    <button
+                      type="button"
+                      className={styles.cta}
+                      onClick={scrollToContact}
+                      aria-label={pkg.ctaAria}
+                    >
+                      {pkg.cta}
+                    </button>
+                  )}
+                </div>
               </li>
             );
           })}
