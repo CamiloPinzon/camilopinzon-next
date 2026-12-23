@@ -120,8 +120,40 @@
   color: var(--color-slate-comment);
 }
 
-.cta {
+.actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-xs);
   margin-top: auto;
+}
+
+.details {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-xs);
+  min-height: 44px;
+  font-family: var(--font-secondary);
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  color: var(--color-future-blue);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-future-blue);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+.cta {
+  margin-top: 0;
   padding: 12px 24px;
   border: none;
   border-radius: var(--radius-md);

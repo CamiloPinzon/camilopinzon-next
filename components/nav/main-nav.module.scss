@@ -56,6 +56,47 @@
   }
 }
 
+/* ── Submenú de paquetes (escritorio) ── */
+.hasSubmenu {
+  position: relative;
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  padding: var(--space-xs);
+  margin-top: var(--space-xs);
+  list-style: none;
+  display: none;
+  flex-direction: column;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--color-midnight-ink) 12%, transparent);
+
+  /* Puente invisible para que el cursor no pierda el hover al bajar */
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--space-xs) - 2px);
+    left: 0;
+    right: 0;
+    height: calc(var(--space-xs) + 2px);
+  }
+
+  a {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+.hasSubmenu:hover > .submenu,
+.hasSubmenu:focus-within > .submenu {
+  display: flex;
+}
+
 .linkActive {
   background: color-mix(in srgb, var(--color-midnight-ink) 10%, transparent) !important;
   color: var(--color-midnight-ink) !important;
@@ -111,9 +152,13 @@
   z-index: 199;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   align-items: center;
   gap: var(--space-md);
+  /* Deja libre la barra fija y permite desplazar cuando el menú no cabe */
+  padding: 88px var(--space-md) var(--space-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: color-mix(in srgb, var(--color-canvas) 98%, transparent);
   backdrop-filter: blur(24px);
   opacity: 0;
@@ -152,6 +197,29 @@
   }
 }
 
+.drawerSub {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: calc(-1 * var(--space-xs));
+}
+
+.drawerSubLink {
+  display: inline-block;
+  padding: 6px 0;
+  font-family: var(--font-secondary);
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  color: var(--color-slate-comment);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-midnight-ink);
+  }
+}
+
 .drawerDivider {
   width: 40px;
   height: 1px;
@@ -176,6 +244,22 @@
 
   &:hover {
     box-shadow: 0 0 28px rgba(88, 166, 255, 0.5);
+  }
+}
+
+/* Pantallas bajas: menú más compacto para que quepa sin desplazar */
+@media (max-height: 760px) {
+  .drawer {
+    gap: var(--space-sm);
+    padding-top: 80px;
+  }
+
+  .drawerLink {
+    font-size: 1.25rem;
+  }
+
+  .drawerSub {
+    gap: 0;
   }
 }
 

@@ -130,6 +130,7 @@ const translations = {
       subtitle:
         "Four packages with a clear deadline. Everything comes in Spanish and English.",
       fromLabel: "From",
+      detailsLabel: "See details",
       footnote:
         "Prices are in Colombian pesos, final and without VAT. You pay 30% to start and 70% on delivery, before we publish. Deadlines count from the day we receive all the material we need. The Care Plan is optional, with a 3-month minimum and 10% off if you sign it together with a Starter or a Store.",
       items: [
@@ -437,6 +438,7 @@ const translations = {
       subtitle:
         "Cuatro paquetes con plazo claro. Todo viene en español e inglés.",
       fromLabel: "Desde",
+      detailsLabel: "Ver detalles",
       footnote:
         "Precios en pesos colombianos, finales y sin IVA. Pagas 30 % para empezar y 70 % contra entrega, antes de publicar. Los plazos cuentan desde que recibimos todo el material necesario. El Plan Cuidado es voluntario, por mínimo 3 meses, con 10 % de descuento si lo contratas junto con un Arranque o una Tienda.",
       items: [

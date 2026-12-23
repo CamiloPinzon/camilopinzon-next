@@ -11,13 +11,18 @@ export type WhatsAppLocation =
   | "package_card"
   | "package_page";
 
+export type PackageLocation =
+  | "card_cta"
+  | "card_details"
+  | "menu";
+
 interface ConversionEvents {
   /** Clic en un botón que abre WhatsApp. */
   whatsapp_click: { location: WhatsAppLocation; package?: string; lang: string };
   /** Solicitud de diagnóstico enviada con éxito desde el formulario. */
   form_submit: { form: "diagnostic"; package: string; lang: string };
-  /** Clic en el botón de un paquete (tarjeta del home). */
-  package_click: { package: string; lang: string };
+  /** Clic en un paquete: botón o enlace de la tarjeta, o enlace del menú. */
+  package_click: { package: string; lang: string; location: PackageLocation };
 }
 
 export function trackEvent<N extends keyof ConversionEvents>(
