@@ -9,7 +9,8 @@ export type WhatsAppLocation =
   | "hero"
   | "how_we_work"
   | "package_card"
-  | "package_page";
+  | "package_page"
+  | "floating";
 
 export type PackageLocation =
   | "card_cta"
