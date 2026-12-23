@@ -1,102 +1,110 @@
 # Camilo Pinzon Project Context
 
-This document provides a comprehensive and up-to-date overview of the project architecture, tech stack, design guidelines, recent accomplishments, and upcoming priorities. It is intended to serve as a complete context payload for AI assistants (like Claude) taking over development.
+Overview of camilopinzon.dev for AI assistants taking over development: stack, architecture, design rules, current state and what comes next. Last updated: 2026-12-23.
 
 ---
 
 ## 1. Project Overview & Tech Stack
 
-This is a modern web application built for **Camilo Pinzon**. 
+camilopinzon.dev is the sales site of a small web studio. It sells four fixed-price packages (Arranque, Tienda lista para vender, Automatización de WhatsApp, Plan Cuidado) to small businesses that already sell through WhatsApp and Instagram. Every page exists in Spanish and English, and the main call to action opens WhatsApp.
 
-- **Framework:** Next.js 16.2.3 (App Router)
-- **Library:** React 19.2.4
-- **Language:** TypeScript (Strict typing, zero `any` policy)
-- **Styling:** Tailwind CSS v4, Sass, Vanilla CSS with custom properties (CSS variables)
-- **Database & Auth:** Firebase (`firebase` for client, `firebase-admin` for backend)
-- **AI Integration:** Vercel AI SDK (`ai`, `@ai-sdk/react`, `@ai-sdk/google`)
-- **Rate Limiting & Cache:** Upstash Redis (`@upstash/redis`, `@upstash/ratelimit`)
-- **Email Delivery:** Resend
-- **Media Management:** Cloudinary
-- **Form Validation:** Zod
-- **Security:** Google reCAPTCHA v3
-- **Icons:** Lucide React
+- **Framework:** Next.js 16.5.2 (App Router, Turbopack). Read `node_modules/next/dist/docs/` before writing Next.js code (see `AGENTS.md`).
+- **Library:** React 19.2
+- **Language:** TypeScript (strict, zero `any`)
+- **Styling:** Sass modules and CSS custom properties in `app/globals.css`. No Tailwind.
+- **Fonts:** Inter (body) and Space Grotesk (headings) through `next/font/google` in `app/layout.tsx`.
+- **Database & Auth:** Firebase (`firebase` on the client, `firebase-admin` on the server). Blog posts, news and portfolio projects live in Firestore and are edited in the `/admin` CMS.
+- **Rate limiting:** Upstash Redis (`@upstash/ratelimit`)
+- **Email:** Resend (contact form, newsletter)
+- **Media:** Cloudinary
+- **Validation:** Zod 4
+- **Security:** Google reCAPTCHA v3 on public forms
+- **Analytics:** `@vercel/analytics`, `@vercel/speed-insights`
+- **Tests:** Vitest (`npm test`)
+- **Hosting:** Vercel. A push to `main` deploys production in under a minute.
 
 ---
 
 ## 2. Architecture & Folder Structure
 
-The project strictly follows the Next.js App Router architecture:
-
-- **`/app`**: 
-  - `/[lang]/`: Client-facing pages with Internationalization (i18n).
-  - `/admin/`: Private CMS panel.
-  - `/actions/`: Global Server Actions.
-  - `/api/`: Route Handlers (e.g., `/api/auth` for managing Firebase Session Cookies).
-- **`/components`**: Domain-specific React components (`/chatbot`, `/nav`, `/portfolio`, `/ui`, `/theme`, etc.). Also includes `auth-guard.tsx` for route protection.
-- **`/lib`**: Core utilities, services, and configuration:
-  - `/actions`: Business logic and specific Server Actions.
-  - `/cms`, `/firebase`, `/i18n`: Centralized setups and integrations.
-  - `/validation`: Zod schemas.
-  - `/hooks`: Custom React hooks.
-  - `/emails`: Email templates.
-- **`/public` & `/assets`**: Static assets.
+- **`/app`**
+  - `/[lang]/(public)/`: public pages. Home, `servicios/[paquete]` (one page per package), `agencias` (white-label offer), `referidos` (referral terms), `blog` and `blog/[slug]`, `privacy`, `experience` (noindex).
+  - `/admin/`: private CMS.
+  - `/actions/`: Server Actions (contact, newsletter, LinkedIn).
+  - `/api/`: Route Handlers (`/api/auth` session cookies, `/api/unsubscribe`).
+  - `sitemap.ts`, `robots.ts`.
+- **`/components`**: one folder per domain (`main-hero`, `services`, `how-we-work`, `contact`, `package-page`, `agency-page`, `referral-page`, `portfolio`, `blog-highlights`, `theme`, `whatsapp-float`, ...).
+- **`/lib`**
+  - `constants.ts`: `SITE_URL` (always `https://camilopinzon.dev`; use it for absolute URLs) and the brands marquee.
+  - `i18n/translations.ts`: UI copy in es and en.
+  - `packages/`, `agencies/`, `referrals/`, `legal/`: page content in es and en.
+  - `whatsapp.ts`: WhatsApp links with prefilled messages.
+  - `theme/calculate-progress.ts`: light, dark and dynamic theme progress.
+  - `firebase/`, `cms/`, `emails/`, `validation/`, `seo/`, `hooks/`.
+- **`/scripts`**: `publish-post.mts` (blog), `publish-instagram.mts`, `create-test-accounts.mts`.
+- **`/content/blog/<slug>/`**: drafts and assets per post. The `instagram/` folders are never committed.
 
 ---
 
 ## 3. Security & Authentication
 
-- **Firebase Session Cookies:** Server Actions and private routes (CMS) are cryptographically protected by validating Firebase Session Cookies. Standard client-side Firebase Auth tokens are converted into HTTP-only session cookies via the `/api/auth` endpoint to ensure server-side security.
-- **Form Security:** All public-facing forms (e.g., contact) enforce Google reCAPTCHA v3 and Upstash rate-limiting.
+- **CMS:** Firebase Session Cookies (HTTP-only) created through `/api/auth`, checked in Server Actions and private routes.
+- **Public forms:** reCAPTCHA v3 plus Upstash rate limiting.
+- **Personal data:** the privacy policy follows Colombia's Ley 1581 of 2012 (`lib/legal/privacy-content.ts`). The contact form asks for consent.
 
 ---
 
 ## 4. Design System (Augen Pro)
 
-The project adheres to the **"Augen Pro"** design system, a light-themed, high-contrast, minimalist, and "future-forward" aesthetic comparable to Apple or Linear.
+Light, high-contrast, minimalist look in the style of Apple or Linear, with light, dark and dynamic (time-based) themes.
 
-### Key Tokens (Must strictly use CSS variables):
-- **Backgrounds:** Ghost White (`var(--color-ghost-white)`, `#f2f2f4`) for main surfaces; Canvas (`var(--color-canvas)`, `#fdfdfd`) for secondary layered surfaces.
-- **Text:** Midnight Ink (`var(--color-midnight-ink)`, `#0f1012`) for primary text; Slate Comment (`var(--color-slate-comment)`) for secondary.
-- **Accents/Interactive:** Future Blue (`var(--color-future-blue)`, `#0071e3`). **Strict rule: No other chromatic colors should be used for UI elements.**
+### Key tokens (always use the CSS variables, never hardcoded hex)
+- **Backgrounds:** `var(--color-ghost-white)` (`#f2f2f4`) for main surfaces, `var(--color-canvas)` (`#fdfdfd`) for cards.
+- **Text:** `var(--color-midnight-ink)` (`#0f1012`) primary, `var(--color-slate-comment)` secondary. The light value of the secondary gray is `#6b6b6b` so it reaches 4.5:1 (it was `#8f8f8f`, 2.9:1, until 2026-12-23).
+- **Accent:** `var(--color-future-blue)` (`#0071e3`), the only chromatic UI color.
+- Every color token is a `color-mix()` between its light and dark value driven by `--theme-progress` (0 light, 1 dark).
 
-### Typography & Spacing:
-- **Font:** `PP Neue Montreal` (`var(--font-pp-neue-montreal)`), weights 350 (Headings) and 400 (Body).
-- **Letter Spacing:** Tightly tracked at `-0.02em`.
-- **Spacing:** Extensive negative space. Section gaps are typically `94px` (`var(--section-gap)`).
-- **Radii:** 10px for standard buttons, 26px for pill buttons, 54px for large panels.
+### Typography & spacing
+- Tight tracking (`-0.02em`), generous negative space, spacing scale `--space-xs` to `--space-2xl`.
+- Radii: `--radius-md` 10px, `--radius-lg` 26px, `--radius-full` 54px.
 
-*Note: Recently, all legacy hardcoded hex colors and `.glass-panel` style utility classes were aggressively refactored out in favor of this token system.*
-
----
-
-## 5. Recent Accomplishments & Current State
-
-1. **Legacy Refactor ("Clean up Legacy Classes"):** Successfully purged all hardcoded colors, obsolete classes (`glass-panel`, `surface-card`), and static `rgba` values. Everything now correctly maps to the Augen Pro CSS variables across both the client-facing UI and the `/admin` CMS.
-2. **Dynamic Theme System:** 
-   - Implemented a `ThemeProvider` handling `light`, `dark`, and `dynamic` states, syncing with `localStorage`.
-   - Built a 3-way `ThemeSelector` pill toggle in the main navigation.
-   - Smooth transitions between themes are handled via CSS `color-mix` (`globals.css`), with an injected `theme-script.tsx` in `app/layout.tsx` to prevent FOUC (Flash of Unstyled Content).
-3. **LinkedIn Automation:** Integrated a Server Action (`app/actions/linkedin.ts`) into the CMS. When an admin saves and marks a post as published, the system automatically posts it to LinkedIn.
-4. **TypeScript & Linter Hardening:** Removed instances of `any` (replaced with `Record` or `unknown`), and resolved strict ESLint warnings (specifically `react-hooks/set-state-in-effect`). 
+Design and UI changes go through the `ui-ux-pro-max` skill and these tokens. Check every visual change at 320 and 375 px.
 
 ---
 
-## 6. Siguientes Pasos / Next Priorities (Where you should start)
+## 5. Current State (December 2026)
 
-**🎯 Main Task:** Refactor the CMS Admin panel data-fetching architecture.
+1. **Sales site:** home in the order hero, packages and prices, how we work, contact form, then portfolio, tools, news and blog. Package pages with problem, scope, price, deadline, guarantee and FAQ. Agencies and referral pages. WhatsApp button on every page.
+2. **Blog:** bilingual posts published from `content/blog/` with `npm run blog:publish`, each closing with the related package. LinkedIn posts are written by hand (the automation never worked).
+3. **SEO:** canonical, hreflang and Open Graph on every public page. `/es/blog` and `/en/blog` have their own title and description. Sitemap URLs use `SITE_URL`.
+4. **Theme system:** `ThemeProvider` (light, dark, dynamic), `ThemeSelector`, inline `theme-script.tsx` to avoid a flash. Dynamic mode is fully light 07:30–19:00, fully dark 20:30–06:00, with short transitions at dawn and dusk.
+5. **Quality:** `npx tsc --noEmit`, `npm run lint`, `npm test` (71 tests) and `npm run build` pass on `main`.
 
-1. **Migrate to Server Components:** Currently, the CMS Dashboard (`app/admin/(dashboard)/collections/[collectionId]/[docId]/page.tsx` and related components) relies on client-side `useEffect` for data fetching. This needs to be migrated to native Next.js Server Components for better performance and security.
-2. **Optimize Asynchronous Notifications:** During the CMS "Save" process, the LinkedIn automation and Newsletter triggers should be executed asynchronously (e.g., in the background or using `Promise.all()`) so they don't block the UI while waiting for 3rd-party API responses.
-3. **Global UI Notifications:** Replace native `alert()` calls in the CMS with a robust global notification system (Toasts) to handle success/error states gracefully.
+Copy that visitors read is written with the `copy-camilopinzon` skill and then passed through `humanizer` (see `CLAUDE.md`).
+
+---
+
+## 6. Next Priorities
+
+The work plan for the site is `.wbs/plan.md` (not versioned). Check `/wbs-status` before choosing what to do.
+
+Open items from the 2026-12-23 review:
+1. **Primary domain (owner, in Vercel):** make `camilopinzon.dev` the primary domain so `www` redirects to it. Today the apex redirects to `www` with a 307 while canonicals point to the apex.
+2. **Portfolio link (owner, in the CMS):** the Azahar project description links to a product page that returns 404.
+3. **Dynamic theme transitions:** around 06:45 and 19:45 the secondary gray and the background get close in tone. The contrast tests check whole hours only.
+
+CMS improvements still pending:
+1. **Server Components in the CMS:** `app/admin/(dashboard)/collections/[collectionId]/page.tsx` and `[docId]/page.tsx` still fetch data with `useEffect`.
+2. **Async notifications:** newsletter and LinkedIn triggers should not block the CMS save.
+3. **Toasts:** replace the native `alert()` calls in the CMS.
 
 ---
 
 ## 7. Strict AI Guidelines & Constraints
 
-If you (the AI) are taking over, you must abide by the following rules set for this workspace:
-
-1. **No Modifying Code Without Explicit "AUTHORIZE":** By default, the AI must propose changes but **never** execute commands or modify files unless the user explicitly includes the word **"AUTHORIZE"** (or "AUTORIZO") in their prompt.
-2. **Mobile-First & a11y:** All Tailwind implementations must start mobile-first. Strict accessibility (ARIA labels, alt tags, keyboard focus states) is mandatory.
-3. **Zero `any` Policy:** Do not introduce `any` in TypeScript. Strongly type all interfaces.
-4. **Always verify compilation:** Always run `npx tsc --noEmit` locally after modifying types to ensure no build breaks are introduced.
-5. **No `useEffect` for Data Fetching:** As per modern Next.js App Router paradigms, prioritize Server Components and Server Actions over client-side data fetching unless interactivity demands it.
+1. **Ask before acting:** propose changes and wait for an explicit go-ahead. Never commit, push, merge or deploy unless the owner asks for that specific action.
+2. **Mobile-first & a11y:** start from mobile; ARIA labels, alt text, keyboard focus and 4.5:1 contrast are mandatory.
+3. **Zero `any`:** type every interface.
+4. **Verify:** run `npx tsc --noEmit`, lint and tests after changes, and check visual changes in the browser.
+5. **No `useEffect` for data fetching:** prefer Server Components and Server Actions.
+6. **Private business data never goes in this repo:** the business plan lives outside version control.
