@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { getTranslations } from "@/lib/i18n/translations";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import WhatsAppLink from "@/components/whatsapp-link/whatsapp-link";
 import { useReveal } from "@/lib/hooks/use-reveal";
 import styles from "./how-we-work.module.scss";
 
@@ -61,14 +62,14 @@ export default function HowWeWork({ lang = "en" }: { lang?: string }) {
 
         <div className={styles.actions} data-reveal>
           {whatsappUrl ? (
-            <a
+            <WhatsAppLink
               className={styles.cta}
               href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              location="how_we_work"
+              lang={lang}
             >
               {t.hero.btnDiagnostic}
-            </a>
+            </WhatsAppLink>
           ) : (
             <button
               type="button"

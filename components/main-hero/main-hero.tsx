@@ -4,6 +4,7 @@ import { Fragment, useRef, useState, useEffect } from "react";
 import type { CSSProperties } from "react";
 import { getTranslations } from "@/lib/i18n/translations";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import WhatsAppLink from "@/components/whatsapp-link/whatsapp-link";
 import styles from "./main-hero.module.scss";
 
 function scrollToSection(id: string): void {
@@ -95,14 +96,14 @@ export default function MainHero({ lang }: { lang: string }) {
 
         <div className={styles.actions}>
           {whatsappUrl ? (
-            <a
+            <WhatsAppLink
               className={styles.btnPrimary}
               href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              location="hero"
+              lang={lang}
             >
               {t.hero.btnDiagnostic}
-            </a>
+            </WhatsAppLink>
           ) : (
             <button
               type="button"

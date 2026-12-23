@@ -11,6 +11,7 @@ import News from "@/components/news/news";
 import Contact from "@/components/contact/contact";
 
 import { getTranslations } from "@/lib/i18n/translations";
+import { buildHomeJsonLd } from "@/lib/seo/home-json-ld";
 
 export const revalidate = 3600;
 
@@ -23,7 +24,7 @@ export async function generateMetadata({
   const t = getTranslations(lang);
 
   return {
-    title: t.seo.title,
+    title: { absolute: t.seo.title },
     description: t.seo.description,
     keywords: t.seo.keywords,
     alternates: {
@@ -68,48 +69,7 @@ export default async function Home({
   const posts = await getRecentPosts(lang, 7);
   const newsList = await getRecentNews(lang, 3);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `https://camilopinzon.dev/${lang}#organization`,
-        name: "Camilo Pinzón",
-        url: `https://camilopinzon.dev/${lang}`,
-        logo: "https://camilopinzon.dev/profile.webp",
-        sameAs: [
-          "https://github.com/CamiloPinzon",
-          "https://www.linkedin.com/in/camilo-pinzon/",
-        ],
-        description:
-          lang === "es"
-            ? "Empresa de desarrollo web y soluciones de software de alto impacto. Nos especializamos en React, Next.js y experiencias digitales premium."
-            : "Custom web development agency specializing in React, Next.js, and high-impact digital solutions.",
-        address: {
-          "@type": "PostalAddress",
-          addressCountry: "CO",
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": `https://camilopinzon.dev/${lang}#website`,
-        url: `https://camilopinzon.dev/${lang}`,
-        name: "Camilo Pinzón",
-        publisher: {
-          "@id": `https://camilopinzon.dev/${lang}#organization`
-        }
-      },
-      {
-        "@type": "ContactPage",
-        "@id": `https://camilopinzon.dev/${lang}#contacto`,
-        url: `https://camilopinzon.dev/${lang}#contacto`,
-        name: lang === "es" ? "Contacto - Camilo Pinzón" : "Contact - Camilo Pinzón",
-        mainEntity: {
-          "@id": `https://camilopinzon.dev/${lang}#organization`
-        }
-      }
-    ]
-  };
+  const jsonLd = buildHomeJsonLd(lang);
 
   return (
     <main>

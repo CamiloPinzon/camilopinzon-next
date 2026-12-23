@@ -157,7 +157,7 @@ export const PACKAGE_CONTENT: Partial<
         "Envíos con las tarifas por ciudad o zona que tú definas.",
         "Aviso de cada pedido para ti por WhatsApp, correo o Telegram, o varios a la vez.",
         "Confirmación para tu cliente en el idioma en que compró: por correo y, si lo activas, también por WhatsApp con la API oficial.",
-        "Conexión con tu plataforma de facturación digital, para que cada pedido pagado genere su factura. Necesita tener plugin o API, es decir, una forma de conectarse.",
+        "Conexión con tu plataforma de facturación digital, para que cada pedido pagado genere su factura. Tu plataforma debe tener plugin o API, es decir, una forma de conectarse.",
         "Política de datos y borradores de términos y devoluciones para que los revises.",
         "Una capacitación grabada de 1 hora para cargar productos y revisar pedidos.",
         "Dos rondas de ajustes antes de publicar.",

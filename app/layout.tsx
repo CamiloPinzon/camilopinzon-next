@@ -29,16 +29,16 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "Camilo Pinzon — Frontend Developer",
+    default: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
     template: "%s — Camilo Pinzon",
   },
   description:
-    "Frontend developer especializado en React, Next.js y experiencias digitales de alto impacto. Portfolio, blog y contacto.",
+    "Hacemos páginas web, tiendas en línea y automatización de WhatsApp para pymes en Bogotá y Colombia.",
   metadataBase: new URL("https://camilopinzon.dev"),
   openGraph: {
     type: "website",
-    title: "Camilo Pinzón — Frontend Developer",
-    description: "Frontend developer especializado en React, Next.js y experiencias digitales de alto impacto. Portfolio, blog y contacto.",
+    title: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
+    description: "Hacemos páginas web, tiendas en línea y automatización de WhatsApp para pymes en Bogotá y Colombia.",
     siteName: "Camilo Pinzón",
     locale: "es_CO",
     alternateLocale: "en_US",
@@ -47,14 +47,14 @@ export const metadata: Metadata = {
         url: "/social/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Camilo Pinzón — Frontend Developer",
+        alt: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Camilo Pinzón — Frontend Developer",
-    description: "Frontend developer especializado en React, Next.js y experiencias digitales de alto impacto.",
+    title: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
+    description: "Hacemos páginas web, tiendas en línea y automatización de WhatsApp para pymes en Bogotá y Colombia.",
     images: ["/social/twitter-card.png"],
     creator: "@CamiloPinzonDev",
   },

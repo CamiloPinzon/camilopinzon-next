@@ -12,7 +12,7 @@ export async function generateMetadata({
   const t = getTranslations(lang);
 
   return {
-    title: t.seo.title,
+    title: { absolute: t.seo.title },
     description: t.seo.description,
     keywords: t.seo.keywords,
     openGraph: {

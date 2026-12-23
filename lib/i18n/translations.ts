@@ -14,7 +14,7 @@ const translations = {
     hero: {
       profileLabel: "Profile information",
       aboutLabel: "About us",
-      bio: "A dedicated engineering team. We design, build, and scale premium digital products with high performance, accessibility, and clean code at their core.",
+      bio: "We build websites, online stores and WhatsApp automation for small businesses, with clear deadlines and published prices.",
       contactLabel: "Contact",
       emailLink: "Send us an email",
       contactBtn: "Contact us",
@@ -301,11 +301,11 @@ const translations = {
       ariaLabel: "Blog subscription",
     },
     seo: {
-      title: "Camilo Pinzón — Tech Services & Web Development",
-      description: "Custom web development agency specializing in React, Next.js, and high-impact digital solutions. Explore our success stories, services, and corporate expertise.",
-      keywords: ["Camilo Pinzon", "Web Development Agency", "Software Development Company", "React", "Next.js", "JavaScript", "TypeScript", "Colombia", "Remote"],
-      ogTitle: "Camilo Pinzón — High-Performance Web Services",
-      ogDescription: "Creating robust software architectures and stunning visual interfaces. Available for dedicated hiring and corporate contracts worldwide.",
+      title: "Camilo Pinzón | Websites and stores with WhatsApp",
+      description: "We build websites, online stores and WhatsApp automation for small businesses in Bogotá and across Colombia. Listed prices, delivered in business days.",
+      keywords: ["Camilo Pinzon", "website for small business", "online store Colombia", "WhatsApp automation", "website with WhatsApp button", "web design Bogotá", "WhatsApp Business catalog", "website care plan"],
+      ogTitle: "Your business on Google and WhatsApp, at a clear price",
+      ogDescription: "Four packages for small businesses: a website from COP 2,400,000, an online store, WhatsApp automation and monthly upkeep.",
     },
   },
   es: {
@@ -321,7 +321,7 @@ const translations = {
     hero: {
       profileLabel: "Información de perfil",
       aboutLabel: "Sobre nosotros",
-      bio: "Equipo dedicado al desarrollo web premium. Diseñamos, construimos y escalamos productos digitales de alto rendimiento con código limpio y accesibilidad nativa.",
+      bio: "Hacemos páginas web, tiendas en línea y automatización de WhatsApp para pymes, con plazos claros y precios publicados.",
       contactLabel: "Contacto",
       emailLink: "Envíanos un correo",
       contactBtn: "Contáctanos",
@@ -604,11 +604,11 @@ const translations = {
       ariaLabel: "Suscripción al blog",
     },
     seo: {
-      title: "Camilo Pinzón — Servicios Tecnológicos & Desarrollo Web",
-      description: "Empresa de desarrollo web y soluciones de software de alto impacto. Nos especializamos en React, Next.js y experiencias digitales premium.",
-      keywords: ["Camilo Pinzon", "Agencia de Desarrollo Web", "Empresa de Software", "React", "Next.js", "JavaScript", "TypeScript", "Colombia", "Remoto"],
-      ogTitle: "Camilo Pinzón — Servicios Tecnológicos Premium",
-      ogDescription: "Creando arquitecturas de software robustas e interfaces visuales deslumbrantes. Disponibles para contratación dedicada y proyectos corporativos.",
+      title: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
+      description: "Hacemos páginas web, tiendas en línea y automatización de WhatsApp para pymes en Bogotá y Colombia. Precios publicados y entrega en días hábiles.",
+      keywords: ["Camilo Pinzon", "página web para pymes", "tienda en línea Colombia", "automatización de WhatsApp", "página web con botón de WhatsApp", "diseño web Bogotá", "catálogo de WhatsApp Business", "mantenimiento de página web"],
+      ogTitle: "Tu negocio en Google y en WhatsApp, con precio claro",
+      ogDescription: "Cuatro paquetes para pymes: página web desde 2.400.000 COP, tienda en línea, automatización de WhatsApp y mantenimiento mensual.",
     },
   },
 };
