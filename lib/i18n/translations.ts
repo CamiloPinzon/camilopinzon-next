@@ -27,7 +27,6 @@ const translations = {
       btnDiagnostic: "Book your free assessment",
       btnPackages: "See packages and prices",
       whatsappMessage: "Hi, I'd like to book a free assessment for my business.",
-      statYears: "Years of experience",
     },
     techStack: {
       sectionLabel: "Tools & Infrastructure",
@@ -335,7 +334,6 @@ const translations = {
       btnDiagnostic: "Agenda tu diagnóstico gratis",
       btnPackages: "Ver paquetes y precios",
       whatsappMessage: "Hola, quiero agendar un diagnóstico gratis para mi negocio.",
-      statYears: "Años de experiencia",
     },
     techStack: {
       sectionLabel: "Herramientas & Infraestructura",
