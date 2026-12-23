@@ -96,6 +96,31 @@ const translations = {
       closingTitle: "Is this the package for you?",
       closingText: "Send us a message and we'll tell you what we need to get started.",
     },
+    howWeWork: {
+      title: "How we",
+      titleEm: "work",
+      subtitle: "What happens between your first message and delivery.",
+      steps: [
+        {
+          title: "Free 20-minute assessment",
+          text: "You tell us what you sell and where you sell it today, and we tell you which package fits.",
+        },
+        {
+          title: "30% to start",
+          text: "For Starter, Store and WhatsApp Automation you pay a 30% deposit and send us your material, such as logo, photos and prices. The clock starts the business day after we have both.",
+        },
+        {
+          title: "Delivery in business days",
+          text: "Starter in 7, Store in 15 and WhatsApp Automation in 5, once your Meta account is verified. You pay the other 70% on delivery, before we publish.",
+        },
+        {
+          title: "Deposit guarantee on the Store",
+          text: "Your store is taking payments in 15 business days or we refund your deposit. Time the payment gateway or Meta take to approve your account doesn't count.",
+          linkLabel: "Read the Store terms",
+          linkSlug: "tienda",
+        },
+      ],
+    },
     services: {
       ariaLabel: "Services offered",
       sectionLabel: "Our Services",
@@ -377,6 +402,31 @@ const translations = {
       guaranteeTitle: "Garantía",
       closingTitle: "¿Es el paquete que necesitas?",
       closingText: "Escríbenos y te decimos qué necesitamos para empezar.",
+    },
+    howWeWork: {
+      title: "Cómo",
+      titleEm: "trabajamos",
+      subtitle: "Lo que pasa desde que nos escribes hasta que entregamos.",
+      steps: [
+        {
+          title: "Diagnóstico gratis de 20 minutos",
+          text: "Nos cuentas qué vendes y dónde vendes hoy, y te decimos qué paquete te sirve.",
+        },
+        {
+          title: "30 % para empezar",
+          text: "En Arranque, Tienda y Automatización de WhatsApp pagas un anticipo del 30 % y nos envías tu material, como logo, fotos y precios. El plazo cuenta desde el día hábil siguiente a que tenemos las dos cosas.",
+        },
+        {
+          title: "Entrega en días hábiles",
+          text: "Arranque en 7, Tienda en 15 y Automatización de WhatsApp en 5, con tu cuenta de Meta ya verificada. El 70 % restante lo pagas contra entrega, antes de publicar.",
+        },
+        {
+          title: "Garantía del anticipo en la Tienda",
+          text: "Te entregamos la tienda cobrando en 15 días hábiles o te devolvemos el anticipo. No cuenta el tiempo que la pasarela de pagos o Meta tarden en aprobar tu cuenta.",
+          linkLabel: "Ver las condiciones de la Tienda",
+          linkSlug: "tienda",
+        },
+      ],
     },
     services: {
       ariaLabel: "Servicios ofrecidos",
