@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { getTranslations } from "@/lib/i18n/translations";
+import BlogCta from "@/components/blog-cta/blog-cta";
 import { Metadata } from "next";
 
 export const revalidate = 3600;
@@ -352,6 +353,8 @@ export default async function BlogPostPage({
           </div>
         </section>
       )}
+
+      <BlogCta lang={lang} tag={post.tag} />
     </article>
   );
 }
