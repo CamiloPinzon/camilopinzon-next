@@ -301,6 +301,11 @@ const translations = {
       errorUnexpected: "Unexpected error.",
       ariaLabel: "Blog subscription",
     },
+    whatsappFloat: {
+      label: "WhatsApp",
+      ariaLabel: "Message us on WhatsApp",
+      blogMessage: "Hi, I read your blog and I'd like to talk about my business.",
+    },
     seo: {
       title: "Camilo Pinzón | Websites and stores with WhatsApp",
       description: "We build websites, online stores and WhatsApp automation for small businesses in Bogotá and across Colombia. Listed prices, delivered in business days.",
@@ -604,6 +609,11 @@ const translations = {
       errorDefault: "Error al suscribirte.",
       errorUnexpected: "Error inesperado.",
       ariaLabel: "Suscripción al blog",
+    },
+    whatsappFloat: {
+      label: "WhatsApp",
+      ariaLabel: "Escríbenos por WhatsApp",
+      blogMessage: "Hola, leí su blog y quisiera hablar de mi negocio.",
     },
     seo: {
       title: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
