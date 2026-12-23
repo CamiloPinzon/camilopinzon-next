@@ -29,11 +29,6 @@ export const BRANDS: Brand[] = [
     logo: "/brands/pyl-constructor.webp",
   },
   {
-    name: "Divina Granola",
-    url: "https://divinagranola.com.co/",
-    logo: "/brands/divina-granola.png",
-  },
-  {
     name: "DELASIERRA",
     url: "https://delasierra.vercel.app/",
     logo: "/brands/delasierra.webp",
