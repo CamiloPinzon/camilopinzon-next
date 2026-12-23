@@ -1,0 +1,32 @@
+import { track } from "@vercel/analytics";
+
+/**
+ * Eventos de conversión del sitio, para el panel de Vercel Analytics.
+ * Las propiedades son siempre categorías (lugar, paquete, idioma), nunca datos
+ * personales: ni nombre, ni correo, ni número, ni lo que escribe la persona.
+ */
+export type WhatsAppLocation =
+  | "hero"
+  | "how_we_work"
+  | "package_card"
+  | "package_page";
+
+interface ConversionEvents {
+  /** Clic en un botón que abre WhatsApp. */
+  whatsapp_click: { location: WhatsAppLocation; package?: string; lang: string };
+  /** Solicitud de diagnóstico enviada con éxito desde el formulario. */
+  form_submit: { form: "diagnostic"; package: string; lang: string };
+  /** Clic en el botón de un paquete (tarjeta del home). */
+  package_click: { package: string; lang: string };
+}
+
+export function trackEvent<N extends keyof ConversionEvents>(
+  name: N,
+  props: ConversionEvents[N],
+) {
+  // Vercel descarta las propiedades undefined; las quitamos para no enviarlas.
+  const clean = Object.fromEntries(
+    Object.entries(props).filter(([, v]) => v !== undefined),
+  ) as Record<string, string>;
+  track(name, clean);
+}

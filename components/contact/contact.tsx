@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { getTranslations } from "@/lib/i18n/translations";
 import { executeRecaptcha } from "@/lib/recaptcha";
+import { trackEvent } from "@/lib/analytics";
 import { submitContact } from "@/app/actions/contact";
 import { CONTACT_CHANNELS, CONTACT_PACKAGES } from "@/lib/validation/schemas";
 import Button from "@/components/ui/button/button";
@@ -48,6 +49,11 @@ function ContactFormInner({
       const result = await submitContact(formData);
 
       if (result.success) {
+        trackEvent("form_submit", {
+          form: "diagnostic",
+          package: String(formData.get("package") ?? ""),
+          lang,
+        });
         setStatus({
           type: "success",
           message: t.contact.successMsg || "Message sent successfully!",

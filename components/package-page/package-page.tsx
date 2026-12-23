@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "@/lib/i18n/translations";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import WhatsAppLink from "@/components/whatsapp-link/whatsapp-link";
 import { CONTACT_HASH } from "@/lib/config/nav-links";
 import type { PackageContent } from "@/lib/packages/package-content";
 import styles from "./package-page.module.scss";
@@ -21,15 +22,16 @@ export default function PackagePage({
 
   const whatsappUrl = getWhatsAppUrl(pkg.whatsappMessage);
   const cta = whatsappUrl ? (
-    <a
+    <WhatsAppLink
       className={styles.cta}
       href={whatsappUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+      location="package_page"
+      packageSlug={slug}
+      lang={lang}
       aria-label={pkg.ctaAria}
     >
       {pkg.cta}
-    </a>
+    </WhatsAppLink>
   ) : (
     <Link className={styles.cta} href={`/${lang}/#${CONTACT_HASH}`}>
       {t.nav.contact}

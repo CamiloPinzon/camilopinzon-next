@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { getTranslations } from "@/lib/i18n/translations";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
+import WhatsAppLink from "@/components/whatsapp-link/whatsapp-link";
 import { useReveal } from "@/lib/hooks/use-reveal";
 import styles from "./services.module.scss";
 
@@ -61,15 +63,19 @@ export default function Services({ lang = "en" }: { lang?: string }) {
                 <p className={styles.note}>{pkg.note}</p>
 
                 {whatsappUrl ? (
-                  <a
+                  <WhatsAppLink
                     className={styles.cta}
                     href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    location="package_card"
+                    packageSlug={pkg.slug}
+                    lang={lang}
                     aria-label={pkg.ctaAria}
+                    onClick={() =>
+                      trackEvent("package_click", { package: pkg.slug, lang })
+                    }
                   >
                     {pkg.cta}
-                  </a>
+                  </WhatsAppLink>
                 ) : (
                   <button
                     type="button"
