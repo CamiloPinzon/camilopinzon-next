@@ -5,7 +5,7 @@ import BlogHighlights from "@/components/blog-highlights/blog-highlights";
 import Brands from "@/components/brands/brands";
 import { getRecentPosts, getRecentNews } from "@/lib/firebase/server-queries";
 import Services from "@/components/services/services";
-import Portfolio from "@/components/portfolio/portfolio";
+// import Portfolio from "@/components/portfolio/portfolio"; // Casos de éxito: oculto temporalmente, ver CLAUDE.md
 import HowWeWork from "@/components/how-we-work/how-we-work";
 import News from "@/components/news/news";
 import Contact from "@/components/contact/contact";
@@ -81,7 +81,8 @@ export default async function Home({
       <Services lang={lang} />
       <HowWeWork lang={lang} />
       <Contact lang={lang} />
-      <Portfolio lang={lang} />
+      {/* Casos de éxito: oculta temporalmente, ver CLAUDE.md. Se retomará con casos propios de camilopinzon.dev */}
+      {/* <Portfolio lang={lang} /> */}
       <TechStack lang={lang} />
       <News newsList={newsList} lang={lang} />
       <BlogHighlights posts={posts} lang={lang} />

@@ -1,6 +1,6 @@
 import { type ComponentType } from "react";
 
-import CodeIcon from "@/assets/icons/code-icon";
+// import CodeIcon from "@/assets/icons/code-icon"; // Casos de éxito: oculto temporalmente, ver CLAUDE.md
 import GitHubIcon from "@/assets/icons/github-icon";
 import InstagramIcon from "@/assets/icons/instagram-icon";
 import LinkedInIcon from "@/assets/icons/linkedin-icon";
@@ -28,7 +28,8 @@ const SOCIALS: {
     href: "https://github.com/CamiloPinzon",
     Icon: GitHubIcon,
   },
-  { key: "portfolio", label: "Portfolio", href: "#proyectos", Icon: CodeIcon },
+  // Casos de éxito: oculto temporalmente, ver CLAUDE.md
+  // { key: "portfolio", label: "Portfolio", href: "#proyectos", Icon: CodeIcon },
   {
     key: "instagram",
     label: "Instagram",

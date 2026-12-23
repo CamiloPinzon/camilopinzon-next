@@ -13,7 +13,7 @@ export interface NavLink {
 export const NAV_LINKS: NavLink[] = [
   { labelKey: "home", hash: "inicio" },
   { labelKey: "services", hash: "servicios" },
-  { labelKey: "portfolio", hash: "portafolio" },
+  // { labelKey: "portfolio", hash: "portafolio" }, // Casos de éxito: oculto temporalmente, ver CLAUDE.md
   { labelKey: "news", hash: "novedades" },
   { labelKey: "blog", hash: "blogs" },
 ];
