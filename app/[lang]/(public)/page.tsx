@@ -79,12 +79,12 @@ export default async function Home({
       />
       <MainHero lang={lang} />
       <Services lang={lang} />
-      <Portfolio lang={lang} />
       <HowWeWork lang={lang} />
-      <News newsList={newsList} lang={lang} />
-      <TechStack lang={lang} />
-      <BlogHighlights posts={posts} lang={lang} />
       <Contact lang={lang} />
+      <Portfolio lang={lang} />
+      <TechStack lang={lang} />
+      <News newsList={newsList} lang={lang} />
+      <BlogHighlights posts={posts} lang={lang} />
       <Brands lang={lang} />
     </main>
   );
