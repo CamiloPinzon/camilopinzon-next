@@ -5,6 +5,7 @@ import { Resend } from "resend";
 import { newsletterSchema } from "@/lib/validation/schemas";
 import { getTranslations } from "@/lib/i18n/translations";
 import { renderNewsletterWelcomeHtml, renderNewPostHtml } from "@/lib/emails/templates";
+import { SITE_URL } from "@/lib/constants";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -100,7 +101,7 @@ export async function notifySubscribersAboutNewPostAction(formData: PostFormData
     const snapshot = await subscribersRef.where("status", "==", "active").get();
     
     const senderEmail = process.env.RESEND_SENDER_EMAIL || "hola@camilopinzon.com";
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://camilopinzon.com";
+    const siteUrl = SITE_URL;
 
     const emailsToSend: { to: string; lang: string }[] = [];
 

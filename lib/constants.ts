@@ -1,5 +1,11 @@
 // Shared application constants
 
+/**
+ * Public site origin. Fixed on purpose so the sitemap and newsletter links match
+ * the canonicals and metadataBase; an env fallback used to produce camilopinzon.com URLs.
+ */
+export const SITE_URL = "https://camilopinzon.dev";
+
 export interface Brand {
   name: string;
   url: string;
