@@ -3,7 +3,7 @@ import SocialLinks from "../social-links/social-links";
 import FooterNewsletterForm from "./footer-newsletter-form";
 import styles from "./footer.module.scss";
 import { getTranslations } from "@/lib/i18n/translations";
-import { NAV_LINKS, CONTACT_HASH, packageHref } from "@/lib/config/nav-links";
+import { NAV_LINKS, CONTACT_HASH, AGENCIES_PATH, packageHref } from "@/lib/config/nav-links";
 import { PRIVACY_PATH } from "@/lib/config/privacy";
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -22,6 +22,7 @@ export default function Footer({ lang = "en" }: { lang?: string }) {
       ...(link.labelKey === "services" ? packageLinks : []),
     ]),
     { label: t.nav.contact, href: `/${lang}/#${CONTACT_HASH}` },
+    { label: t.footer.agenciesLink, href: `/${lang}/${AGENCIES_PATH}` },
   ];
 
   return (

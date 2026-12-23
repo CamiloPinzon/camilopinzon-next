@@ -23,5 +23,8 @@ export function packageHref(lang: string, slug: string): string {
   return `/${lang}/servicios/${slug}`;
 }
 
+/** Página para agencias en marca blanca: /es/agencias (enlazada solo desde el pie) */
+export const AGENCIES_PATH = "agencias";
+
 /** Contact CTA — rendered separately as a button in nav and footer */
 export const CONTACT_HASH = "contacto";
