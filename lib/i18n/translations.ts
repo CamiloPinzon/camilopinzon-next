@@ -205,12 +205,6 @@ const translations = {
       viewProject: "View Case Study",
       items: [
         {
-          title: "AI-Powered Platform & CMS",
-          description:
-            "Designed and engineered a high-performance custom web application and CMS using Next.js, React 19, and TypeScript. Implemented an autonomous business assistant powered by Google Gemini Flash and live RAG context.",
-          tags: ["Next.js", "React 19", "Gemini AI", "TypeScript", "SCSS"],
-        },
-        {
           title: "Google Wallet / Pay Forms",
           description:
             "We engineered frontend forms and managed CMS content for the global Google Wallet platform. We resolved complex architectural challenges like full RTL (Right-to-Left) and LTR layout support.",
