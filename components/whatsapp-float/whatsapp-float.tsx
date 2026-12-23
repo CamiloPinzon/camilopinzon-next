@@ -4,14 +4,16 @@ import { usePathname } from "next/navigation";
 import { getTranslations } from "@/lib/i18n/translations";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import WhatsAppLink from "@/components/whatsapp-link/whatsapp-link";
-import { AGENCIES_PATH } from "@/lib/config/nav-links";
+import { AGENCIES_PATH, REFERRALS_PATH } from "@/lib/config/nav-links";
 import { getAgencyContent } from "@/lib/agencies/agency-content";
+import { getReferralContent } from "@/lib/referrals/referral-content";
 import styles from "./whatsapp-float.module.scss";
 
 /**
  * Mensaje prellenado según la página: en la de un paquete habla de ese paquete,
  * en el blog de lo que leyó la persona, en la de agencias pide los precios de
- * marca blanca y en el resto pide el diagnóstico.
+ * marca blanca, en la de referidos ofrece recomendar un negocio y en el resto
+ * pide el diagnóstico.
  */
 function pickMessage(
   t: ReturnType<typeof getTranslations>,
@@ -27,6 +29,9 @@ function pickMessage(
   if (section === "blog") return { message: t.whatsappFloat.blogMessage };
   if (section === AGENCIES_PATH) {
     return { message: getAgencyContent(lang).whatsappMessage };
+  }
+  if (section === REFERRALS_PATH) {
+    return { message: getReferralContent(lang).whatsappMessage };
   }
   return { message: t.hero.whatsappMessage };
 }

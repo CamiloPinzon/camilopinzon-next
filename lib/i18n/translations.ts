@@ -74,6 +74,7 @@ const translations = {
       newsletterNote: "By subscribing you accept our",
       privacyLink: "data policy",
       agenciesLink: "For agencies",
+      referralsLink: "Referrals",
     },
     brands: {
       title: "Brands that trust our work",
@@ -382,6 +383,7 @@ const translations = {
       newsletterNote: "Al suscribirte aceptas nuestra",
       privacyLink: "política de datos",
       agenciesLink: "Para agencias",
+      referralsLink: "Referidos",
     },
     brands: {
       title: "Marcas que confían en nuestro trabajo",

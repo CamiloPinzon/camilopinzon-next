@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "": 1.0,
     "/blog": 0.8,
     "/agencias": 0.6,
+    "/referidos": 0.5,
     "/privacy": 0.3,
   };
   const staticRoutes = Object.keys(staticPriority).flatMap((route) =>

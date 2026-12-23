@@ -26,5 +26,8 @@ export function packageHref(lang: string, slug: string): string {
 /** Página para agencias en marca blanca: /es/agencias (enlazada solo desde el pie) */
 export const AGENCIES_PATH = "agencias";
 
+/** Página del programa de referidos: /es/referidos (enlazada solo desde el pie) */
+export const REFERRALS_PATH = "referidos";
+
 /** Contact CTA — rendered separately as a button in nav and footer */
 export const CONTACT_HASH = "contacto";
