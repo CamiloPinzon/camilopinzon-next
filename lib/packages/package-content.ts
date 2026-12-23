@@ -268,6 +268,232 @@ export const PACKAGE_CONTENT: Partial<
       ],
     },
   },
+  "automatizacion-whatsapp": {
+    es: {
+      metaTitle: "Automatización de WhatsApp: respuestas y recordatorios",
+      metaDescription:
+        "Tu WhatsApp responde las preguntas de siempre y recuerda las citas, en español e inglés. 1.800.000 COP, en 5 días hábiles.",
+      problem: [
+        "Contestas las mismas preguntas todo el día: horarios, precios, ubicación. Y cuando se te pasa confirmar una cita, el cliente no llega.",
+        "La automatización responde lo de siempre y recuerda cada cita desde tu propio número, en el idioma que elija quien escribe. Lo que no entiende te lo pasa a ti. Es un adicional: se contrata con un Arranque o una Tienda, o sola si ya tienes una cuenta de WhatsApp Business verificada por Meta.",
+      ],
+      includes: [
+        "La cuenta de la API oficial de WhatsApp Business (la conexión autorizada por Meta para automatizar mensajes), a tu nombre. Si ya contrataste la Tienda, esta cuenta ya existe.",
+        "Hasta 3 flujos, cada uno en español y en inglés. Al empezar la conversación, un botón deja elegir el idioma.",
+        "Flujo 1: respuestas a preguntas frecuentes con botones. Horarios, precios, ubicación y hasta 10 preguntas más.",
+        "Flujo 2: confirmación de cita o de pedido.",
+        "Flujo 3: recordatorio de cita o de pedido.",
+        "Las plantillas de mensajes, una por idioma, enviadas a Meta para que las apruebe.",
+        "Solo escribimos a quien aceptó recibir mensajes tuyos.",
+        "Cuando el flujo no entiende algo, pasa la conversación a ti.",
+        "Una prueba con 10 mensajes reales antes de entregar.",
+        "Una guía de una página para manejar la bandeja de mensajes.",
+        "Una ronda de ajustes.",
+      ],
+      excludes: [
+        "Envíos masivos de promociones a gente que no te escribió. Meta puede bloquear tu número y no lo hacemos.",
+        "Un asistente con inteligencia artificial que converse libremente.",
+        "Personas que atiendan los chats.",
+        "Más de 3 flujos.",
+        "Otros idiomas además de español e inglés.",
+        "Un sistema de reservas. Leemos la agenda de tu Google Calendar o de una hoja de cálculo.",
+        "Conexión con un CRM (el programa donde llevas tus clientes) o con un sistema contable.",
+        "Avisos por Telegram. Este paquete trabaja solo dentro de WhatsApp.",
+        "El costo de los mensajes. Se lo pagas a Meta, por mensaje entregado.",
+        "La verificación de tu negocio en Meta. La tramitamos contigo, pero el tiempo lo decide Meta.",
+      ],
+      payment:
+        "Pagas 540.000 COP para empezar (30 %) y 1.260.000 COP contra entrega (70 %), antes de publicar. Precios finales, sin IVA.",
+      faq: [
+        {
+          question: "¿Qué necesitan de mí para empezar?",
+          answer:
+            "Un número de WhatsApp Business que no esté en uso en otra API, acceso a tu cuenta de Meta, tu agenda o tu lista de pedidos, y las respuestas a tus preguntas frecuentes en español. El inglés lo hacemos nosotros.",
+        },
+        {
+          question: "¿Desde cuándo cuentan los 5 días hábiles?",
+          answer:
+            "Desde el día hábil siguiente a que recibimos todo el material y tu cuenta de Meta verificada. Si tardas más de 2 días hábiles en responder o aprobar algo, el plazo se corre los mismos días.",
+        },
+        {
+          question: "¿Cuánto cuestan los mensajes?",
+          answer:
+            "Meta cobra por cada mensaje entregado y lo pagas tú, directo a Meta. El valor depende del tipo de mensaje y de tu volumen. Antes de firmar te mostramos el cálculo con la tarifa vigente.",
+        },
+        {
+          question: "¿Puedo contratarla sin tener una página con ustedes?",
+          answer:
+            "Sí, si ya tienes una cuenta de WhatsApp Business verificada en Meta. Si no la tienes, la verificación de tu negocio es el primer paso y la tramitamos contigo.",
+        },
+      ],
+    },
+    en: {
+      metaTitle: "WhatsApp automation: replies and reminders",
+      metaDescription:
+        "Your WhatsApp answers the usual questions and reminds people of their appointments, in Spanish and English. COP 1,800,000, in 5 business days.",
+      problem: [
+        "You answer the same questions all day: hours, prices, location. And when you forget to confirm an appointment, the customer doesn't show up.",
+        "The automation answers the usual questions and reminds people of each appointment from your own number, in the language the sender picks. Anything it can't handle comes to you. It is an add-on: you take it with a Starter or a Store, or on its own if you already have a WhatsApp Business account verified by Meta.",
+      ],
+      includes: [
+        "An official WhatsApp Business API account (the connection Meta approves for automating messages), in your name. If you already took the Store, this account exists.",
+        "Up to 3 flows, each in Spanish and English. At the start of the conversation, a button lets the person pick the language.",
+        "Flow 1: answers to frequent questions with buttons. Hours, prices, location and up to 10 more questions.",
+        "Flow 2: appointment or order confirmation.",
+        "Flow 3: appointment or order reminder.",
+        "The message templates, one per language, sent to Meta for approval.",
+        "We only message people who agreed to hear from you.",
+        "When the flow doesn't understand something, it hands the conversation to you.",
+        "A test with 10 real messages before we deliver.",
+        "A one-page guide to managing your inbox.",
+        "One round of adjustments.",
+      ],
+      excludes: [
+        "Mass promotions sent to people who never wrote to you. Meta can block your number, so we don't do it.",
+        "An AI assistant that chats freely.",
+        "People to staff your chats.",
+        "More than 3 flows.",
+        "Languages other than Spanish and English.",
+        "A booking system. We read the calendar in your Google Calendar or a spreadsheet.",
+        "A connection to a CRM (the program where you keep your customers) or an accounting system.",
+        "Telegram notices. This package works inside WhatsApp only.",
+        "The cost of the messages. You pay Meta for each delivered message.",
+        "Verifying your business with Meta. We handle it with you, but Meta decides how long it takes.",
+      ],
+      payment:
+        "You pay COP 540,000 to start (30%) and COP 1,260,000 on delivery (70%), before we publish. Final prices, no VAT added.",
+      faq: [
+        {
+          question: "What do you need from me to get started?",
+          answer:
+            "A WhatsApp Business number that isn't in use on another API, access to your Meta account, your calendar or order list, and your answers to frequent questions in Spanish. We write the English.",
+        },
+        {
+          question: "When do the 5 business days start?",
+          answer:
+            "On the business day after we receive all the material and your verified Meta account. If you take more than 2 business days to answer or approve something, the deadline moves by the same number of days.",
+        },
+        {
+          question: "How much do the messages cost?",
+          answer:
+            "Meta charges for each delivered message and you pay Meta directly. The price depends on the message type and your volume. Before you sign we show you the estimate at the current rate.",
+        },
+        {
+          question: "Can I take it without a website from you?",
+          answer:
+            "Yes, if you already have a WhatsApp Business account verified with Meta. If you don't, verifying your business is the first step and we handle it with you.",
+        },
+      ],
+    },
+  },
+  "plan-cuidado": {
+    es: {
+      metaTitle: "Plan Cuidado: mantenimiento mensual de tu sitio",
+      metaDescription:
+        "Mantenemos tu sitio en línea, actualizado y seguro, con 2 horas al mes para cambios. Desde 290.000 COP al mes, mínimo 3 meses.",
+      problem: [
+        "Tu página se publicó y quedó funcionando. Pero un sitio no se cuida solo: los plugins se desactualizan, un vencimiento se pasa y cuando algo se rompe nadie sabe a quién llamar.",
+        "El Plan Cuidado es el mantenimiento mensual de tu Arranque o tu Tienda. Nos encargamos de que siga en línea, al día y seguro, en español y en inglés, para que no tengas que pensar en eso. Es voluntario.",
+        "Se parece a contratar un webmaster, pero no es igual. Un webmaster de mantenimiento cuida que el sitio funcione, y eso lo hacemos. Escribir contenido nuevo cada mes o trabajar para que Google te muestre más no va incluido.",
+      ],
+      includes: [
+        "Administración del hosting (el servicio que mantiene tu sitio en internet) y del dominio: vigilamos que el sitio esté arriba y que nada se venza.",
+        "Copias de seguridad: diarias en la Tienda y semanales en el sitio. Si algo se rompe, las restauramos.",
+        "Actualizaciones de WordPress, WooCommerce y plugins, o de las piezas de tu página, probadas antes de publicarlas.",
+        "El plugin de traducción de la Tienda al día, con la licencia que lo sostiene.",
+        "Seguridad: vigilamos el sitio y, si hay un problema, lo atendemos.",
+        "2 horas al mes para cambios: textos, fotos, banners, productos y la revisión de tus flujos de WhatsApp si los tienes. Cada cambio sale en español y en inglés, de esas mismas 2 horas. Las horas que no uses no se acumulan.",
+        "Un reporte mensual: cuánto estuvo arriba el sitio, qué se actualizó, el estado de las copias, las visitas, los clics a WhatsApp y en qué usamos tus horas.",
+        "Respuesta a tus mensajes en 1 día hábil.",
+      ],
+      excludes: [
+        "La factura del hosting y del dominio. La pagas tú al proveedor, desde tu cuenta.",
+        "Cambios que pasen de las 2 horas: 120.000 COP la hora, cotizados antes de hacerlos.",
+        "Rediseños o funciones nuevas. Se cotizan aparte.",
+        "Contenido nuevo cada mes, como blog o publicaciones. Se cotiza.",
+        "Posicionamiento en Google (SEO). Se cotiza.",
+        "Publicidad y redes sociales.",
+        "Arreglar daños que vengan de cambios hechos por otra persona sin avisarnos.",
+      ],
+      payment:
+        "290.000 COP al mes para un sitio de Arranque y 490.000 COP al mes para una Tienda. Si lo contratas junto con la página, tienes 10 % de descuento: 261.000 o 441.000 COP al mes. Es por mínimo 3 meses y se cobra desde el mes siguiente a la entrega. Se paga por adelantado, dentro de los primeros 5 días de cada mes. Precios finales, sin IVA.",
+      faq: [
+        {
+          question: "¿Tengo que contratarlo?",
+          answer:
+            "No, es voluntario. Si lo tomas, el mínimo es de 3 meses. Las condiciones de salida quedan escritas en el contrato.",
+        },
+        {
+          question: "¿Qué pasa con las horas que no uso?",
+          answer:
+            "No se acumulan al mes siguiente. Si un mes necesitas más de 2 horas, el resto se cotiza a 120.000 COP la hora antes de hacerlo.",
+        },
+        {
+          question: "¿Cuándo empiezo a pagarlo?",
+          answer:
+            "Desde el mes siguiente a la entrega. Se paga cada mes por adelantado, dentro de los primeros 5 días. Si lo contratas junto con la página, tienes 10 % de descuento.",
+        },
+        {
+          question: "¿Quién paga el hosting y el dominio?",
+          answer:
+            "Tú, directo al proveedor y a tu nombre. Nosotros los administramos: configuramos, vigilamos y renovamos. Si algún día nos vamos, siguen siendo tuyos.",
+        },
+      ],
+    },
+    en: {
+      metaTitle: "Care Plan: monthly upkeep for your website",
+      metaDescription:
+        "We keep your site online, updated and secure, with 2 hours a month for changes. From COP 290,000 a month, 3 months minimum.",
+      problem: [
+        "Your site went live and it works. But a website doesn't look after itself: plugins fall out of date, a renewal slips by, and when something breaks nobody knows who to call.",
+        "The Care Plan is the monthly upkeep for your Starter or your Store. We make sure it stays online, updated and secure, in Spanish and English, so you don't have to think about it. It is optional.",
+        "It is similar to hiring a webmaster, but not the same. A maintenance webmaster makes sure the site works, and that is what we do. Writing new content every month or working to get you more visibility on Google is not included.",
+      ],
+      includes: [
+        "Management of your hosting (the service that keeps your site on the internet) and your domain: we check that the site is up and that nothing expires.",
+        "Backups: daily for the Store and weekly for the site. If something breaks, we restore them.",
+        "Updates to WordPress, WooCommerce and plugins, or to the pieces of your page, tested before we publish them.",
+        "The Store's translation plugin kept up to date, along with the license behind it.",
+        "Security: we monitor the site and, if there is a problem, we deal with it.",
+        "2 hours a month for changes: text, photos, banners, products and a check of your WhatsApp flows if you have them. Every change goes out in Spanish and English, from those same 2 hours. Hours you don't use don't carry over.",
+        "A monthly report: how long the site was up, what we updated, the state of the backups, visits, WhatsApp clicks and what we used your hours on.",
+        "A reply to your messages within 1 business day.",
+      ],
+      excludes: [
+        "The hosting and domain bills. You pay the provider directly, from your own account.",
+        "Changes beyond the 2 hours: COP 120,000 an hour, quoted before we do them.",
+        "Redesigns or new features. Those are quoted separately.",
+        "New content every month, such as a blog or posts. Quoted separately.",
+        "Google ranking work (SEO). Quoted separately.",
+        "Advertising and social media.",
+        "Fixing damage caused by changes someone else made without telling us.",
+      ],
+      payment:
+        "COP 290,000 a month for a Starter site and COP 490,000 a month for a Store. If you sign it together with the page, you get 10% off: COP 261,000 or COP 441,000 a month. The minimum term is 3 months, billed from the month after delivery. You pay monthly in advance, within the first 5 days of each month. Final prices, no VAT added.",
+      faq: [
+        {
+          question: "Do I have to take it?",
+          answer:
+            "No, it is optional. If you take it, the minimum term is 3 months. The terms for leaving are written into the contract.",
+        },
+        {
+          question: "What happens to hours I don't use?",
+          answer:
+            "They don't carry over to the next month. If you need more than 2 hours in a month, the rest is quoted at COP 120,000 an hour before we start.",
+        },
+        {
+          question: "When do I start paying for it?",
+          answer:
+            "From the month after delivery. You pay monthly in advance, within the first 5 days. If you sign it together with the page, you get 10% off.",
+        },
+        {
+          question: "Who pays for hosting and the domain?",
+          answer:
+            "You do, directly to the provider and in your name. We manage them: we set them up, monitor them and renew them. If we ever part ways, they are still yours.",
+        },
+      ],
+    },
+  },
 };
 
 export function getPackageSlugs(): PackageSlug[] {

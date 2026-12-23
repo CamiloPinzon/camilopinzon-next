@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "blog:publish": "node --env-file=.env.local scripts/publish-post.mts",
+    "test-accounts": "node --env-file=.env.local scripts/create-test-accounts.mts",
     "instagram:publish": "node --env-file=.env.local scripts/publish-instagram.mts"
   },
   "dependencies": {

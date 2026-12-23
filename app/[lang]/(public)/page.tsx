@@ -6,6 +6,7 @@ import Brands from "@/components/brands/brands";
 import { getRecentPosts, getRecentNews } from "@/lib/firebase/server-queries";
 import Services from "@/components/services/services";
 import Portfolio from "@/components/portfolio/portfolio";
+import HowWeWork from "@/components/how-we-work/how-we-work";
 import News from "@/components/news/news";
 import Contact from "@/components/contact/contact";
 
@@ -119,6 +120,7 @@ export default async function Home({
       <MainHero lang={lang} />
       <Services lang={lang} />
       <Portfolio lang={lang} />
+      <HowWeWork lang={lang} />
       <News newsList={newsList} lang={lang} />
       <TechStack lang={lang} />
       <BlogHighlights posts={posts} lang={lang} />
