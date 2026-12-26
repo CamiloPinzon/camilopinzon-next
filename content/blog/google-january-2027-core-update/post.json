@@ -1,0 +1,54 @@
+{
+  "slug": "google-january-2027-core-update",
+  "tag": "Rendimiento y SEO técnico",
+  "readTime": "4 min",
+  "publishedAt": "2026-12-26",
+  "source": {
+    "name": "Google Search Status Dashboard",
+    "url": "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "Google anunció para enero otra actualización central de su buscador, y esta vez mira qué tan al día está tu contenido. Si tu negocio recibe clientes desde Google, la de diciembre ya terminó y se puede medir. Explicamos qué semanas comparar, qué revisar en tu sitio antes de enero y por qué cambiar solo la fecha de una página no sirve."
+  },
+  "translations": {
+    "en": {
+      "title": "Google has another search update coming in January: what to check on your site first",
+      "excerpt": "Google is preparing a January search update that looks at how up to date your content is. Here's how to measure December's update, which has already finished, and what to review on your site before the next one lands.",
+      "coverImageAlt": "Core update in large type beside a list of results: the top one blue and refreshed, the bottom ones gray with no date",
+      "faqs": [
+        {
+          "question": "When exactly does the January update start?",
+          "answer": "Google has only said January 2027. You can follow it on the Search Status Dashboard, though the December update was only confirmed two weeks after it began."
+        },
+        {
+          "question": "Is changing the date on my pages enough?",
+          "answer": "No. Google lists changing the date when the content hasn't really changed as a warning sign."
+        },
+        {
+          "question": "Do I need to publish more often?",
+          "answer": "Not because of this update. Google says adding or removing lots of content to look current doesn't help. What does help is fixing whatever has gone out of date."
+        }
+      ]
+    },
+    "es": {
+      "title": "Google anuncia otro cambio en su buscador para enero: qué revisar en tu sitio antes",
+      "excerpt": "Google prepara para enero un cambio en su buscador que mira qué tan al día está tu contenido. Te contamos cómo medir el de diciembre, que ya terminó, y qué revisar en tu sitio antes de que llegue el próximo.",
+      "coverImageAlt": "Core update en letras grandes y una lista de resultados: el de arriba, azul y actualizado; los de abajo, grises y sin fecha",
+      "faqs": [
+        {
+          "question": "¿Cuándo sale exactamente la actualización de enero?",
+          "answer": "Google solo ha dicho que en enero de 2027. La fecha se puede seguir en su panel de estado de la búsqueda, aunque la de diciembre se confirmó dos semanas después de empezar."
+        },
+        {
+          "question": "¿Basta con cambiar la fecha de mis páginas?",
+          "answer": "No. Google menciona como señal de alerta cambiar la fecha cuando el contenido no cambió de verdad."
+        },
+        {
+          "question": "¿Tengo que publicar más seguido?",
+          "answer": "No por esta actualización. Google dice que agregar o quitar mucho contenido para parecer al día no ayuda. Lo que sí sirve es corregir lo que quedó viejo."
+        }
+      ]
+    }
+  }
+}
