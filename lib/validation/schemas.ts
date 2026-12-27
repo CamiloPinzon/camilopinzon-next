@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 export const CONTACT_CHANNELS = [
+  "referrals",
+  "website",
   "instagram",
   "whatsapp",
   "physical",
@@ -11,9 +13,13 @@ export const CONTACT_CHANNELS = [
 
 export const CONTACT_PACKAGES = [
   "starter",
+  "corporate",
+  "audit",
+  "fixes",
   "store",
   "automation",
   "care",
+  "visibility",
   "unsure",
 ] as const;
 
@@ -32,11 +38,11 @@ export const contactSchema = z.object({
   sells: z
     .string()
     .trim()
-    .min(5, "Cuéntanos qué vendes (mínimo 5 caracteres).")
-    .max(1000, "Lo que vendes no puede superar 1000 caracteres."),
+    .min(5, "Cuéntanos a qué se dedica tu negocio (mínimo 5 caracteres).")
+    .max(1000, "La descripción de tu negocio no puede superar 1000 caracteres."),
 
   channel: z.enum(CONTACT_CHANNELS, {
-    message: "Elige dónde vendes hoy.",
+    message: "Elige cómo te llegan clientes hoy.",
   }),
 
   package: z.enum(CONTACT_PACKAGES, {

@@ -16,6 +16,7 @@ export type WhatsAppLocation =
   | "referral_page";
 
 export type PackageLocation =
+  | "hero"
   | "card_cta"
   | "card_details"
   | "menu"

@@ -11,12 +11,40 @@
   color: var(--color-slate-comment);
 }
 
+/* Cada línea de servicio (Presencia, Venta en línea, Planes) con su propio título */
+.group {
+  margin-top: var(--space-xl);
+  scroll-margin-top: 96px;
+}
+
+.groupHeader {
+  margin-bottom: var(--space-md);
+  max-width: 640px;
+}
+
+.groupTitle {
+  font-family: var(--font-primary);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--color-midnight-ink);
+}
+
+.groupDesc {
+  margin-top: var(--space-xs);
+  font-family: var(--font-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-slate-comment);
+}
+
+/* auto-fill: las tarjetas miden lo mismo aunque una línea tenga menos paquetes */
 .grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
   gap: var(--space-md);
 }
 
@@ -206,5 +234,9 @@
 
   .cardTitle {
     font-size: 20px;
+  }
+
+  .groupTitle {
+    font-size: 22px;
   }
 }

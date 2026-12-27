@@ -20,12 +20,32 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const path = `servicios/${paquete}`;
 
+  // openGraph y twitter reemplazan por completo los del layout (la combinación es
+  // superficial), así que van completos: si no, la página heredaría la URL del inicio.
   return {
     title: content.metaTitle,
     description: content.metaDescription,
     alternates: {
       canonical: `/${lang}/${path}`,
       languages: { es: `/es/${path}`, en: `/en/${path}` },
+    },
+    openGraph: {
+      type: "website",
+      locale: lang === "es" ? "es_CO" : "en_US",
+      url: `/${lang}/${path}`,
+      title: content.metaTitle,
+      description: content.metaDescription,
+      siteName: "Camilo Pinzón",
+      images: [
+        { url: "/social/og-image.png", width: 1200, height: 630, alt: content.metaTitle },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: content.metaTitle,
+      description: content.metaDescription,
+      images: ["/social/twitter-card.png"],
+      creator: "@CamiloPinzonDev",
     },
   };
 }

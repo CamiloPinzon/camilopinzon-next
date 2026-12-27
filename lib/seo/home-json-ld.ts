@@ -1,14 +1,7 @@
 import { getTranslations } from "@/lib/i18n/translations";
+import { buildOffer } from "@/lib/packages/package-prices";
 
 const SITE = "https://camilopinzon.dev";
-
-/** Precio en pesos (sin IVA) de cada paquete; el texto visible sale de `t.services.items`. */
-const PACKAGE_PRICES: Record<string, { price: number; monthly?: boolean }> = {
-  arranque: { price: 2400000 },
-  tienda: { price: 7900000 },
-  "automatizacion-whatsapp": { price: 1800000 },
-  "plan-cuidado": { price: 290000, monthly: true },
-};
 
 export function buildHomeJsonLd(lang: string) {
   const t = getTranslations(lang);
@@ -16,25 +9,11 @@ export function buildHomeJsonLd(lang: string) {
   const orgId = `${SITE}/${lang}#organization`;
 
   const offers = t.services.items.flatMap((item) => {
-    const spec = PACKAGE_PRICES[item.slug];
-    if (!spec) return [];
+    const offer = buildOffer(item.slug, `${SITE}/${lang}/servicios/${item.slug}`);
+    if (!offer) return [];
     return [
       {
-        "@type": "Offer",
-        url: `${SITE}/${lang}/servicios/${item.slug}`,
-        priceCurrency: "COP",
-        ...(spec.monthly
-          ? {
-              priceSpecification: {
-                "@type": "UnitPriceSpecification",
-                price: spec.price,
-                priceCurrency: "COP",
-                unitCode: "MON",
-                valueAddedTaxIncluded: false,
-              },
-            }
-          : { price: spec.price, valueAddedTaxIncluded: false }),
-        availability: "https://schema.org/InStock",
+        ...offer,
         itemOffered: {
           "@type": "Service",
           name: item.title,
@@ -59,6 +38,9 @@ export function buildHomeJsonLd(lang: string) {
         priceRange: es ? "290.000 a 7.900.000 COP" : "COP 290,000 to 7,900,000",
         currenciesAccepted: "COP",
         knowsLanguage: ["es", "en"],
+        knowsAbout: es
+          ? ["Diseño de sitios web", "SEO técnico", "GEO (optimización para motores generativos)", "Tiendas en línea con WooCommerce", "Next.js", "API de WhatsApp Business"]
+          : ["Website design", "Technical SEO", "GEO (generative engine optimization)", "WooCommerce online stores", "Next.js", "WhatsApp Business API"],
         sameAs: [
           "https://github.com/CamiloPinzon",
           "https://www.linkedin.com/in/camilo-pinzon/",
@@ -74,7 +56,7 @@ export function buildHomeJsonLd(lang: string) {
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: es ? "Paquetes para pymes" : "Packages for small businesses",
+          name: es ? "Paquetes de presencia, visibilidad y venta en línea" : "Presence, visibility and online sales packages",
           itemListElement: offers,
         },
       },

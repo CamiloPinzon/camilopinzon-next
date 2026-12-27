@@ -2,8 +2,11 @@
 
 import { Fragment, useRef } from "react";
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { getTranslations } from "@/lib/i18n/translations";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { packageHref } from "@/lib/config/nav-links";
+import { trackEvent } from "@/lib/analytics";
 import WhatsAppLink from "@/components/whatsapp-link/whatsapp-link";
 import styles from "./main-hero.module.scss";
 
@@ -85,6 +88,23 @@ export default function MainHero({ lang }: { lang: string }) {
             {t.hero.btnPackages}
           </button>
         </div>
+
+        <p className={styles.auditPrompt}>
+          {t.hero.auditPrompt}{" "}
+          <Link
+            className={styles.auditLink}
+            href={packageHref(lang, "auditoria-seo-geo")}
+            onClick={() =>
+              trackEvent("package_click", {
+                package: "auditoria-seo-geo",
+                lang,
+                location: "hero",
+              })
+            }
+          >
+            {t.hero.auditLink} <span aria-hidden="true">→</span>
+          </Link>
+        </p>
       </div>
     </section>
   );

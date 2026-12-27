@@ -145,7 +145,36 @@
   gap: var(--space-sm);
   flex-wrap: wrap;
   justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+/* Entrada a la línea Presencia para quien ya tiene sitio */
+.auditPrompt {
+  animation: fadeSlideUp 0.8s 0.8s var(--ease) both;
+  max-width: 580px;
   margin-bottom: var(--space-xl);
+  font-family: var(--font-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-slate-comment);
+}
+
+.auditLink {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--color-future-blue);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-future-blue);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
 }
 
 @keyframes actionEntrance {

@@ -1,12 +1,12 @@
 # Camilo Pinzon Project Context
 
-Overview of camilopinzon.dev for AI assistants taking over development: stack, architecture, design rules, current state and what comes next. Last updated: 2026-12-23.
+Overview of camilopinzon.dev for AI assistants taking over development: stack, architecture, design rules, current state and what comes next. Last updated: 2026-12-27.
 
 ---
 
 ## 1. Project Overview & Tech Stack
 
-camilopinzon.dev is the sales site of a small web studio. It sells four fixed-price packages (Arranque, Tienda lista para vender, Automatización de WhatsApp, Plan Cuidado) to small businesses that already sell through WhatsApp and Instagram. Every page exists in Spanish and English, and the main call to action opens WhatsApp.
+camilopinzon.dev is the sales site of a small web studio with two service lines (since 2026-12-27). Presence and visibility, the main line: Arranque, Sitio corporativo, Auditoría SEO y GEO and Ajustes SEO y GEO, for businesses that need to be found and contacted but don't sell online. Online sales: Tienda lista para vender and Automatización de WhatsApp, for businesses that already sell through WhatsApp and Instagram. Two monthly plans (Plan Cuidado, Plan Visibilidad) cover both. Every page exists in Spanish and English, and the main call to action opens WhatsApp.
 
 - **Framework:** Next.js 16.5.2 (App Router, Turbopack). Read `node_modules/next/dist/docs/` before writing Next.js code (see `AGENTS.md`).
 - **Library:** React 19.2
@@ -74,9 +74,9 @@ Design and UI changes go through the `ui-ux-pro-max` skill and these tokens. Che
 
 ## 5. Current State (December 2026)
 
-1. **Sales site:** home in the order hero, packages and prices, how we work, contact form, then portfolio, tools, news and blog. Package pages with problem, scope, price, deadline, guarantee and FAQ. Agencies and referral pages. WhatsApp button on every page.
+1. **Sales site:** home in the order hero, packages and prices (grouped by line: `t.services.groups`, each item has a `line`), how we work, contact form, then tools, news and blog. Eight package pages with problem, scope, price, deadline, guarantee and FAQ, each with Service, BreadcrumbList and FAQPage JSON-LD (`lib/seo/package-json-ld.ts`; prices in `lib/packages/package-prices.ts`). Agencies and referral pages. WhatsApp button on every page.
 2. **Blog:** bilingual posts published from `content/blog/` with `npm run blog:publish`, each closing with the related package. LinkedIn posts are written by hand (the automation never worked).
-3. **SEO:** canonical, hreflang and Open Graph on every public page. `/es/blog` and `/en/blog` have their own title and description. Sitemap URLs use `SITE_URL`.
+3. **SEO and GEO:** canonical, hreflang and Open Graph on every public page (package pages set their own Open Graph URL). `robots.ts` allows the AI search crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User) and blocks training crawlers (GPTBot, CCBot, Bytespider). `/es/blog` and `/en/blog` have their own title and description. Sitemap URLs use `SITE_URL`.
 4. **Theme system:** `ThemeProvider` (light, dark, dynamic), `ThemeSelector`, inline `theme-script.tsx` to avoid a flash. Dynamic mode is fully light 07:30–19:00, fully dark 20:30–06:00, with short transitions at dawn and dusk.
 5. **Quality:** `npx tsc --noEmit`, `npm run lint`, `npm test` (71 tests) and `npm run build` pass on `main`.
 

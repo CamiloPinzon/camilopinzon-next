@@ -18,19 +18,25 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 // El aviso interno siempre va en español, sin importar el idioma del visitante.
 const CHANNEL_LABELS_ES: Record<(typeof CONTACT_CHANNELS)[number], string> = {
+  referrals: "Recomendaciones",
+  website: "Su sitio web",
   instagram: "Instagram",
   whatsapp: "WhatsApp",
-  physical: "Tienda física",
+  physical: "Tienda o local",
   marketplace: "Marketplace (Mercado Libre, Rappi, etc.)",
-  none: "Todavía no vende",
+  none: "Está empezando",
   other: "Otro",
 };
 
 const PACKAGE_LABELS_ES: Record<(typeof CONTACT_PACKAGES)[number], string> = {
   starter: "Arranque",
+  corporate: "Sitio corporativo",
+  audit: "Auditoría SEO y GEO",
+  fixes: "Ajustes SEO y GEO",
   store: "Tienda lista para vender",
   automation: "Automatización de WhatsApp",
   care: "Plan Cuidado",
+  visibility: "Plan Visibilidad",
   unsure: "No sabe, quiere que le recomendemos",
 };
 

@@ -5,9 +5,13 @@
  */
 export type PackageSlug =
   | "arranque"
+  | "sitio-corporativo"
+  | "auditoria-seo-geo"
+  | "ajustes-seo-geo"
   | "tienda"
   | "automatizacion-whatsapp"
-  | "plan-cuidado";
+  | "plan-cuidado"
+  | "plan-visibilidad";
 
 export type PackageLang = "en" | "es";
 
@@ -30,42 +34,51 @@ export const PACKAGE_CONTENT: Partial<
 > = {
   arranque: {
     es: {
-      metaTitle: "Arranque: tu página web conectada a WhatsApp",
+      metaTitle: "Arranque: una página web para que te encuentren",
       metaDescription:
-        "Página de una sola vista en español e inglés, con catálogo de WhatsApp y perfil de Google. 2.400.000 COP, lista en 7 días hábiles.",
+        "Página en español e inglés con botón de WhatsApp, formulario o agenda, SEO y GEO de base y perfil de Google. 2.400.000 COP, lista en 7 días hábiles.",
       problem: [
-        "Vendes por WhatsApp e Instagram, pero quien busca tu servicio en Google no te encuentra. O ya tienes una página y casi nadie la visita.",
-        "Arranque es una página corta y clara que muestra qué haces, dónde estás y cómo escribirte. Al tocar el botón se abre tu WhatsApp con el mensaje ya escrito. Sirve sobre todo a negocios que atienden con cita, como peluquerías, barberías o spas.",
+        "Quien busca lo que haces en Google, o le pregunta a ChatGPT, no te encuentra. O ya tienes una página y casi nadie la visita.",
+        "Arranque es una página corta y clara que muestra qué haces, dónde estás y cómo contactarte. El botón principal hace lo que tú necesitas: abrir tu WhatsApp con el mensaje ya escrito, pedirte una cotización o agendar en tu calendario. Sirve a negocios con cita, como peluquerías o spas, y también a profesionales independientes, bandas y negocios de barrio.",
       ],
       includes: [
         "Una página con portada, tus servicios o productos, quiénes son, ubicación, preguntas frecuentes y contacto.",
         "Español e inglés, con un selector para cambiar de idioma.",
         "Diseño con tu logo y tus colores, que se ve bien en el celular.",
         "Los textos en los dos idiomas: los redactamos a partir de una conversación contigo y tú los apruebas.",
-        "Botón de WhatsApp con el mensaje ya escrito.",
-        "Catálogo de WhatsApp Business con hasta 20 productos o servicios, en el idioma que elijas.",
+        "Un botón principal para lo que quieres que haga quien te visita: escribirte por WhatsApp con el mensaje ya escrito, pedirte una cotización con un formulario que te llega al correo o abrir la agenda que ya usas. Puedes tener dos.",
+        "Si usas WhatsApp, catálogo de WhatsApp Business con hasta 20 productos o servicios, en el idioma que elijas.",
+        "SEO de base, para que Google te encuentre: título y descripción de la página, datos estructurados de tu negocio (tu información en un formato que Google lee sin adivinar), buena velocidad en el celular y la página dada de alta en Google Search Console.",
+        "GEO de base, para que asistentes de IA como ChatGPT puedan encontrarte y citarte: sus rastreadores de búsqueda pueden entrar, tus datos son los mismos en la página y en tu perfil de Google, y las preguntas frecuentes responden lo que de verdad te preguntan.",
         "Perfil de Google Business creado o corregido, para que aparezcas en Google Maps.",
-        "Google Analytics, para ver las visitas y los clics al botón de WhatsApp.",
+        "Google Analytics, para ver las visitas y los clics o envíos del botón principal.",
         "Publicación en tu dominio (la dirección de tu página, como tunegocio.com) y política de tratamiento de datos.",
         "Dos rondas de ajustes antes de publicar.",
       ],
       excludes: [
         "Pagos en línea ni carrito. Para eso está la Tienda lista para vender.",
-        "Más de una página.",
+        "Más de una página. Si necesitas varias, mira el Sitio corporativo.",
         "Logo o identidad de marca.",
         "Fotos profesionales: usamos las que tengas.",
         "Publicidad en Google o Instagram.",
         "Mensajes automáticos por WhatsApp. Eso es el paquete de Automatización.",
+        "Un sistema de reservas propio. Si quieres que agenden, enlazamos la agenda que ya usas.",
+        "El seguimiento mensual de cómo te encuentran Google y los asistentes de IA. Eso es el Plan Visibilidad.",
         "Otros idiomas además de español e inglés.",
         "Cambios después de publicar. La página no se edita sola: los hacemos nosotros, dentro de las 2 horas al mes del Plan Cuidado o cotizados a 120.000 COP la hora.",
       ],
       payment:
-        "Pagas 720.000 COP para empezar (30 %) y 1.680.000 COP contra entrega (70 %), antes de publicar. El Plan Cuidado es voluntario: 290.000 COP al mes, o 261.000 COP (10 % de descuento) si lo contratas junto con la página, por mínimo 3 meses y desde el mes siguiente a la entrega. Precios finales, sin IVA.",
+        "Pagas 720.000 COP para empezar (30 %) y 1.680.000 COP contra entrega (70 %), antes de publicar. El Plan Cuidado es voluntario: 290.000 COP al mes, o 261.000 COP si lo contratas junto con la página. El Plan Visibilidad también: 590.000 COP al mes, o 531.000 COP junto con la página. Los dos son por mínimo 3 meses, desde el mes siguiente a la entrega. Precios finales, sin IVA.",
       faq: [
         {
           question: "¿Qué necesitan de mí para empezar?",
           answer:
-            "El logo o el nombre del negocio, fotos, la lista de servicios con precios, tu número de WhatsApp Business y un correo de Google para el perfil. El dominio lo compras tú y queda a tu nombre; si no sabes cómo, te guiamos.",
+            "El logo o el nombre del negocio, fotos, la lista de servicios con precios y un correo de Google para el perfil y Search Console. Según el botón que elijas, tu número de WhatsApp Business, el correo donde quieres recibir las cotizaciones o el enlace de tu agenda. El dominio lo compras tú y queda a tu nombre; si no sabes cómo, te guiamos.",
+        },
+        {
+          question: "¿Qué es eso de GEO?",
+          answer:
+            "Es trabajar para que los asistentes de IA, como ChatGPT, Gemini o Perplexity, puedan leer tu página y citarla cuando alguien pregunta por un negocio como el tuyo. Google dice que, para su buscador, eso sigue siendo SEO bien hecho, así que la base es la misma. Lo que sumamos es dejar entrar a sus rastreadores y que tus datos coincidan en todas partes. Nadie puede garantizar que un asistente te recomiende.",
         },
         {
           question: "¿Desde cuándo cuentan los 7 días hábiles?",
@@ -85,42 +98,51 @@ export const PACKAGE_CONTENT: Partial<
       ],
     },
     en: {
-      metaTitle: "Starter: a website connected to your WhatsApp",
+      metaTitle: "Starter: a one-page website that gets you found",
       metaDescription:
-        "A one-page website in Spanish and English, with a WhatsApp catalog and your Google profile. COP 2,400,000, ready in 7 business days.",
+        "A Spanish and English page with a WhatsApp button, a quote form or your booking link, basic SEO and GEO, and your Google profile. COP 2,400,000, in 7 business days.",
       problem: [
-        "You sell through WhatsApp and Instagram, but people searching Google for what you do can't find you. Or you already have a website and hardly anyone visits it.",
-        "Starter is a short, clear page that shows what you do, where you are and how to reach you. One tap on the button opens your WhatsApp with the message already written. It suits appointment businesses best, such as hair salons, barbershops and spas.",
+        "People who search Google for what you do, or ask ChatGPT, can't find you. Or you already have a website and hardly anyone visits it.",
+        "Starter is a short, clear page that shows what you do, where you are and how to reach you. The main button does what you need: open your WhatsApp with the message already written, ask you for a quote or book a slot in your calendar. It works for appointment businesses like hair salons and spas, and also for freelancers, bands and neighborhood shops.",
       ],
       includes: [
         "One page with a cover, your services or products, who you are, location, frequently asked questions and contact.",
         "Spanish and English, with a language switcher.",
         "A design with your logo and colors that looks right on a phone.",
         "Copy in both languages: we write it after a conversation with you, and you approve it.",
-        "A WhatsApp button with the message already written.",
-        "A WhatsApp Business catalog with up to 20 products or services, in the language you choose.",
+        "A main button for what you want visitors to do: message you on WhatsApp with the text already written, ask for a quote through a form that lands in your inbox, or open the booking calendar you already use. You can have two.",
+        "If you use WhatsApp, a WhatsApp Business catalog with up to 20 products or services, in the language you choose.",
+        "Basic SEO, so Google can find you: the page title and description, structured data about your business (your details in a format Google reads without guessing), good speed on phones, and the page registered in Google Search Console.",
+        "Basic GEO, so AI assistants like ChatGPT can find and cite you: their search crawlers can get in, your details match on the page and on your Google profile, and the FAQ answers what people actually ask you.",
         "A Google Business profile, created or fixed, so you show up on Google Maps.",
-        "Google Analytics, so you can see visits and clicks on the WhatsApp button.",
+        "Google Analytics, so you can see visits and clicks or submissions on the main button.",
         "Publishing on your domain (your web address, like yourbusiness.com) and a data processing policy.",
         "Two rounds of adjustments before we publish.",
       ],
       excludes: [
         "Online payments or a cart. That is the Ready-to-sell store.",
-        "More than one page.",
+        "More than one page. If you need several, look at the Corporate website.",
         "A logo or brand identity.",
         "Professional photography: we use the photos you have.",
         "Ads on Google or Instagram.",
         "Automated WhatsApp messages. That is the Automation package.",
+        "A booking system of our own. If you want people to book, we link the calendar you already use.",
+        "Monthly tracking of how Google and AI assistants find you. That is the Visibility Plan.",
         "Languages other than Spanish and English.",
         "Changes after publishing. You don't edit this page yourself: we make the changes, within the Care Plan's 2 hours a month or quoted at COP 120,000 an hour.",
       ],
       payment:
-        "You pay COP 720,000 to start (30%) and COP 1,680,000 on delivery (70%), before we publish. The Care Plan is optional: COP 290,000 a month, or COP 261,000 (10% off) if you sign it together with the page, for at least 3 months starting the month after delivery. Final prices, no VAT added.",
+        "You pay COP 720,000 to start (30%) and COP 1,680,000 on delivery (70%), before we publish. The Care Plan is optional: COP 290,000 a month, or COP 261,000 if you sign it together with the page. So is the Visibility Plan: COP 590,000 a month, or COP 531,000 together with the page. Both have a 3-month minimum, starting the month after delivery. Final prices, no VAT added.",
       faq: [
         {
           question: "What do you need from me to get started?",
           answer:
-            "Your logo or business name, photos, your list of services with prices, your WhatsApp Business number and a Google email for the profile. You buy the domain and it stays in your name; if you don't know how, we walk you through it.",
+            "Your logo or business name, photos, your list of services with prices and a Google email for the profile and Search Console. Depending on the button you pick, your WhatsApp Business number, the email where you want quote requests, or your booking link. You buy the domain and it stays in your name; if you don't know how, we walk you through it.",
+        },
+        {
+          question: "What is GEO?",
+          answer:
+            "It means working so AI assistants such as ChatGPT, Gemini or Perplexity can read your page and cite it when someone asks about a business like yours. Google says that for its own search this is still good SEO, so the foundation is the same. What we add is letting their crawlers in and making sure your details match everywhere. Nobody can guarantee that an assistant will recommend you.",
         },
         {
           question: "When do the 7 business days start?",
@@ -393,8 +415,8 @@ export const PACKAGE_CONTENT: Partial<
         "Mantenemos tu sitio en línea, actualizado y seguro, con 2 horas al mes para cambios. Desde 290.000 COP al mes, mínimo 3 meses.",
       problem: [
         "Tu página se publicó y quedó funcionando. Pero un sitio no se cuida solo: los plugins se desactualizan, un vencimiento se pasa y cuando algo se rompe nadie sabe a quién llamar.",
-        "El Plan Cuidado es el mantenimiento mensual de tu Arranque o tu Tienda. Nos encargamos de que siga en línea, al día y seguro, en español y en inglés, para que no tengas que pensar en eso. Es voluntario.",
-        "Se parece a contratar un webmaster, pero no es igual. Un webmaster de mantenimiento cuida que el sitio funcione, y eso lo hacemos. Escribir contenido nuevo cada mes o trabajar para que Google te muestre más no va incluido.",
+        "El Plan Cuidado es el mantenimiento mensual de tu sitio o tu Tienda. Nos encargamos de que siga en línea, al día y seguro, en español y en inglés, para que no tengas que pensar en eso. Es voluntario.",
+        "Se parece a contratar un webmaster, pero no es igual. Un webmaster de mantenimiento cuida que el sitio funcione, y eso lo hacemos. Si además quieres que revisemos cada mes cómo te encuentran Google y los asistentes de IA, eso es el Plan Visibilidad.",
       ],
       includes: [
         "Administración del hosting (el servicio que mantiene tu sitio en internet) y del dominio: vigilamos que el sitio esté arriba y que nada se venza.",
@@ -403,7 +425,7 @@ export const PACKAGE_CONTENT: Partial<
         "El plugin de traducción de la Tienda al día, con la licencia que lo sostiene.",
         "Seguridad: vigilamos el sitio y, si hay un problema, lo atendemos.",
         "2 horas al mes para cambios: textos, fotos, banners, productos y la revisión de tus flujos de WhatsApp si los tienes. Cada cambio sale en español y en inglés, de esas mismas 2 horas. Las horas que no uses no se acumulan.",
-        "Un reporte mensual: cuánto estuvo arriba el sitio, qué se actualizó, el estado de las copias, las visitas, los clics a WhatsApp y en qué usamos tus horas.",
+        "Un reporte mensual: cuánto estuvo arriba el sitio, qué se actualizó, el estado de las copias, las visitas, los clics o envíos de tu botón principal y en qué usamos tus horas.",
         "Respuesta a tus mensajes en 1 día hábil.",
       ],
       excludes: [
@@ -411,12 +433,12 @@ export const PACKAGE_CONTENT: Partial<
         "Cambios que pasen de las 2 horas: 120.000 COP la hora, cotizados antes de hacerlos.",
         "Rediseños o funciones nuevas. Se cotizan aparte.",
         "Contenido nuevo cada mes, como blog o publicaciones. Se cotiza.",
-        "Posicionamiento en Google (SEO). Se cotiza.",
+        "Trabajo mensual de SEO y GEO para que te encuentren Google y los asistentes de IA. Eso es el Plan Visibilidad.",
         "Publicidad y redes sociales.",
         "Arreglar daños que vengan de cambios hechos por otra persona sin avisarnos.",
       ],
       payment:
-        "290.000 COP al mes para un sitio de Arranque y 490.000 COP al mes para una Tienda. Si lo contratas junto con la página, tienes 10 % de descuento: 261.000 o 441.000 COP al mes. Es por mínimo 3 meses y se cobra desde el mes siguiente a la entrega. Se paga por adelantado, dentro de los primeros 5 días de cada mes. Precios finales, sin IVA.",
+        "290.000 COP al mes para un sitio (Arranque o Sitio corporativo) y 490.000 COP al mes para una Tienda. Si lo contratas junto con la página, tienes 10 % de descuento: 261.000 o 441.000 COP al mes. Es por mínimo 3 meses y se cobra desde el mes siguiente a la entrega. Se paga por adelantado, dentro de los primeros 5 días de cada mes. Precios finales, sin IVA.",
       faq: [
         {
           question: "¿Tengo que contratarlo?",
@@ -446,8 +468,8 @@ export const PACKAGE_CONTENT: Partial<
         "We keep your site online, updated and secure, with 2 hours a month for changes. From COP 290,000 a month, 3 months minimum.",
       problem: [
         "Your site went live and it works. But a website doesn't look after itself: plugins fall out of date, a renewal slips by, and when something breaks nobody knows who to call.",
-        "The Care Plan is the monthly upkeep for your Starter or your Store. We make sure it stays online, updated and secure, in Spanish and English, so you don't have to think about it. It is optional.",
-        "It is similar to hiring a webmaster, but not the same. A maintenance webmaster makes sure the site works, and that is what we do. Writing new content every month or working to get you more visibility on Google is not included.",
+        "The Care Plan is the monthly upkeep for your website or your Store. We make sure it stays online, updated and secure, in Spanish and English, so you don't have to think about it. It is optional.",
+        "It is similar to hiring a webmaster, but not the same. A maintenance webmaster makes sure the site works, and that is what we do. If you also want us to check every month how Google and AI assistants find you, that is the Visibility Plan.",
       ],
       includes: [
         "Management of your hosting (the service that keeps your site on the internet) and your domain: we check that the site is up and that nothing expires.",
@@ -456,7 +478,7 @@ export const PACKAGE_CONTENT: Partial<
         "The Store's translation plugin kept up to date, along with the license behind it.",
         "Security: we monitor the site and, if there is a problem, we deal with it.",
         "2 hours a month for changes: text, photos, banners, products and a check of your WhatsApp flows if you have them. Every change goes out in Spanish and English, from those same 2 hours. Hours you don't use don't carry over.",
-        "A monthly report: how long the site was up, what we updated, the state of the backups, visits, WhatsApp clicks and what we used your hours on.",
+        "A monthly report: how long the site was up, what we updated, the state of the backups, visits, clicks or submissions on your main button and what we used your hours on.",
         "A reply to your messages within 1 business day.",
       ],
       excludes: [
@@ -464,12 +486,12 @@ export const PACKAGE_CONTENT: Partial<
         "Changes beyond the 2 hours: COP 120,000 an hour, quoted before we do them.",
         "Redesigns or new features. Those are quoted separately.",
         "New content every month, such as a blog or posts. Quoted separately.",
-        "Google ranking work (SEO). Quoted separately.",
+        "Monthly SEO and GEO work so Google and AI assistants find you. That is the Visibility Plan.",
         "Advertising and social media.",
         "Fixing damage caused by changes someone else made without telling us.",
       ],
       payment:
-        "COP 290,000 a month for a Starter site and COP 490,000 a month for a Store. If you sign it together with the page, you get 10% off: COP 261,000 or COP 441,000 a month. The minimum term is 3 months, billed from the month after delivery. You pay monthly in advance, within the first 5 days of each month. Final prices, no VAT added.",
+        "COP 290,000 a month for a website (Starter or Corporate website) and COP 490,000 a month for a Store. If you sign it together with the page, you get 10% off: COP 261,000 or COP 441,000 a month. The minimum term is 3 months, billed from the month after delivery. You pay monthly in advance, within the first 5 days of each month. Final prices, no VAT added.",
       faq: [
         {
           question: "Do I have to take it?",
@@ -490,6 +512,424 @@ export const PACKAGE_CONTENT: Partial<
           question: "Who pays for hosting and the domain?",
           answer:
             "You do, directly to the provider and in your name. We manage them: we set them up, monitor them and renew them. If we ever part ways, they are still yours.",
+        },
+      ],
+    },
+  },
+  "sitio-corporativo": {
+    es: {
+      metaTitle: "Sitio corporativo en español e inglés, con SEO y GEO",
+      metaDescription:
+        "Sitio de hasta 8 páginas en español e inglés, con portafolio, formulario de cotización y SEO y GEO de base. 4.900.000 COP, en 15 días hábiles.",
+      problem: [
+        "Antes de llamarte, tus clientes te buscan en Google o le preguntan a un asistente de IA. Si no encuentran un sitio claro, con tus proyectos y una forma fácil de pedirte una cotización, llaman a otro.",
+        "El Sitio corporativo tiene varias páginas en español e inglés. Es para empresas que no venden en línea pero necesitan que confíen en ellas y les escriban: constructoras, consultoras, firmas, clínicas, artistas y productoras.",
+      ],
+      includes: [
+        "Hasta 8 páginas, por ejemplo inicio, quiénes somos, servicios, proyectos o portafolio, preguntas frecuentes y contacto.",
+        "Español e inglés, con un selector para cambiar de idioma.",
+        "Diseño con tu marca, que se ve bien en el celular.",
+        "Los textos en los dos idiomas: los redactamos a partir de una conversación contigo y tú los apruebas.",
+        "Formulario de cotización o de contacto que te llega al correo, y botón de WhatsApp si lo quieres.",
+        "SEO técnico de base: cada página con su título y descripción, mapa del sitio (la lista de páginas que le entregamos a Google), datos estructurados de tu negocio, buena velocidad en el celular y el sitio dado de alta en Google Search Console.",
+        "GEO de base: los rastreadores de búsqueda de ChatGPT, Perplexity y Claude pueden entrar, tus datos (nombre, dirección, teléfono, horarios y servicios) son los mismos en el sitio y en tu perfil de Google, y las preguntas frecuentes responden lo que de verdad te preguntan.",
+        "Perfil de Google Business creado o corregido.",
+        "Google Analytics, incluidos los envíos del formulario.",
+        "Publicación en tu dominio y política de tratamiento de datos.",
+        "Dos rondas de ajustes antes de publicar.",
+      ],
+      excludes: [
+        "Más de 8 páginas. Cada página extra se cotiza antes.",
+        "Artículos de blog escritos por nosotros. Podemos dejar la sección lista para que publiques tú.",
+        "Pagos en línea o carrito. Para eso está la Tienda lista para vender.",
+        "Logo, identidad de marca o fotos profesionales: usamos las que tengas.",
+        "Publicidad en Google o en redes.",
+        "El seguimiento mensual de cómo te encuentran Google y los asistentes de IA. Eso es el Plan Visibilidad.",
+        "Una garantía de posiciones en Google o de que un asistente de IA te recomiende.",
+      ],
+      payment:
+        "Pagas 1.470.000 COP para empezar (30 %) y 3.430.000 COP contra entrega (70 %), antes de publicar. El Plan Cuidado es voluntario: 290.000 COP al mes, o 261.000 COP si lo contratas junto con el sitio. El Plan Visibilidad también: 590.000 COP al mes, o 531.000 COP junto con el sitio. Los dos son por mínimo 3 meses, desde el mes siguiente a la entrega. Precios finales, sin IVA.",
+      faq: [
+        {
+          question: "¿Qué necesitan de mí para empezar?",
+          answer:
+            "El logo, fotos de tus proyectos o de tu equipo, la lista de servicios, los datos de contacto y un correo de Google para Search Console y el perfil de Google. El dominio lo compras tú y queda a tu nombre; si no sabes cómo, te guiamos.",
+        },
+        {
+          question: "¿Desde cuándo cuentan los 15 días hábiles?",
+          answer:
+            "Desde el día hábil siguiente a que recibimos todo el material y el anticipo. Si durante el trabajo tardas más de 2 días hábiles en responder o aprobar algo, el plazo se corre los mismos días.",
+        },
+        {
+          question: "¿Me garantizan salir primero en Google?",
+          answer:
+            "No, y desconfía de quien lo prometa. Nadie controla qué muestra Google ni qué responde ChatGPT. Lo que entregamos es un sitio que Google y los asistentes de IA pueden leer bien: rápido, ordenado y con tus datos claros. Eso sí se puede revisar y medir.",
+        },
+        {
+          question: "¿Qué diferencia hay con el Arranque?",
+          answer:
+            "El Arranque es una sola página y queda en 7 días hábiles. El Sitio corporativo tiene hasta 8 páginas, con espacio para mostrar tus proyectos y explicar cada servicio, y queda en 15. Si no sabes cuál te sirve, te lo decimos en el diagnóstico.",
+        },
+      ],
+    },
+    en: {
+      metaTitle: "Corporate website in Spanish and English, with SEO and GEO",
+      metaDescription:
+        "A website of up to 8 pages in Spanish and English, with a portfolio, a quote form and basic SEO and GEO. COP 4,900,000, in 15 business days.",
+      problem: [
+        "Before they call, your clients look you up on Google or ask an AI assistant. If they don't find a clear website, with your projects and an easy way to ask for a quote, they call someone else.",
+        "The Corporate website has several pages in Spanish and English. It is for companies that don't sell online but need people to trust them and get in touch: builders, consultancies, firms, clinics, artists and production companies.",
+      ],
+      includes: [
+        "Up to 8 pages, for example home, about us, services, projects or portfolio, FAQ and contact.",
+        "Spanish and English, with a language switcher.",
+        "A design with your brand that looks right on a phone.",
+        "Copy in both languages: we write it after a conversation with you, and you approve it.",
+        "A quote or contact form that lands in your inbox, plus a WhatsApp button if you want one.",
+        "Basic technical SEO: each page with its own title and description, a sitemap (the list of pages we hand to Google), structured data about your business, good speed on phones, and the site registered in Google Search Console.",
+        "Basic GEO: the search crawlers from ChatGPT, Perplexity and Claude can get in, your details (name, address, phone, hours and services) match on the site and on your Google profile, and the FAQ answers what people actually ask you.",
+        "A Google Business profile, created or fixed.",
+        "Google Analytics, including form submissions.",
+        "Publishing on your domain and a data processing policy.",
+        "Two rounds of adjustments before we publish.",
+      ],
+      excludes: [
+        "More than 8 pages. Each extra page is quoted beforehand.",
+        "Blog posts written by us. We can leave the section ready for you to publish.",
+        "Online payments or a cart. That is the Ready-to-sell store.",
+        "A logo, brand identity or professional photography: we use what you have.",
+        "Ads on Google or social media.",
+        "Monthly tracking of how Google and AI assistants find you. That is the Visibility Plan.",
+        "A guarantee of Google rankings or that an AI assistant will recommend you.",
+      ],
+      payment:
+        "You pay COP 1,470,000 to start (30%) and COP 3,430,000 on delivery (70%), before we publish. The Care Plan is optional: COP 290,000 a month, or COP 261,000 if you sign it together with the site. So is the Visibility Plan: COP 590,000 a month, or COP 531,000 together with the site. Both have a 3-month minimum, starting the month after delivery. Final prices, no VAT added.",
+      faq: [
+        {
+          question: "What do you need from me to get started?",
+          answer:
+            "Your logo, photos of your projects or your team, your list of services, your contact details and a Google email for Search Console and your Google profile. You buy the domain and it stays in your name; if you don't know how, we walk you through it.",
+        },
+        {
+          question: "When do the 15 business days start?",
+          answer:
+            "On the business day after we receive all the material and your deposit. If you take more than 2 business days to answer or approve something along the way, the deadline moves by the same number of days.",
+        },
+        {
+          question: "Do you guarantee I'll rank first on Google?",
+          answer:
+            "No, and be wary of anyone who does. Nobody controls what Google shows or what ChatGPT answers. What we deliver is a site that Google and AI assistants can read well: fast, well organized and with your details clear. That part you can check and measure.",
+        },
+        {
+          question: "How is it different from the Starter?",
+          answer:
+            "The Starter is a single page, ready in 7 business days. The Corporate website has up to 8 pages, with room to show your projects and explain each service, and takes 15. If you're not sure which one fits, we tell you in the assessment.",
+        },
+      ],
+    },
+  },
+  "auditoria-seo-geo": {
+    es: {
+      metaTitle: "Auditoría SEO y GEO: por qué no te encuentran",
+      metaDescription:
+        "Revisamos tu sitio y te decimos, en orden, qué le impide aparecer en Google y en asistentes de IA como ChatGPT. 1.200.000 COP, en 3 días hábiles.",
+      problem: [
+        "Tienes sitio web, pero casi nadie llega por Google. Y cuando alguien le pregunta a ChatGPT por un negocio como el tuyo, tu nombre no sale.",
+        "SEO es lo que hace que Google encuentre tu sitio, lo entienda y lo muestre cuando alguien busca lo que ofreces. GEO es lo mismo para los asistentes de IA: ChatGPT, Gemini o Perplexity buscan en internet y arman su respuesta con unas pocas fuentes, y GEO es trabajar para que tu sitio pueda ser una de ellas. Google dice que, para su buscador, eso sigue siendo SEO bien hecho. Por eso revisamos las dos cosas juntas.",
+        "La auditoría sirve para cualquier sitio, aunque no lo hayamos hecho nosotros. También si vas a rehacer tu sitio y quieres saber qué conservar.",
+      ],
+      includes: [
+        "Revisión de todo el sitio con herramientas automáticas, y a mano de las 10 páginas más importantes.",
+        "Si Google puede encontrar y guardar tus páginas, y cuáles tienen errores.",
+        "La velocidad en el celular, medida con las métricas que usa Google.",
+        "El título y la descripción de cada página, que es lo que la gente ve en los resultados de búsqueda.",
+        "Los datos estructurados de tu negocio, los enlaces rotos y las páginas duplicadas. Si tu sitio está en dos idiomas, que Google sepa cuál mostrarle a quién.",
+        "Tu perfil de Google Business.",
+        "Si los rastreadores de búsqueda de ChatGPT, Perplexity y Claude pueden entrar a tu sitio. A veces un archivo de configuración o el firewall los bloquea sin que nadie lo sepa.",
+        "Si tu nombre, dirección, teléfono, horarios y servicios dicen lo mismo en el sitio, en tu perfil de Google y en tus redes.",
+        "Si tu contenido responde las preguntas concretas que te hacen los clientes.",
+        "Una prueba con 10 preguntas que haría alguien buscando un negocio como el tuyo, en ChatGPT, Gemini, Perplexity y Google con IA, para ver si apareces y cómo te describen.",
+        "Un informe en PDF con cada hallazgo ordenado por impacto y por esfuerzo: qué pasa, por qué importa y cómo se arregla.",
+        "Qué hallazgos puedes arreglar tú, cuáles arreglamos nosotros y el precio fijo de los Ajustes.",
+        "Una reunión de 30 minutos para explicarte el informe.",
+      ],
+      excludes: [
+        "Arreglar lo que encontramos. Eso son los Ajustes SEO y GEO.",
+        "Escribir contenido nuevo o conseguir enlaces desde otros sitios.",
+        "Un estudio a fondo de tu competencia o de palabras clave nuevas.",
+        "Publicidad.",
+        "Una garantía de posiciones en Google o de aparecer en un asistente de IA.",
+      ],
+      payment:
+        "Pagas 360.000 COP para empezar (30 %) y 840.000 COP contra entrega (70 %). El informe se entrega con el segundo pago. Si en los 30 días siguientes contratas un Arranque o un Sitio corporativo, te descontamos los 1.200.000 COP completos. Precios finales, sin IVA.",
+      faq: [
+        {
+          question: "¿Qué necesitan de mí?",
+          answer:
+            "La dirección de tu sitio. Si tienes Google Search Console y Google Analytics, acceso de solo lectura a los dos; si no, auditamos con lo que es público y te ayudamos a crear Search Console. Y acceso a tu perfil de Google, si lo tienes.",
+        },
+        {
+          question: "¿Sirve si mi sitio está en Wix, Shopify o WordPress?",
+          answer:
+            "Sí, la auditoría sirve para cualquier plataforma. Lo que cambia es qué se puede arreglar después: en WordPress o Next.js arreglamos casi todo; en Wix, Squarespace o Shopify, solo lo que la plataforma deja tocar. El informe te lo dice antes de cotizar.",
+        },
+        {
+          question: "¿La prueba en ChatGPT es una medición exacta?",
+          answer:
+            "No. Las respuestas de los asistentes cambian según quién pregunta y cuándo. La prueba de 10 preguntas es una muestra para ver si apareces y cómo te describen, y el informe lo aclara.",
+        },
+        {
+          question: "¿Necesito un archivo llms.txt?",
+          answer:
+            "Para Google, no: Google dice que su buscador no lo usa, y por eso no lo vendemos como solución. Revisamos lo que sí está en tus manos: que los rastreadores puedan entrar, que el sitio cargue rápido y que tu información sea clara y coherente.",
+        },
+      ],
+    },
+    en: {
+      metaTitle: "SEO and GEO audit: why people can't find you",
+      metaDescription:
+        "We review your website and tell you, in order, what keeps it from showing up on Google and in AI assistants like ChatGPT. COP 1,200,000, in 3 business days.",
+      problem: [
+        "You have a website, but hardly anyone arrives from Google. And when someone asks ChatGPT about a business like yours, your name doesn't come up.",
+        "SEO is what lets Google find your site, understand it and show it when someone searches for what you offer. GEO is the same idea for AI assistants: ChatGPT, Gemini or Perplexity search the web and build their answer from a handful of sources, and GEO means working so your site can be one of them. Google says that for its own search this is still good SEO. That is why we review both together.",
+        "The audit works for any website, even one we didn't build. It also helps if you're about to rebuild your site and want to know what to keep.",
+      ],
+      includes: [
+        "A review of the whole site with automated tools, plus a manual review of your 10 most important pages.",
+        "Whether Google can find and store your pages, and which ones have errors.",
+        "Speed on phones, measured with the metrics Google uses.",
+        "The title and description of each page, which is what people see in search results.",
+        "Structured data about your business, broken links and duplicate pages. If your site is in two languages, whether Google knows which one to show to whom.",
+        "Your Google Business profile.",
+        "Whether the search crawlers from ChatGPT, Perplexity and Claude can get into your site. Sometimes a configuration file or the firewall blocks them and nobody notices.",
+        "Whether your name, address, phone, hours and services say the same thing on your site, your Google profile and your social accounts.",
+        "Whether your content answers the specific questions customers ask you.",
+        "A test with 10 questions someone looking for a business like yours would ask, in ChatGPT, Gemini, Perplexity and Google's AI features, to see whether you appear and how you're described.",
+        "A PDF report with every finding ranked by impact and effort: what is happening, why it matters and how to fix it.",
+        "Which findings you can fix yourself, which ones we fix, and the fixed price of the Fixes.",
+        "A 30-minute meeting to walk you through the report.",
+      ],
+      excludes: [
+        "Fixing what we find. That is the SEO and GEO fixes package.",
+        "Writing new content or getting links from other sites.",
+        "An in-depth study of your competitors or new keywords.",
+        "Advertising.",
+        "A guarantee of Google rankings or of showing up in an AI assistant.",
+      ],
+      payment:
+        "You pay COP 360,000 to start (30%) and COP 840,000 on delivery (70%). You get the report with the second payment. If you sign a Starter or a Corporate website within the next 30 days, we take the full COP 1,200,000 off. Final prices, no VAT added.",
+      faq: [
+        {
+          question: "What do you need from me?",
+          answer:
+            "Your website address. If you have Google Search Console and Google Analytics, read-only access to both; if not, we audit what is public and help you set up Search Console. And access to your Google profile, if you have one.",
+        },
+        {
+          question: "Does it work if my site is on Wix, Shopify or WordPress?",
+          answer:
+            "Yes, the audit works on any platform. What changes is what can be fixed afterwards: on WordPress or Next.js we can fix almost everything; on Wix, Squarespace or Shopify, only what the platform lets us touch. The report tells you before we quote.",
+        },
+        {
+          question: "Is the ChatGPT test an exact measurement?",
+          answer:
+            "No. Assistants give different answers depending on who asks and when. The 10-question test is a sample to see whether you appear and how you're described, and the report says so.",
+        },
+        {
+          question: "Do I need an llms.txt file?",
+          answer:
+            "For Google, no: Google says its search doesn't use it, so we don't sell it as a fix. We review what is actually in your hands: that crawlers can get in, that the site loads fast and that your information is clear and consistent.",
+        },
+      ],
+    },
+  },
+  "ajustes-seo-geo": {
+    es: {
+      metaTitle: "Ajustes SEO y GEO: arreglamos lo que encontró la auditoría",
+      metaDescription:
+        "Arreglamos los hallazgos de tu auditoría SEO y GEO a precio fijo, calculado a 120.000 COP la hora. Desde 480.000 COP y 2 días hábiles.",
+      problem: [
+        "Ya tienes el informe de la auditoría y sabes qué le impide a tu sitio aparecer en Google y en los asistentes de IA. Ahora toca arreglarlo, y no todo se resuelve desde el panel de administración.",
+        "En los Ajustes resolvemos los hallazgos que elijas, con un precio fijo que conoces antes de empezar. Al terminar te mostramos el antes y el después de cada uno.",
+      ],
+      includes: [
+        "Los arreglos que elijas de la lista del informe, con precio fijo calculado a 120.000 COP la hora y un mínimo de 4 horas.",
+        "Una copia de seguridad del sitio antes de empezar.",
+        "Revisión de cada arreglo al terminar, con el antes y el después.",
+        "Aviso a Google de los cambios desde Search Console.",
+      ],
+      excludes: [
+        "Hallazgos que no estaban en el informe: se cotizan aparte.",
+        "Rediseñar el sitio. Si el informe muestra que sale mejor rehacerlo, te lo decimos, y la auditoría se abona si contratas un Arranque o un Sitio corporativo en los 30 días siguientes.",
+        "Escribir contenido nuevo.",
+        "Cambios que la plataforma no permite. En Wix, Squarespace o Shopify hacemos lo que la plataforma deja, y el informe te dice antes qué no se puede.",
+        "Una garantía de posiciones en Google o de aparecer en un asistente de IA.",
+      ],
+      payment:
+        "El precio sale del informe: 120.000 COP por hora de trabajo, con un mínimo de 4 horas (480.000 COP). Pagas 30 % para empezar y 70 % contra entrega. El plazo es de un día hábil por cada 4 horas de trabajo, con un mínimo de 2 días. Precios finales, sin IVA.",
+      faq: [
+        {
+          question: "¿Puedo contratar los Ajustes sin la auditoría?",
+          answer:
+            "No. El precio fijo sale del informe, y sin él no sabemos qué arreglar ni cuánto toma. La auditoría cuesta 1.200.000 COP y queda en 3 días hábiles.",
+        },
+        {
+          question: "¿En qué sitios trabajan?",
+          answer:
+            "En WordPress, Next.js o cualquier sitio donde tengamos acceso al código o al administrador. En Wix, Squarespace o Shopify, en lo que la plataforma permita.",
+        },
+        {
+          question: "¿Cuándo se ven los resultados?",
+          answer:
+            "Los arreglos quedan hechos y revisados el día de la entrega. Lo que toma tiempo es que Google y los asistentes de IA vuelvan a pasar por tu sitio y tengan en cuenta los cambios. Eso puede tardar días o semanas, y no depende de nosotros.",
+        },
+        {
+          question: "¿Y si después quiero seguimiento?",
+          answer:
+            "Si mantenemos tu sitio con el Plan Cuidado, puedes pasar al Plan Visibilidad: 2 horas al mes de SEO y GEO, un informe de Search Console y la misma prueba de 10 preguntas cada mes.",
+        },
+      ],
+    },
+    en: {
+      metaTitle: "SEO and GEO fixes: we fix what the audit found",
+      metaDescription:
+        "We fix the findings of your SEO and GEO audit at a fixed price, worked out at COP 120,000 an hour. From COP 480,000 and 2 business days.",
+      problem: [
+        "You have the audit report and you know what keeps your site from showing up on Google and in AI assistants. Now it needs fixing, and not everything can be solved from the admin panel.",
+        "With the Fixes we solve the findings you choose, at a fixed price you know before we start. When we finish, we show you the before and after of each one.",
+      ],
+      includes: [
+        "The fixes you pick from the report, at a fixed price worked out at COP 120,000 an hour, with a 4-hour minimum.",
+        "A backup of your site before we start.",
+        "A check of every fix when we finish, with the before and after.",
+        "Telling Google about the changes through Search Console.",
+      ],
+      excludes: [
+        "Findings that weren't in the report: quoted separately.",
+        "Redesigning the site. If the report shows a rebuild makes more sense, we tell you, and the audit is credited if you sign a Starter or a Corporate website within the next 30 days.",
+        "Writing new content.",
+        "Changes the platform doesn't allow. On Wix, Squarespace or Shopify we do what the platform lets us, and the report tells you up front what can't be done.",
+        "A guarantee of Google rankings or of showing up in an AI assistant.",
+      ],
+      payment:
+        "The price comes from the report: COP 120,000 per hour of work, with a 4-hour minimum (COP 480,000). You pay 30% to start and 70% on delivery. It takes one business day for every 4 hours of work, 2 days minimum. Final prices, no VAT added.",
+      faq: [
+        {
+          question: "Can I get the Fixes without the audit?",
+          answer:
+            "No. The fixed price comes from the report, and without it we don't know what to fix or how long it takes. The audit costs COP 1,200,000 and takes 3 business days.",
+        },
+        {
+          question: "Which sites do you work on?",
+          answer:
+            "WordPress, Next.js or any site where we have access to the code or the admin. On Wix, Squarespace or Shopify, whatever the platform allows.",
+        },
+        {
+          question: "When will I see results?",
+          answer:
+            "The fixes are done and checked on delivery day. What takes time is Google and AI assistants coming back to your site and picking up the changes. That can take days or weeks, and it isn't up to us.",
+        },
+        {
+          question: "What if I want ongoing tracking afterwards?",
+          answer:
+            "If we maintain your site with the Care Plan, you can move up to the Visibility Plan: 2 hours a month of SEO and GEO work, a Search Console report and the same 10-question test every month.",
+        },
+      ],
+    },
+  },
+  "plan-visibilidad": {
+    es: {
+      metaTitle: "Plan Visibilidad: seguimiento mensual de SEO y GEO",
+      metaDescription:
+        "El Plan Cuidado más 2 horas al mes de SEO y GEO, informe de Search Console y prueba mensual en asistentes de IA. Desde 590.000 COP al mes.",
+      problem: [
+        "Tu sitio funciona, pero no sabes si la gente te encuentra. Google cambia, los asistentes de IA cambian la forma de elegir sus fuentes, y un error nuevo puede dejar tu sitio por fuera sin que nadie lo note.",
+        "El Plan Visibilidad es el Plan Cuidado más un seguimiento cada mes de cómo te encuentran Google y los asistentes de IA. Es para sitios y tiendas que mantenemos nosotros, y es voluntario.",
+      ],
+      includes: [
+        "Todo lo del Plan Cuidado: hosting y dominio vigilados, copias de seguridad, actualizaciones, seguridad, 2 horas de cambios y el reporte mensual.",
+        "2 horas más al mes para ajustes de SEO y GEO. Las horas que no uses no se acumulan.",
+        "Un informe de Search Console (la herramienta gratuita de Google que muestra cómo ve tu sitio): qué buscan quienes llegan, cuántos hacen clic y qué páginas suben o bajan. Cuando haya datos, también cómo te va en las funciones de IA de Google.",
+        "La misma prueba de 10 preguntas en ChatGPT, Gemini, Perplexity y Google con IA, cada mes, para ver si apareces y cómo te describen.",
+        "Revisión de que los rastreadores de búsqueda sigan entrando y de que no aparezcan errores nuevos.",
+        "Tu perfil de Google al día, con los mismos datos del sitio.",
+      ],
+      excludes: [
+        "Escribir artículos o contenido nuevo cada mes: se cotiza.",
+        "Conseguir enlaces desde otros sitios.",
+        "Publicidad y redes sociales.",
+        "Sitios que no mantenemos. Para esos está la Auditoría SEO y GEO.",
+        "Una garantía de posiciones. Los cambios en Google y en los asistentes toman tiempo y no dependen solo de nosotros.",
+      ],
+      payment:
+        "590.000 COP al mes para un sitio y 790.000 COP al mes para una Tienda. Si lo contratas junto con la construcción del sitio o la tienda, tienes 10 % de descuento: 531.000 o 711.000 COP al mes. Es por mínimo 3 meses y se paga por adelantado, dentro de los primeros 5 días de cada mes. Precios finales, sin IVA.",
+      faq: [
+        {
+          question: "¿En qué se diferencia del Plan Cuidado?",
+          answer:
+            "El Plan Cuidado mantiene tu sitio funcionando. El Plan Visibilidad hace eso y además revisa cada mes cómo te encuentran Google y los asistentes de IA, con 2 horas extra para mejorar lo que haga falta. Cuesta 300.000 COP más al mes.",
+        },
+        {
+          question: "¿Por qué cuesta menos que el SEO mensual de una agencia?",
+          answer:
+            "Porque no incluye escribir contenido ni conseguir enlaces, que es lo que más tiempo toma. Nos dedicamos a la parte técnica y a medir. Si necesitas contenido, lo cotizamos aparte.",
+        },
+        {
+          question: "¿Puedo tenerlo si otra persona mantiene mi sitio?",
+          answer:
+            "No. Para hacer ajustes cada mes necesitamos mantener el sitio con el Plan Cuidado. Si tu sitio lo mantiene alguien más, la Auditoría SEO y GEO te dice qué arreglar.",
+        },
+        {
+          question: "¿Qué pasa con las horas que no uso?",
+          answer:
+            "No se acumulan al mes siguiente. Si un mes necesitas más, el resto se cotiza a 120.000 COP la hora antes de hacerlo.",
+        },
+      ],
+    },
+    en: {
+      metaTitle: "Visibility Plan: monthly SEO and GEO tracking",
+      metaDescription:
+        "The Care Plan plus 2 hours a month of SEO and GEO, a Search Console report and a monthly test in AI assistants. From COP 590,000 a month.",
+      problem: [
+        "Your site works, but you don't know whether people find it. Google changes, AI assistants change how they pick their sources, and a new error can push your site out without anyone noticing.",
+        "The Visibility Plan is the Care Plan plus a monthly check on how Google and AI assistants find you. It is for sites and stores we maintain, and it is optional.",
+      ],
+      includes: [
+        "Everything in the Care Plan: hosting and domain monitoring, backups, updates, security, 2 hours of changes and the monthly report.",
+        "2 more hours a month for SEO and GEO work. Hours you don't use don't carry over.",
+        "A Search Console report (Google's free tool that shows how it sees your site): what people search for before they arrive, how many click and which pages go up or down. Once there is data, also how you do in Google's AI features.",
+        "The same 10-question test in ChatGPT, Gemini, Perplexity and Google's AI features, every month, to see whether you appear and how you're described.",
+        "A check that search crawlers can still get in and that no new errors have shown up.",
+        "Your Google profile kept current, with the same details as your site.",
+      ],
+      excludes: [
+        "Writing articles or new content every month: quoted separately.",
+        "Getting links from other sites.",
+        "Advertising and social media.",
+        "Sites we don't maintain. For those there is the SEO and GEO audit.",
+        "A guarantee of rankings. Changes on Google and in AI assistants take time and don't depend on us alone.",
+      ],
+      payment:
+        "COP 590,000 a month for a website and COP 790,000 a month for a Store. If you sign it together with the build, you get 10% off: COP 531,000 or COP 711,000 a month. The minimum term is 3 months, paid monthly in advance within the first 5 days of each month. Final prices, no VAT added.",
+      faq: [
+        {
+          question: "How is it different from the Care Plan?",
+          answer:
+            "The Care Plan keeps your site running. The Visibility Plan does that and also checks every month how Google and AI assistants find you, with 2 extra hours to improve whatever needs it. It costs COP 300,000 more a month.",
+        },
+        {
+          question: "Why does it cost less than an agency's monthly SEO?",
+          answer:
+            "Because it doesn't include writing content or building links, which is what takes the most time. We focus on the technical side and on measuring. If you need content, we quote it separately.",
+        },
+        {
+          question: "Can I have it if someone else maintains my site?",
+          answer:
+            "No. To make changes every month we need to maintain the site with the Care Plan. If someone else looks after your site, the SEO and GEO audit tells you what to fix.",
+        },
+        {
+          question: "What happens to hours I don't use?",
+          answer:
+            "They don't carry over to the next month. If you need more in a given month, the rest is quoted at COP 120,000 an hour before we start.",
         },
       ],
     },

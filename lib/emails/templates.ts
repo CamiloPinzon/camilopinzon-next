@@ -290,7 +290,7 @@ export function renderAdminContactNotificationHtml({
                     </tr>
                     <tr><td class="meta-divider" colspan="2" style="background-color:rgba(15,16,18,0.06); height:1px; line-height:1px; font-size:0;">&nbsp;</td></tr>
                     ${whatsappRow}
-                    ${adminMetaRow("Vende en", channel)}
+                    ${adminMetaRow("Le llegan clientes por", channel)}
                     ${adminMetaRow("Paquete", packageName)}
                     <tr>
                       <td class="meta-label fg-tertiary" width="100" valign="top" style="width:100px; padding:10px 0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:#8f8f8f;">Idioma</td>
@@ -303,7 +303,7 @@ export function renderAdminContactNotificationHtml({
               </tr>
               <tr>
                 <td class="px-outer" style="padding:18px 40px 8px 40px;">
-                  <p class="fg-tertiary" style="margin:0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:#8f8f8f;">Qu&eacute; vende</p>
+                  <p class="fg-tertiary" style="margin:0; font-family:'PP Neue Montreal','Inter',Arial,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:#8f8f8f;">A qu&eacute; se dedica</p>
                 </td>
               </tr>
               <tr>

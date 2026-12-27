@@ -5,6 +5,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import WhatsAppLink from "@/components/whatsapp-link/whatsapp-link";
 import { CONTACT_HASH } from "@/lib/config/nav-links";
 import type { PackageContent } from "@/lib/packages/package-content";
+import { buildPackageJsonLd } from "@/lib/seo/package-json-ld";
 import styles from "./package-page.module.scss";
 
 export default function PackagePage({
@@ -43,8 +44,16 @@ export default function PackagePage({
     { id: "excludes", title: t.packagePage.excludesTitle, items: content.excludes },
   ];
 
+  const jsonLd = buildPackageJsonLd(lang, slug, content);
+
   return (
     <main className={styles.page}>
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
       <article className={styles.article}>
         <Link className={styles.back} href={`/${lang}/#servicios`}>
           {t.packagePage.backLink}

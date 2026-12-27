@@ -14,18 +14,20 @@ const translations = {
     hero: {
       profileLabel: "Profile information",
       aboutLabel: "About us",
-      bio: "We build websites, online stores and WhatsApp automation for small businesses, with clear deadlines and published prices.",
+      bio: "We build websites that Google and AI assistants can find, run SEO and GEO audits, and set up online stores for small businesses, with clear deadlines and published prices.",
       contactLabel: "Contact",
       emailLink: "Send us an email",
       contactBtn: "Contact us",
-      eyebrow: "Websites and online stores for businesses that sell on WhatsApp and Instagram",
-      headline1: "Your website,",
-      headlineEm: "ready to",
-      headline2: "sell.",
+      eyebrow: "Websites that get you found, and online stores for businesses that sell on WhatsApp",
+      headline1: "Easy to",
+      headlineEm: "find,",
+      headline2: "easy to contact.",
       subtext:
-        "We build websites and online stores in Spanish and English for businesses that already sell on WhatsApp and Instagram. From 7 business days.",
+        "We build websites in Spanish and English that Google and AI assistants like ChatGPT can find and cite, so people ask you for a quote, hire you or book with you. If you already sell on WhatsApp and Instagram, we also build your online store.",
       btnDiagnostic: "Book your free assessment",
       btnPackages: "See packages and prices",
+      auditPrompt: "Already have a website and nobody finds it?",
+      auditLink: "SEO and GEO audit, COP 1,200,000",
       whatsappMessage: "Hi, I'd like to book a free assessment for my business.",
     },
     techStack: {
@@ -108,15 +110,15 @@ const translations = {
       steps: [
         {
           title: "Free 20-minute assessment",
-          text: "You tell us what you sell and where you sell it today, and we tell you which package fits.",
+          text: "You tell us what your business does and how customers reach you today. We tell you which package fits, or whether an audit of the site you already have is enough.",
         },
         {
           title: "30% to start",
-          text: "For Starter, Store and WhatsApp Automation you pay a 30% deposit and send us your material, such as logo, photos and prices. The clock starts the business day after we have both.",
+          text: "On every package you pay a 30% deposit and send us your material, such as logo, photos and prices, or access to your site if it is an audit. The clock starts the business day after we have both.",
         },
         {
           title: "Delivery in business days",
-          text: "Starter in 7, Store in 15 and WhatsApp Automation in 5, once your Meta account is verified. You pay the other 70% on delivery, before we publish.",
+          text: "Audit in 3, Starter in 7, Corporate website and Store in 15, and WhatsApp Automation in 5, once your Meta account is verified. You pay the other 70% on delivery: before we publish, or with the audit report.",
         },
         {
           title: "Deposit guarantee on the Store",
@@ -133,17 +135,38 @@ const translations = {
       titleEm: "and prices",
       learnMore: "Learn more →",
       subtitle:
-        "Four packages with a clear deadline. Everything comes in Spanish and English.",
+        "Two lines of work, each with a clear deadline. Everything comes in Spanish and English. Pick by what you need your website to do.",
       fromLabel: "From",
       detailsLabel: "See details",
+      groups: [
+        {
+          id: "presencia",
+          title: "Presence and visibility",
+          description:
+            "So people find you on Google and in AI assistants, then ask for a quote, hire you or book with you. You don't need to sell online.",
+        },
+        {
+          id: "venta-en-linea",
+          title: "Online sales",
+          description:
+            "For businesses that already sell on WhatsApp and Instagram and want to get paid online without losing orders in the chat.",
+        },
+        {
+          id: "planes",
+          title: "Monthly plans",
+          description:
+            "To keep your site running, and to keep an eye on how people find you. Both are optional.",
+        },
+      ],
       footnote:
-        "Prices are in Colombian pesos, final and without VAT. You pay 30% to start and 70% on delivery, before we publish. Deadlines count from the day we receive all the material we need. The Care Plan is optional, with a 3-month minimum and 10% off if you sign it together with a Starter or a Store.",
+        "Prices are in Colombian pesos, final and without VAT. You pay 30% to start and 70% on delivery: before we publish a site or store, or with the audit report. Deadlines count from the day we receive all the material we need. Monthly plans are optional, with a 3-month minimum and 10% off if you sign them together with the build. Nobody controls what Google shows or what an AI assistant answers, so we don't promise rankings or mentions. What you can check and measure is the technical work we deliver.",
       items: [
         {
           slug: "arranque",
+          line: "presencia",
           title: "Starter",
           description:
-            "A website in Spanish and English that sends customers to your WhatsApp. It includes a catalog and your Google profile.",
+            "A one-page website in Spanish and English so people find you and reach you by WhatsApp, a form or your booking calendar. Basic SEO and GEO included.",
           price: "COP 2,400,000",
           priceSuffix: "",
           termLabel: "Delivery",
@@ -155,7 +178,56 @@ const translations = {
             "Hi, I'm interested in the Starter package for my business. How do we get started?",
         },
         {
+          slug: "sitio-corporativo",
+          line: "presencia",
+          title: "Corporate website",
+          description:
+            "Up to 8 pages in Spanish and English, with your portfolio and a quote form. For service firms, builders, consultancies and artists.",
+          price: "COP 4,900,000",
+          priceSuffix: "",
+          termLabel: "Delivery",
+          term: "15 business days",
+          note: "Basic SEO and GEO included. Two rounds of adjustments before we publish.",
+          cta: "Message us on WhatsApp",
+          ctaAria: "Message us on WhatsApp about the Corporate website package",
+          whatsappMessage:
+            "Hi, I'm interested in the Corporate website package for my business. Can we talk about what we need?",
+        },
+        {
+          slug: "auditoria-seo-geo",
+          line: "presencia",
+          title: "SEO and GEO audit",
+          description:
+            "We review your website, even if we didn't build it, and tell you in order what keeps it from showing up on Google and in AI assistants.",
+          price: "COP 1,200,000",
+          priceSuffix: "",
+          termLabel: "Delivery",
+          term: "3 business days",
+          note: "If you sign a Starter or a Corporate website within 30 days, we take the full audit price off.",
+          cta: "Message us on WhatsApp",
+          ctaAria: "Message us on WhatsApp about the SEO and GEO audit",
+          whatsappMessage:
+            "Hi, I'd like an SEO and GEO audit of my website. What do you need from me?",
+        },
+        {
+          slug: "ajustes-seo-geo",
+          line: "presencia",
+          title: "SEO and GEO fixes",
+          description:
+            "We fix what the audit found, at a fixed price you know before we start.",
+          price: "COP 480,000",
+          priceSuffix: "",
+          termLabel: "Delivery",
+          term: "From 2 business days",
+          note: "Priced at COP 120,000 an hour, 4 hours minimum. One business day for every 4 hours of work.",
+          cta: "Message us on WhatsApp",
+          ctaAria: "Message us on WhatsApp about the SEO and GEO fixes",
+          whatsappMessage:
+            "Hi, I have the audit of my website and I'd like you to fix what it found.",
+        },
+        {
           slug: "tienda",
+          line: "venta-en-linea",
           title: "Ready-to-sell store",
           description:
             "An online store in Spanish and English that takes payments on its own and notifies you of every order.",
@@ -171,6 +243,7 @@ const translations = {
         },
         {
           slug: "automatizacion-whatsapp",
+          line: "venta-en-linea",
           title: "WhatsApp automation",
           description:
             "Your WhatsApp answers the usual questions and reminds people of their appointments, in Spanish or English.",
@@ -186,6 +259,7 @@ const translations = {
         },
         {
           slug: "plan-cuidado",
+          line: "planes",
           title: "Care Plan",
           description:
             "We keep your site up, updated and secure, with 2 hours a month for changes.",
@@ -193,11 +267,27 @@ const translations = {
           priceSuffix: "a month",
           termLabel: "Commitment",
           term: "3 months minimum",
-          note: "Optional. COP 290,000 a month for a Starter site, COP 490,000 a month for a Store. 10% off if you sign it together with the package.",
+          note: "Optional. COP 290,000 a month for a website, COP 490,000 a month for a Store. 10% off if you sign it together with the build.",
           cta: "Message us on WhatsApp",
           ctaAria: "Message us on WhatsApp about the Care Plan",
           whatsappMessage:
             "Hi, I'd like to know more about the Care Plan for my website.",
+        },
+        {
+          slug: "plan-visibilidad",
+          line: "planes",
+          title: "Visibility Plan",
+          description:
+            "The Care Plan, plus 2 hours a month of SEO and GEO work and a monthly report on how Google and AI assistants find you.",
+          price: "COP 590,000",
+          priceSuffix: "a month",
+          termLabel: "Commitment",
+          term: "3 months minimum",
+          note: "Optional, only for sites we maintain. COP 590,000 a month for a website, COP 790,000 for a Store. 10% off if you sign it together with the build.",
+          cta: "Message us on WhatsApp",
+          ctaAria: "Message us on WhatsApp about the Visibility Plan",
+          whatsappMessage:
+            "Hi, I'd like to know more about the Visibility Plan for my website.",
         },
       ],
     },
@@ -234,30 +324,36 @@ const translations = {
       title: "Tell us about",
       titleEm: "your business",
       description:
-        "Tell us what you sell and where you sell today. We'll reply with the package that fits and what we need to get started.",
+        "Tell us what your business does and how customers reach you today. We'll reply with the package that fits and what we need to get started.",
       nameLabel: "Your name",
       namePlaceholder: "John Doe",
       emailLabel: "Your email",
       emailPlaceholder: "john@example.com",
-      sellsLabel: "What do you sell?",
-      sellsPlaceholder: "Handmade candles, by the unit and in gift sets...",
-      channelLabel: "Where do you sell today?",
+      sellsLabel: "What does your business do?",
+      sellsPlaceholder: "Office remodeling, handmade candles, a rock band...",
+      channelLabel: "How do customers reach you today?",
       channelPlaceholder: "Choose one",
       channels: {
+        referrals: "Word of mouth",
+        website: "Through my website",
         instagram: "Instagram",
         whatsapp: "WhatsApp",
-        physical: "A physical store",
+        physical: "A store or office",
         marketplace: "A marketplace (Mercado Libre, Rappi...)",
-        none: "I don't sell yet",
-        other: "Somewhere else",
+        none: "I'm just getting started",
+        other: "Some other way",
       },
       packageLabel: "Which package interests you?",
       packagePlaceholder: "Choose one",
       packages: {
         starter: "Starter",
+        corporate: "Corporate website",
+        audit: "SEO and GEO audit",
+        fixes: "SEO and GEO fixes",
         store: "Ready-to-sell store",
         automation: "WhatsApp automation",
         care: "Care Plan",
+        visibility: "Visibility Plan",
         unsure: "I'm not sure, recommend one",
       },
       whatsappLabel: "Your WhatsApp (optional)",
@@ -306,11 +402,11 @@ const translations = {
       blogMessage: "Hi, I read your blog and I'd like to talk about my business.",
     },
     seo: {
-      title: "Camilo Pinzón | Websites and stores with WhatsApp",
-      description: "We build websites, online stores and WhatsApp automation for small businesses in Bogotá and across Colombia. Listed prices, delivered in business days.",
-      keywords: ["Camilo Pinzon", "website for small business", "online store Colombia", "WhatsApp automation", "website with WhatsApp button", "web design Bogotá", "WhatsApp Business catalog", "website care plan"],
-      ogTitle: "Your business on Google and WhatsApp, at a clear price",
-      ogDescription: "Four packages for small businesses: a website from COP 2,400,000, an online store, WhatsApp automation and monthly upkeep.",
+      title: "Camilo Pinzón | Websites with SEO and GEO, and online stores",
+      description: "Websites that Google and AI assistants can find, SEO and GEO audits, and online stores for small businesses in Bogotá and across Colombia. Published prices.",
+      keywords: ["Camilo Pinzon", "web design Bogotá", "corporate website Colombia", "SEO audit", "SEO and GEO audit", "generative engine optimization", "show up in ChatGPT", "technical SEO", "website for small business", "online store Colombia", "WhatsApp automation", "website care plan"],
+      ogTitle: "Websites that Google and AI assistants can find, at a clear price",
+      ogDescription: "A corporate website for COP 4,900,000, an SEO and GEO audit for COP 1,200,000, a one-page site for COP 2,400,000 and online stores. All in Spanish and English.",
     },
   },
   es: {
@@ -326,18 +422,20 @@ const translations = {
     hero: {
       profileLabel: "Información de perfil",
       aboutLabel: "Sobre nosotros",
-      bio: "Hacemos páginas web, tiendas en línea y automatización de WhatsApp para pymes, con plazos claros y precios publicados.",
+      bio: "Hacemos sitios web que Google y los asistentes de IA pueden encontrar, auditorías de SEO y GEO y tiendas en línea para pymes, con plazos claros y precios publicados.",
       contactLabel: "Contacto",
       emailLink: "Envíanos un correo",
       contactBtn: "Contáctanos",
-      eyebrow: "Páginas y tiendas para negocios que venden por WhatsApp e Instagram",
-      headline1: "Tu web,",
-      headlineEm: "lista para",
-      headline2: "vender.",
+      eyebrow: "Sitios web para que te encuentren, y tiendas para negocios que venden por WhatsApp",
+      headline1: "Que te",
+      headlineEm: "encuentren",
+      headline2: "y te contacten.",
       subtext:
-        "Hacemos páginas y tiendas en español e inglés para negocios que ya venden por WhatsApp e Instagram. Desde 7 días hábiles.",
+        "Hacemos sitios en español e inglés que Google y asistentes de IA como ChatGPT pueden encontrar y citar, para que te pidan una cotización, te contraten o agenden contigo. Si ya vendes por WhatsApp e Instagram, también armamos tu tienda en línea.",
       btnDiagnostic: "Agenda tu diagnóstico gratis",
       btnPackages: "Ver paquetes y precios",
+      auditPrompt: "¿Ya tienes sitio web y nadie te encuentra?",
+      auditLink: "Auditoría SEO y GEO, 1.200.000 COP",
       whatsappMessage: "Hola, quiero agendar un diagnóstico gratis para mi negocio.",
     },
     techStack: {
@@ -420,15 +518,15 @@ const translations = {
       steps: [
         {
           title: "Diagnóstico gratis de 20 minutos",
-          text: "Nos cuentas qué vendes y dónde vendes hoy, y te decimos qué paquete te sirve.",
+          text: "Nos cuentas a qué se dedica tu negocio y cómo te llegan clientes hoy. Te decimos qué paquete te sirve, o si basta con una auditoría del sitio que ya tienes.",
         },
         {
           title: "30 % para empezar",
-          text: "En Arranque, Tienda y Automatización de WhatsApp pagas un anticipo del 30 % y nos envías tu material, como logo, fotos y precios. El plazo cuenta desde el día hábil siguiente a que tenemos las dos cosas.",
+          text: "En todos los paquetes pagas un anticipo del 30 % y nos envías tu material, como logo, fotos y precios, o el acceso a tu sitio si es una auditoría. El plazo cuenta desde el día hábil siguiente a que tenemos las dos cosas.",
         },
         {
           title: "Entrega en días hábiles",
-          text: "Arranque en 7, Tienda en 15 y Automatización de WhatsApp en 5, con tu cuenta de Meta ya verificada. El 70 % restante lo pagas contra entrega, antes de publicar.",
+          text: "Auditoría en 3, Arranque en 7, Sitio corporativo y Tienda en 15, y Automatización de WhatsApp en 5, con tu cuenta de Meta ya verificada. El 70 % restante lo pagas contra entrega: antes de publicar, o con el informe de la auditoría.",
         },
         {
           title: "Garantía del anticipo en la Tienda",
@@ -445,17 +543,38 @@ const translations = {
       titleEm: "y precios",
       learnMore: "Ver detalles →",
       subtitle:
-        "Cuatro paquetes con plazo claro. Todo viene en español e inglés.",
+        "Dos líneas de trabajo, cada paquete con plazo claro y todo en español e inglés. Elige según lo que necesitas que haga tu sitio.",
       fromLabel: "Desde",
       detailsLabel: "Ver detalles",
+      groups: [
+        {
+          id: "presencia",
+          title: "Presencia y visibilidad",
+          description:
+            "Para que te encuentren en Google y en los asistentes de IA, y te pidan una cotización, te contraten o agenden contigo. No necesitas vender en línea.",
+        },
+        {
+          id: "venta-en-linea",
+          title: "Venta en línea",
+          description:
+            "Para negocios que ya venden por WhatsApp e Instagram y quieren cobrar en línea sin perder pedidos en el chat.",
+        },
+        {
+          id: "planes",
+          title: "Planes mensuales",
+          description:
+            "Para que tu sitio siga funcionando y para ver mes a mes cómo te encuentran. Los dos son voluntarios.",
+        },
+      ],
       footnote:
-        "Precios en pesos colombianos, finales y sin IVA. Pagas 30 % para empezar y 70 % contra entrega, antes de publicar. Los plazos cuentan desde que recibimos todo el material necesario. El Plan Cuidado es voluntario, por mínimo 3 meses, con 10 % de descuento si lo contratas junto con un Arranque o una Tienda.",
+        "Precios en pesos colombianos, finales y sin IVA. Pagas 30 % para empezar y 70 % contra entrega: antes de publicar el sitio o la tienda, o con el informe de la auditoría. Los plazos cuentan desde que recibimos todo el material necesario. Los planes mensuales son voluntarios, por mínimo 3 meses, con 10 % de descuento si los contratas junto con la construcción. Nadie controla qué muestra Google ni qué responde un asistente de IA, así que no prometemos posiciones ni menciones. Lo que sí puedes revisar y medir es el trabajo técnico que entregamos.",
       items: [
         {
           slug: "arranque",
+          line: "presencia",
           title: "Arranque",
           description:
-            "Una página en español e inglés que lleva clientes a tu WhatsApp. Incluye catálogo y tu perfil de Google.",
+            "Una página en español e inglés para que te encuentren y te escriban por WhatsApp, un formulario o tu agenda. Incluye SEO y GEO de base.",
           price: "2.400.000 COP",
           priceSuffix: "",
           termLabel: "Plazo",
@@ -467,7 +586,56 @@ const translations = {
             "Hola, me interesa el paquete Arranque para mi negocio. ¿Cómo empezamos?",
         },
         {
+          slug: "sitio-corporativo",
+          line: "presencia",
+          title: "Sitio corporativo",
+          description:
+            "Hasta 8 páginas en español e inglés, con tu portafolio y un formulario de cotización. Para empresas de servicios, constructoras, consultoras y artistas.",
+          price: "4.900.000 COP",
+          priceSuffix: "",
+          termLabel: "Plazo",
+          term: "15 días hábiles",
+          note: "Incluye SEO y GEO de base. Dos rondas de ajustes antes de publicar.",
+          cta: "Escríbenos por WhatsApp",
+          ctaAria: "Escríbenos por WhatsApp sobre el paquete Sitio corporativo",
+          whatsappMessage:
+            "Hola, me interesa el Sitio corporativo para mi empresa. ¿Podemos hablar de lo que necesitamos?",
+        },
+        {
+          slug: "auditoria-seo-geo",
+          line: "presencia",
+          title: "Auditoría SEO y GEO",
+          description:
+            "Revisamos tu sitio, aunque no lo hayamos hecho nosotros, y te decimos en orden qué le impide aparecer en Google y en los asistentes de IA.",
+          price: "1.200.000 COP",
+          priceSuffix: "",
+          termLabel: "Plazo",
+          term: "3 días hábiles",
+          note: "Si en los 30 días siguientes contratas un Arranque o un Sitio corporativo, te descontamos la auditoría completa.",
+          cta: "Escríbenos por WhatsApp",
+          ctaAria: "Escríbenos por WhatsApp sobre la Auditoría SEO y GEO",
+          whatsappMessage:
+            "Hola, quiero una auditoría SEO y GEO de mi sitio web. ¿Qué necesitan de mí?",
+        },
+        {
+          slug: "ajustes-seo-geo",
+          line: "presencia",
+          title: "Ajustes SEO y GEO",
+          description:
+            "Arreglamos lo que encontró la auditoría, con un precio fijo que conoces antes de empezar.",
+          price: "480.000 COP",
+          priceSuffix: "",
+          termLabel: "Plazo",
+          term: "Desde 2 días hábiles",
+          note: "Se calcula a 120.000 COP la hora, con un mínimo de 4 horas. Un día hábil por cada 4 horas de trabajo.",
+          cta: "Escríbenos por WhatsApp",
+          ctaAria: "Escríbenos por WhatsApp sobre los Ajustes SEO y GEO",
+          whatsappMessage:
+            "Hola, ya tengo la auditoría de mi sitio y quiero que arreglen lo que encontró.",
+        },
+        {
           slug: "tienda",
+          line: "venta-en-linea",
           title: "Tienda lista para vender",
           description:
             "Una tienda en español e inglés que cobra sola y te avisa de cada pedido.",
@@ -484,6 +652,7 @@ const translations = {
         },
         {
           slug: "automatizacion-whatsapp",
+          line: "venta-en-linea",
           title: "Automatización de WhatsApp",
           description:
             "Tu WhatsApp responde lo de siempre y recuerda las citas, en español o en inglés.",
@@ -500,6 +669,7 @@ const translations = {
         },
         {
           slug: "plan-cuidado",
+          line: "planes",
           title: "Plan Cuidado",
           description:
             "Nos encargamos de que tu sitio siga arriba, actualizado y seguro, con 2 horas al mes para cambios.",
@@ -507,11 +677,27 @@ const translations = {
           priceSuffix: "al mes",
           termLabel: "Compromiso",
           term: "Mínimo 3 meses",
-          note: "Voluntario. 290.000 COP al mes para un sitio de Arranque, 490.000 COP al mes para una Tienda. 10 % de descuento si lo contratas junto con el paquete.",
+          note: "Voluntario. 290.000 COP al mes para un sitio y 490.000 COP al mes para una Tienda. 10 % de descuento si lo contratas junto con la construcción.",
           cta: "Escríbenos por WhatsApp",
           ctaAria: "Escríbenos por WhatsApp sobre el Plan Cuidado",
           whatsappMessage:
             "Hola, quiero saber más del Plan Cuidado para mi sitio web.",
+        },
+        {
+          slug: "plan-visibilidad",
+          line: "planes",
+          title: "Plan Visibilidad",
+          description:
+            "El Plan Cuidado, más 2 horas al mes de SEO y GEO y un informe mensual de cómo te encuentran Google y los asistentes de IA.",
+          price: "590.000 COP",
+          priceSuffix: "al mes",
+          termLabel: "Compromiso",
+          term: "Mínimo 3 meses",
+          note: "Voluntario, solo para sitios que mantenemos. 590.000 COP al mes para un sitio y 790.000 COP para una Tienda. 10 % de descuento si lo contratas junto con la construcción.",
+          cta: "Escríbenos por WhatsApp",
+          ctaAria: "Escríbenos por WhatsApp sobre el Plan Visibilidad",
+          whatsappMessage:
+            "Hola, quiero saber más del Plan Visibilidad para mi sitio web.",
         },
       ],
     },
@@ -548,30 +734,36 @@ const translations = {
       title: "Cuéntanos de",
       titleEm: "tu negocio",
       description:
-        "Dinos qué vendes y dónde vendes hoy. Te respondemos con el paquete que te sirve y lo que necesitamos para empezar.",
+        "Dinos a qué se dedica tu negocio y cómo te llegan clientes hoy. Te respondemos con el paquete que te sirve y lo que necesitamos para empezar.",
       nameLabel: "Tu nombre",
       namePlaceholder: "Juan Pérez",
       emailLabel: "Tu correo",
       emailPlaceholder: "juan@ejemplo.com",
-      sellsLabel: "¿Qué vendes?",
-      sellsPlaceholder: "Velas artesanales, por unidad y en cajas de regalo...",
-      channelLabel: "¿Dónde vendes hoy?",
+      sellsLabel: "¿A qué se dedica tu negocio?",
+      sellsPlaceholder: "Remodelación de oficinas, velas artesanales, una banda de rock...",
+      channelLabel: "¿Cómo te llegan clientes hoy?",
       channelPlaceholder: "Elige una",
       channels: {
+        referrals: "Por recomendación",
+        website: "Por mi sitio web",
         instagram: "Instagram",
         whatsapp: "WhatsApp",
-        physical: "Una tienda física",
+        physical: "Una tienda o un local",
         marketplace: "Un marketplace (Mercado Libre, Rappi...)",
-        none: "Todavía no vendo",
-        other: "Otro lugar",
+        none: "Todavía estoy empezando",
+        other: "De otra forma",
       },
       packageLabel: "¿Qué paquete te interesa?",
       packagePlaceholder: "Elige uno",
       packages: {
         starter: "Arranque",
+        corporate: "Sitio corporativo",
+        audit: "Auditoría SEO y GEO",
+        fixes: "Ajustes SEO y GEO",
         store: "Tienda lista para vender",
         automation: "Automatización de WhatsApp",
         care: "Plan Cuidado",
+        visibility: "Plan Visibilidad",
         unsure: "No sé, recomiéndame uno",
       },
       whatsappLabel: "Tu WhatsApp (opcional)",
@@ -620,11 +812,11 @@ const translations = {
       blogMessage: "Hola, leí su blog y quisiera hablar de mi negocio.",
     },
     seo: {
-      title: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
-      description: "Hacemos páginas web, tiendas en línea y automatización de WhatsApp para pymes en Bogotá y Colombia. Precios publicados y entrega en días hábiles.",
-      keywords: ["Camilo Pinzon", "página web para pymes", "tienda en línea Colombia", "automatización de WhatsApp", "página web con botón de WhatsApp", "diseño web Bogotá", "catálogo de WhatsApp Business", "mantenimiento de página web"],
-      ogTitle: "Tu negocio en Google y en WhatsApp, con precio claro",
-      ogDescription: "Cuatro paquetes para pymes: página web desde 2.400.000 COP, tienda en línea, automatización de WhatsApp y mantenimiento mensual.",
+      title: "Camilo Pinzón | Sitios web con SEO y GEO, y tiendas en línea",
+      description: "Sitios web que Google y los asistentes de IA pueden encontrar, auditorías de SEO y GEO y tiendas en línea para pymes en Bogotá y Colombia. Precios publicados.",
+      keywords: ["Camilo Pinzon", "diseño web Bogotá", "sitio web corporativo", "auditoría SEO", "auditoría SEO y GEO", "optimización para motores generativos", "aparecer en ChatGPT", "SEO técnico", "página web para pymes", "tienda en línea Colombia", "automatización de WhatsApp", "mantenimiento de página web"],
+      ogTitle: "Sitios que Google y los asistentes de IA encuentran, con precio claro",
+      ogDescription: "Sitio corporativo por 4.900.000 COP, auditoría SEO y GEO por 1.200.000 COP, página web por 2.400.000 COP y tiendas en línea. Todo en español e inglés.",
     },
   },
 };

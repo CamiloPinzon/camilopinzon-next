@@ -29,16 +29,16 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
+    default: "Camilo Pinzón | Sitios web con SEO y GEO, y tiendas en línea",
     template: "%s — Camilo Pinzon",
   },
   description:
-    "Hacemos páginas web, tiendas en línea y automatización de WhatsApp para pymes en Bogotá y Colombia.",
+    "Sitios web que Google y los asistentes de IA pueden encontrar, auditorías de SEO y GEO y tiendas en línea para pymes en Bogotá y Colombia.",
   metadataBase: new URL("https://camilopinzon.dev"),
   openGraph: {
     type: "website",
-    title: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
-    description: "Hacemos páginas web, tiendas en línea y automatización de WhatsApp para pymes en Bogotá y Colombia.",
+    title: "Camilo Pinzón | Sitios web con SEO y GEO, y tiendas en línea",
+    description: "Sitios web que Google y los asistentes de IA pueden encontrar, auditorías de SEO y GEO y tiendas en línea para pymes en Bogotá y Colombia.",
     siteName: "Camilo Pinzón",
     locale: "es_CO",
     alternateLocale: "en_US",
@@ -47,14 +47,14 @@ export const metadata: Metadata = {
         url: "/social/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
+        alt: "Camilo Pinzón | Sitios web con SEO y GEO, y tiendas en línea",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Camilo Pinzón | Páginas web y tiendas con WhatsApp",
-    description: "Hacemos páginas web, tiendas en línea y automatización de WhatsApp para pymes en Bogotá y Colombia.",
+    title: "Camilo Pinzón | Sitios web con SEO y GEO, y tiendas en línea",
+    description: "Sitios web que Google y los asistentes de IA pueden encontrar, auditorías de SEO y GEO y tiendas en línea para pymes en Bogotá y Colombia.",
     images: ["/social/twitter-card.png"],
     creator: "@CamiloPinzonDev",
   },
