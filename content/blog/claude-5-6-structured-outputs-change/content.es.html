@@ -1,0 +1,31 @@
+<h2>Qué pasó</h2>
+<p>El 21 de diciembre, el mismo día en que lanzó Claude Opus 5.6 y Claude Sonnet 5.6, Anthropic publicó en su registro de cambios un aviso para desarrolladores: con estos dos modelos, la API ya no garantiza que una respuesta cumpla el formato que le pides. Anthropic lo llama un cambio incompatible (breaking change) y pide actualizar la app antes de pasarse a los modelos nuevos.</p>
+<h2>Qué significa</h2>
+<p>Muchas apps no le piden a la IA un texto libre, sino datos ordenados. Por ejemplo: "lee este mensaje del cliente y devuélveme nombre, teléfono y producto, cada uno en su casilla". A eso se le llama salidas estructuradas (structured outputs). El formato que la app espera, con sus casillas, se llama esquema.</p>
+<p>Piénsalo como un formulario impreso que le das a un empleado. Con esta función, la API prometía que el formulario volvía siempre lleno y con las casillas correctas. Muchas apps se construyeron sobre esa promesa: el dato pasa directo al CRM o a la hoja de cálculo, sin que nadie lo mire.</p>
+<p>Con Opus 5.6 y Sonnet 5.6 esa promesa cambia. La documentación dice que pasa en casos raros, pero puede pasar: si Claude no logra ajustar la respuesta al formato, la respuesta termina con una marca nueva, <code>schema_enforcement_failed</code>, y puede llegar vacía o cortada a la mitad. El aviso cubre también el uso estricto de herramientas, que es cuando la IA le pide a tu sistema que ejecute una acción (consultar un pedido, agendar una cita) con datos exactos.</p>
+<p>Un detalle más: en Amazon Bedrock (la plataforma de Amazon donde también se puede usar Claude) no llega esa marca, sino un error 400. Anthropic dice que es así "por ahora", así que una app que use las dos vías tiene que estar lista para ambos casos.</p>
+<h2>Cómo te afecta</h2>
+<p>Lo que pide cuidado:</p>
+<ul>
+<li>Si tu sitio o tu app usa la API de Anthropic para sacar datos con formato fijo (un chatbot que toma citas, un formulario de cotización que alimenta tu CRM) y alguien la cambia a Opus 5.6 o Sonnet 5.6 sin ajustar el código, un día puede llegar una respuesta vacía o incompleta. Si nadie la revisa, el dato malo entra al sistema o el proceso se detiene sin aviso.</li>
+<li>Esa respuesta fallida igual se cobra.</li>
+<li>Las librerías oficiales de Anthropic para programar (los SDK) no reintentan solas en este caso. Las funciones que convierten la respuesta en datos lanzan un error que no dice la causa, lo que complica encontrar el problema.</li>
+</ul>
+<p>Lo bueno:</p>
+<ul>
+<li>La API avisa con una marca clara cuando una respuesta no cumplió el formato. Así la app puede saber que algo salió mal y hacer algo, en vez de seguir con un dato a medias.</li>
+<li>El aviso habla solo de Opus 5.6 y Sonnet 5.6, y lo que pide es ajustar la app antes de cambiar. Te toca cuando tú (o quien mantiene tu app) decide pasarse a los modelos nuevos.</li>
+<li>Si tu negocio usa Claude solo desde claude.ai, para redactar o consultar, esto no te afecta. Es un cambio para apps conectadas por API.</li>
+</ul>
+<h2>Qué puedes hacer</h2>
+<ol>
+<li>Pregúntale a quien mantiene tu sitio o tu app si usa la API de Anthropic con salidas estructuradas o con herramientas en modo estricto. Si la respuesta es no, no tienes que hacer nada.</li>
+<li>Si la respuesta es sí, que no cambie a Opus 5.6 ni a Sonnet 5.6 hasta que la app revise la marca de cierre de cada respuesta antes de usar los datos. La documentación lo dice así: leer el resultado solo cuando la respuesta terminó de forma normal.</li>
+<li>Cuando llegue <code>schema_enforcement_failed</code>, la recomendación de Anthropic es descartar esa respuesta, no ejecutar las acciones que traía y volver a pedirla.</li>
+<li>Si vuelve a fallar, revisar que las instrucciones y el formato pidan lo mismo. Si están bien, guardar el caso o pasárselo a una persona en lugar de botarlo. Por ejemplo, si al mensaje del cliente le falta un dato que el formato exige, repetir la pregunta no lo va a inventar.</li>
+<li>Si usas Claude a través de Amazon Bedrock, el código también tiene que manejar el error 400.</li>
+</ol>
+<h2>Fuente</h2>
+<p><a href="https://claude.com/changelog/structured-outputs-v2" target="_blank" rel="noopener noreferrer">Claude Changelog: Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6</a> (21 de diciembre de 2026) y la <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches" target="_blank" rel="noopener noreferrer">documentación de Anthropic sobre respuestas que no cumplen el formato</a>.</p>
+<p>Si quieres saber qué trae cada modelo nuevo, lo explicamos en <a href="/es/blog/claude-opus-5-6-sonnet-5-6">Claude Opus 5.6 y Sonnet 5.6: qué cambia si usas IA en tu negocio</a>.</p>

@@ -1,0 +1,62 @@
+{
+  "slug": "claude-5-6-structured-outputs-change",
+  "tag": "IA aplicada a productos web",
+  "readTime": "4 min",
+  "publishedAt": "2026-12-28",
+  "source": {
+    "name": "Claude Changelog",
+    "url": "https://claude.com/changelog/structured-outputs-v2"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "Con Claude Opus 5.6 y Sonnet 5.6, la API de Anthropic ya no garantiza que las respuestas lleguen con el formato que tu app espera. Si tu sitio usa Claude para llenar formularios, tomar citas o pasar datos a un CRM, una respuesta vacía o cortada puede colarse sin que nadie lo note. Explicamos qué revisar antes de cambiar de modelo."
+  },
+  "translations": {
+    "en": {
+      "title": "Claude 5.6 no longer guarantees the format of its responses: what to check before you update your app",
+      "excerpt": "Since December 21, Claude Opus 5.6 and Sonnet 5.6 no longer guarantee that responses come back in the format your app expects. If your site uses the Anthropic API to fill forms or move data, it needs an update before you switch models.",
+      "coverImageAlt": "The number 5.6 next to three form fields: two filled in blue and the third empty, with a dashed outline",
+      "faqs": [
+        {
+          "question": "Does this affect how I use claude.ai?",
+          "answer": "No. The change is for apps that connect to Claude through the API and ask for data in a fixed format."
+        },
+        {
+          "question": "Does it happen on every response?",
+          "answer": "No. Anthropic's documentation says it happens in rare cases. The problem is that, if the app doesn't check for it, that rare case can put empty or incomplete data into your system."
+        },
+        {
+          "question": "Do I pay for responses that fail?",
+          "answer": "Yes. According to the documentation, a response that ends with schema_enforcement_failed is still billed."
+        },
+        {
+          "question": "Do I have to stop using the previous models?",
+          "answer": "No. Anthropic asks you to update the app before moving to Opus 5.6 or Sonnet 5.6. Until then, you can stay on the model you already use."
+        }
+      ]
+    },
+    "es": {
+      "title": "Claude 5.6 ya no garantiza el formato de sus respuestas: qué revisar antes de actualizar tu app",
+      "excerpt": "Desde el 21 de diciembre, Claude Opus 5.6 y Sonnet 5.6 ya no garantizan que sus respuestas lleguen con el formato que tu app espera. Si tu sitio usa la API de Anthropic para llenar formularios o mover datos, hay que ajustarlo antes de cambiar de modelo.",
+      "coverImageAlt": "El número 5.6 junto a tres casillas de formulario: dos llenas en azul y la tercera vacía, con borde punteado",
+      "faqs": [
+        {
+          "question": "¿Esto afecta mi uso de claude.ai?",
+          "answer": "No. El cambio es para apps que se conectan a Claude por la API y le piden datos con un formato fijo."
+        },
+        {
+          "question": "¿Pasa en todas las respuestas?",
+          "answer": "No. La documentación de Anthropic dice que pasa en casos raros. El problema es que, si la app no lo revisa, ese caso raro puede meter un dato vacío o incompleto en tu sistema."
+        },
+        {
+          "question": "¿Me cobran las respuestas que fallan?",
+          "answer": "Sí. Según la documentación, la respuesta con schema_enforcement_failed se cobra igual."
+        },
+        {
+          "question": "¿Tengo que dejar de usar los modelos anteriores?",
+          "answer": "No. Anthropic pide ajustar la app antes de pasarse a Opus 5.6 o Sonnet 5.6. Mientras tanto, puedes quedarte en el modelo que ya usas."
+        }
+      ]
+    }
+  }
+}
