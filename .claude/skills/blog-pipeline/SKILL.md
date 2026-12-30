@@ -1,6 +1,6 @@
 ---
 name: blog-pipeline
-description: Flujo recurrente para mantener actualizado el blog de camilopinzon.dev - revisión de noticias de fuentes oficiales (lunes, miércoles y viernes), borrador para aprobación, versión final en/es, imágenes en Claude Design con alt en/es, y publicación bilingüe en Firestore más LinkedIn y newsletter. Incluye el cierre comercial de cada entrada (paquete según la categoría) y un tema semanal de venta para pymes (cobrar con Wompi, catálogo de WhatsApp, factura electrónica). Úsala cuando el usuario pida noticias para el blog, elija una noticia o el tema de venta, apruebe un borrador o imágenes, o pida publicar una entrada.
+description: Flujo recurrente para mantener actualizado el blog de camilopinzon.dev - revisión de noticias de fuentes oficiales (lunes, miércoles y viernes), borrador para aprobación, versión final en/es, imágenes en Claude Design con alt en/es, y publicación bilingüe en Firestore más LinkedIn y newsletter. Incluye el cierre comercial de cada entrada (paquete según la categoría), un tema semanal de venta para pymes (cobrar con Wompi, catálogo de WhatsApp, factura electrónica), y un post de venta opcional para redes cuando una noticia se relaciona con un servicio. Úsala cuando el usuario pida noticias para el blog, elija una noticia o el tema de venta, pida un post de venta, apruebe un borrador o imágenes, o pida publicar una entrada.
 ---
 
 # blog-pipeline — mantener el blog actualizado
@@ -40,6 +40,9 @@ se puede pedir a mano.
   técnicos. Cerrar con una recomendación y pedir que elija.
 - Si una noticia anuncia algo que todavía no salió (por ejemplo, un parche programado), decirlo y
   marcar en el borrador los datos que faltan con `[CONFIRMAR]`.
+- **Analizar cada noticia para venta** (ver "Post de venta"): agregar a cada una la línea
+  `Post de venta: <servicio> — <qué le resuelve>` o `Post de venta: no aplica`. Después de la
+  recomendación del artículo, decir cuál daría el mejor post de venta, o que esta vez ninguna.
 
 ### Tema semanal de venta para pymes
 
@@ -67,6 +70,65 @@ queda para la semana siguiente.
   mismas aprobaciones.
 - Si un tema ya se cubrió hace menos de un mes y la fuente no cambió, no repetirlo: pasar al
   siguiente de la rotación y decirlo en una línea.
+
+### Post de venta a partir de una noticia
+
+Además del artículo, una noticia puede dar un post corto para LinkedIn e Instagram que invita a
+contratar un servicio: qué cambió, qué significa para el negocio y qué servicio lo resuelve. Es
+opcional, tiene su propia aprobación y no reemplaza el tema semanal de venta ni el cierre
+comercial del artículo. No es una entrada del blog.
+
+**Cuándo se propone.** Solo si la noticia le deja al cliente una tarea concreta que un servicio
+resuelve. Relación forzada o muy débil: `no aplica`. Puede salir de cualquier noticia de la lista,
+sea o no la elegida para el artículo.
+
+| Si la noticia trata de | Servicio (página en `/es/servicios/<slug>`) |
+|---|---|
+| Versiones y parches de WordPress, WooCommerce, PHP o Next.js | `plan-cuidado` |
+| Cambios de Google o de asistentes de IA en cómo leen, muestran o posicionan sitios | `auditoria-seo-geo`; con trabajo mensual, `plan-visibilidad` |
+| Pagos y compras en línea | `tienda` |
+| WhatsApp Business: mensajes, automatización | `automatizacion-whatsapp` |
+| Tener o renovar la página del negocio | `arranque` o `sitio-corporativo` |
+
+`ajustes-seo-geo` no se ofrece solo: sale del informe de la auditoría.
+
+**Reglas de contenido.**
+
+- Nada que la fuente no diga, y nada de miedo sin respaldo ("Google va a penalizar tu sitio").
+- Lo que se promete del servicio sale de `lib/packages/package-content.ts`, con sus límites. No
+  prometer posiciones en Google ni recomendaciones de un asistente de IA. Precio y plazo solo si
+  se copian tal cual de ahí.
+- Corto y para alguien no técnico. Enlace a la página del servicio, no al artículo. Sin emojis;
+  máximo 5 hashtags en Instagram.
+- `copy-camilopinzon` y luego `humanizer`, como última pasada.
+
+**Estilo de venta.** Un post de venta se reconoce por todo su diseño, no por una etiqueta. Los
+colores y la tipografía son los de la marca; la composición es la contraria a la del blog, que es
+claro y centrado. Referencia: `content/promos/wordpress-7-2-plan-cuidado/`.
+
+- Fondo Future Blue `#0071e3` a sangre en todas las piezas y texto blanco `#ffffff` pleno (sin
+  opacidad: el contraste ya es justo, 4,7:1).
+- Cartel tipográfico: un elemento gigante en la portada (cifra o palabra de la noticia) y titulares
+  de 120 px o más a 1080 de ancho, alineados a la izquierda.
+- Listas separadas por líneas blancas, con números grandes si son pasos. Sin cajas, viñetas,
+  iconos ni ilustraciones.
+- Última lámina con una franja blanca abajo para el llamado a escribir.
+- El blog y los carruseles de sus artículos no usan el fondo azul completo.
+
+**Pasos.**
+
+1. El usuario pide el post de venta de una noticia. Releer la fuente completa. Si la misma noticia
+   va como artículo, el post de venta se hace después de publicarlo.
+2. Guardar en `content/promos/<slug>/` (mismo formato que `content/promos/mantenimiento-wordpress/`):
+   `linkedin.txt`, `linkedin-cover.png`, `instagram/01.png`... (1080×1350) con `caption.txt`, y
+   `alt.txt` con el alt de cada imagen. Diseño en Claude Design con el **estilo de venta** (abajo),
+   no con el de la sección 4; revisar que se lea a 320 px de ancho.
+3. **Aprobación del post de venta:** presentar textos, imágenes y alt. El "publica" del blog no
+   la cubre.
+4. **Publicar a mano:** el usuario publica en LinkedIn y en Instagram. `npm run instagram:publish`
+   no sirve aquí porque exige que el post exista en el blog.
+5. `content/promos/` no se sube al repositorio. Para no repetir una promo, revisar sus carpetas
+   antes de proponer.
 
 ### Lista mensual de artículos
 
@@ -100,7 +162,8 @@ queda para la semana siguiente.
    |---|---|
    | `WordPress`, `Next.js` | Plan Cuidado |
    | `IA y pagos` | Tienda |
-   | `Rendimiento y SEO técnico`, `Frontend y UI` | Arranque |
+   | `Rendimiento y SEO técnico` | Auditoría SEO y GEO |
+   | `Frontend y UI` | Arranque |
    | cualquier otro | Diagnóstico gratis de 20 minutos |
 
    Escoger el tag que dé el cierre que de verdad le sirve al lector de esa entrada. No forzar un
