@@ -4,7 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { cmsConfig } from '@/lib/cms/config';
 import styles from './language-switcher.module.scss';
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({ label }: { label: string }) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -26,10 +26,12 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <div className={styles.pillSwitcher}>
+    <div className={styles.pillSwitcher} role="group" aria-label={label}>
       {cmsConfig.languages.map((lang) => (
         <button
           key={lang.code}
+          type="button"
+          aria-pressed={currentLang === lang.code}
           onClick={() => handleLanguageChange(lang.code)}
           className={`${styles.pillItem} ${currentLang === lang.code ? styles.active : ''}`}
         >

@@ -63,6 +63,7 @@ export default function BlogHighlights({ posts, lang }: BlogHighlightsProps) {
           </header>
 
           <BlogFilterPills
+            label={t.blog.filterLabel}
             tags={ALL_TAGS}
             activeTag={activeTag}
             onTagChange={setActiveTag}

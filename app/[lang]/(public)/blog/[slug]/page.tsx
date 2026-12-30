@@ -162,6 +162,7 @@ export default async function BlogPostPage({
       <Link
         href={`/${lang}/blog`}
         style={{
+          padding: "14px 0",
           color: "var(--color-slate-comment)",
           fontFamily: "var(--font-secondary)",
           textDecoration: "none",

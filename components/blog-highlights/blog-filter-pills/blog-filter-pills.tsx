@@ -4,15 +4,17 @@ interface BlogFilterPillsProps {
   tags: string[];
   activeTag: string;
   onTagChange: (tag: string) => void;
+  label: string;
 }
 
 export default function BlogFilterPills({
   tags,
   activeTag,
   onTagChange,
+  label,
 }: BlogFilterPillsProps) {
   return (
-    <nav aria-label="Filtrar por categoría">
+    <nav aria-label={label}>
       <ul className={styles.pills}>
         {tags.map((tag) => (
           <li key={tag}>

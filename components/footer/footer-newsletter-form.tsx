@@ -57,7 +57,7 @@ export default function FooterNewsletterForm({
 
   if (status === "success") {
     return (
-      <p style={{ fontSize: "0.82rem", color: "var(--color-accent-text)" }}>
+      <p role="status" style={{ fontSize: "0.82rem", color: "var(--color-accent-text)" }}>
         {successMsg}
       </p>
     );
@@ -68,6 +68,7 @@ export default function FooterNewsletterForm({
       <input
         type="email"
         name="email"
+        autoComplete="email"
         className={styles.newsletterInput}
         placeholder={placeholder}
         aria-label={label}
@@ -79,6 +80,7 @@ export default function FooterNewsletterForm({
       </Button>
       {status === "error" && (
         <p
+          role="alert"
           style={{
             fontSize: "0.72rem",
             color: "var(--color-error)",

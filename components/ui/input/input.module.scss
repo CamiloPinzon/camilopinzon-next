@@ -6,8 +6,13 @@
   color: var(--color-midnight-ink);
   font-family: var(--font-secondary);
   font-size: 0.82rem;
-  outline: none;
   width: 220px;
+
+  /* Con menos de 16 px, iOS hace zoom al enfocar */
+  @media (max-width: 860px) {
+    font-size: 16px;
+  }
+
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
