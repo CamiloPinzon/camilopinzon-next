@@ -102,7 +102,7 @@ export default async function Portfolio({ lang = "en" }: { lang?: string }) {
                             style={{
                               fontSize: "0.875rem",
                               fontWeight: 700,
-                              color: "var(--color-future-blue)",
+                              color: "var(--color-accent-text)",
                               textDecoration: "none",
                             }}
                           >

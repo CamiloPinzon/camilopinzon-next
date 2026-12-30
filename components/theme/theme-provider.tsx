@@ -1,60 +1,79 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { calculateThemeProgress } from "@/lib/theme/calculate-progress";
-
-export type ThemeMode = "light" | "dark" | "dynamic";
+import {
+  isThemeMode,
+  resolveThemeProgress,
+  THEME_STORAGE_KEY,
+  type ThemeMode,
+} from "@/lib/theme/calculate-progress";
 
 interface ThemeContextType {
   themeMode: ThemeMode;
   setThemeMode: (mode: ThemeMode) => void;
-  progress: number;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [themeMode, setThemeModeState] = useState<ThemeMode>("dynamic");
-  const [progress, setProgress] = useState<number>(0);
+function readSavedMode(): ThemeMode {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    return isThemeMode(saved) ? saved : "dynamic";
+  } catch {
+    return "dynamic"; // Almacenamiento bloqueado por el navegador
+  }
+}
 
-  // Read initial state from localStorage on mount
+function applyTheme(mode: ThemeMode) {
+  const progress = resolveThemeProgress(mode, new Date());
+  const { style } = document.documentElement;
+  style.setProperty("--theme-progress", String(progress));
+  // Los controles nativos (listas, autocompletar, scroll) siguen el mismo tema
+  style.colorScheme = progress === 1 ? "dark" : "light";
+}
+
+export const ThemeProvider = ({
+  children,
+  forcedMode,
+}: {
+  children: ReactNode;
+  forcedMode?: ThemeMode;
+}) => {
+  // null hasta leer la preferencia: mientras tanto manda lo que puso ThemeScript
+  const [savedMode, setSavedMode] = useState<ThemeMode | null>(null);
+  const activeMode = forcedMode ?? savedMode;
+
   useEffect(() => {
-    const savedMode = localStorage.getItem("theme-mode") as ThemeMode;
-    if (savedMode) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setThemeModeState(savedMode);
-    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSavedMode(readSavedMode());
   }, []);
 
-  const calculateProgress = (mode: ThemeMode) => {
-    if (mode === "dark") return 1;
-    if (mode === "light") return 0;
-    const now = new Date();
-    return calculateThemeProgress(now.getHours() + now.getMinutes() / 60);
-  };
-
   useEffect(() => {
-    const updateTheme = () => {
-      const newProgress = calculateProgress(themeMode);
-      setProgress(newProgress);
-      document.documentElement.style.setProperty("--theme-progress", newProgress.toString());
+    if (!activeMode) return;
+    applyTheme(activeMode);
+
+    if (activeMode !== "dynamic") return;
+    const update = () => applyTheme("dynamic");
+    const interval = setInterval(update, 60000);
+    // Al volver a una pestaña dormida, no esperar al siguiente minuto
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", update);
     };
-
-    updateTheme();
-
-    if (themeMode === "dynamic") {
-      const interval = setInterval(updateTheme, 60000); // Update every minute
-      return () => clearInterval(interval);
-    }
-  }, [themeMode]);
+  }, [activeMode]);
 
   const setThemeMode = (mode: ThemeMode) => {
-    setThemeModeState(mode);
-    localStorage.setItem("theme-mode", mode);
+    setSavedMode(mode);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, mode);
+    } catch {
+      // Sin almacenamiento, la elección dura lo que dure la visita
+    }
   };
 
   return (
-    <ThemeContext.Provider value={{ themeMode, setThemeMode, progress }}>
+    <ThemeContext.Provider value={{ themeMode: activeMode ?? "dynamic", setThemeMode }}>
       {children}
     </ThemeContext.Provider>
   );

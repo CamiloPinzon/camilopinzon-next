@@ -60,9 +60,9 @@ Light, high-contrast, minimalist look in the style of Apple or Linear, with ligh
 
 ### Key tokens (always use the CSS variables, never hardcoded hex)
 - **Backgrounds:** `var(--color-ghost-white)` (`#f2f2f4`) for main surfaces, `var(--color-canvas)` (`#fdfdfd`) for cards.
-- **Text:** `var(--color-midnight-ink)` (`#0f1012`) primary, `var(--color-slate-comment)` secondary. The light value of the secondary gray is `#6b6b6b` so it reaches 4.5:1 (it was `#8f8f8f`, 2.9:1, until 2026-12-23).
-- **Accent:** `var(--color-future-blue)` (`#0071e3`), the only chromatic UI color.
-- Every color token is a `color-mix()` between its light and dark value driven by `--theme-progress` (0 light, 1 dark).
+- **Text:** `var(--color-midnight-ink)` (`#0f1012`) primary, `var(--color-slate-comment)` secondary. The secondary gray is `#606060` in light and `#9b9c9d` in dark, so it reaches 4.5:1 on every surface, tints and glows included.
+- **Accent:** `var(--color-future-blue)` (`#0071e3`), the only chromatic UI color, for fills, borders and focus rings. It is not readable as text: use `var(--color-accent-text)` for links and `var(--color-on-accent)` for text over the blue.
+- Every color token is a `color-mix()` between its light and dark value driven by `--theme-progress` (0 light, 1 dark). Never set it in between: text and background cross and the contrast drops to 1:1.
 
 ### Typography & spacing
 - Tight tracking (`-0.02em`), generous negative space, spacing scale `--space-xs` to `--space-2xl`.
@@ -77,8 +77,8 @@ Design and UI changes go through the `ui-ux-pro-max` skill and these tokens. Che
 1. **Sales site:** home in the order hero, packages and prices (grouped by line: `t.services.groups`, each item has a `line`), how we work, contact form, then tools, news and blog. Eight package pages with problem, scope, price, deadline, guarantee and FAQ, each with Service, BreadcrumbList and FAQPage JSON-LD (`lib/seo/package-json-ld.ts`; prices in `lib/packages/package-prices.ts`). Agencies and referral pages. WhatsApp button on every page.
 2. **Blog:** bilingual posts published from `content/blog/` with `npm run blog:publish`, each closing with the related package. LinkedIn posts are written by hand (the automation never worked).
 3. **SEO and GEO:** canonical, hreflang and Open Graph on every public page (package pages set their own Open Graph URL). `robots.ts` allows the AI search crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User) and blocks training crawlers (GPTBot, CCBot, Bytespider). `/es/blog` and `/en/blog` have their own title and description. Sitemap URLs use `SITE_URL`, and `lastmod` appears only where there is a real date. Canonical and hreflang (with `x-default` to Spanish) come from `lib/seo/alternates.ts`. `/` redirects by `Accept-Language`, Spanish by default (`lib/i18n/locales.ts`). There are two root layouts (`app/[lang]` and `app/admin`) over `components/site-shell`, so `<html lang>` matches the route; unknown `[lang]` values return 404.
-4. **Theme system:** `ThemeProvider` (light, dark, dynamic), `ThemeSelector`, inline `theme-script.tsx` to avoid a flash. Dynamic mode is fully light 07:30–19:00, fully dark 20:30–06:00, with short transitions at dawn and dusk.
-5. **Quality:** `npx tsc --noEmit`, `npm run lint`, `npm test` (71 tests) and `npm run build` pass on `main`.
+4. **Theme system:** `ThemeProvider` (light, dark, dynamic), `ThemeSelector`, inline `theme-script.tsx` to avoid a flash. Dynamic mode is light 06:45–19:45 and dark the rest of the day, with a clean switch. `lib/theme/__tests__/contrast.test.ts` checks every minute of the day against the real tokens. The admin panel is always light.
+5. **Quality:** `npx tsc --noEmit`, `npm run lint`, `npm test` (77 tests) and `npm run build` pass on `main`.
 
 Copy that visitors read is written with the `copy-camilopinzon` skill and then passed through `humanizer` (see `CLAUDE.md`).
 
@@ -91,7 +91,6 @@ The work plan for the site is `.wbs/plan.md` (not versioned). Check `/wbs-status
 Open items from the 2026-12-23 review:
 1. **Primary domain (owner, in Vercel):** `www.camilopinzon.dev` is the only public host (decided 2026-12-30) and the code already uses it. Done 2026-12-30: the apex → `www` redirect in Vercel is 308 (permanent).
 2. **Portfolio link (owner, in the CMS):** the Azahar project description links to a product page that returns 404.
-3. **Dynamic theme transitions:** around 06:45 and 19:45 the secondary gray and the background get close in tone. The contrast tests check whole hours only.
 
 CMS improvements still pending:
 1. **Server Components in the CMS:** `app/admin/(dashboard)/collections/[collectionId]/page.tsx` and `[docId]/page.tsx` still fetch data with `useEffect`.

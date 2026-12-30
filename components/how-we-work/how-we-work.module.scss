@@ -33,7 +33,7 @@
   font-family: var(--font-primary);
   font-size: 32px;
   line-height: 1;
-  color: var(--color-future-blue);
+  color: var(--color-accent-text);
 }
 
 .stepTitle {
@@ -65,7 +65,7 @@
   text-underline-offset: 4px;
 
   &:hover {
-    color: var(--color-future-blue);
+    color: var(--color-accent-text);
   }
 
   &:focus-visible {
@@ -85,7 +85,7 @@
   border: none;
   border-radius: var(--radius-md);
   background: var(--color-future-blue);
-  color: var(--color-canvas);
+  color: var(--color-on-accent);
   font-family: var(--font-secondary);
   font-weight: 400;
   font-size: 14px;

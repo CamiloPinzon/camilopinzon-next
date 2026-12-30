@@ -57,7 +57,7 @@ export default function FooterNewsletterForm({
 
   if (status === "success") {
     return (
-      <p style={{ fontSize: "0.82rem", color: "var(--color-future-blue)" }}>
+      <p style={{ fontSize: "0.82rem", color: "var(--color-accent-text)" }}>
         {successMsg}
       </p>
     );
@@ -81,7 +81,7 @@ export default function FooterNewsletterForm({
         <p
           style={{
             fontSize: "0.72rem",
-            color: "red",
+            color: "var(--color-error)",
             marginTop: "4px",
             gridColumn: "1/-1",
           }}

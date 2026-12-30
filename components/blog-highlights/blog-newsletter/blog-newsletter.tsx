@@ -87,7 +87,7 @@ export default function BlogNewsletter({ lang = "en" }: { lang?: string }) {
         <h3>{t.blogNewsletter.title}</h3>
         <p>{t.blogNewsletter.subtitle}</p>
         {status.type === "error" && (
-          <p style={{ color: "red", fontSize: "12px", marginTop: "8px" }}>
+          <p style={{ color: "var(--color-error)", fontSize: "12px", marginTop: "8px" }}>
             {status.message}
           </p>
         )}

@@ -74,21 +74,23 @@
   }
 }
 
-/* Escala de grises por defecto; color completo al interactuar */
+/* Escala de grises por defecto; color completo al interactuar.
+   En tema oscuro se invierte la luz: casi todos los logos son oscuros y se perderían */
 .logoImage {
   width: auto;
   height: 56px;
   max-width: 160px;
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.55;
+  filter: grayscale(1) invert(var(--theme-progress));
+  opacity: 0.75;
   transition:
     filter 0.3s ease,
     opacity 0.3s ease;
 
   .brandLogo:hover &,
   .brandLogo:focus-visible & {
-    filter: grayscale(0);
+    /* El giro de tono devuelve los colores de la marca tras invertir */
+    filter: invert(var(--theme-progress)) hue-rotate(calc(var(--theme-progress) * 180deg));
     opacity: 1;
   }
 }

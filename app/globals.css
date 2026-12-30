@@ -7,7 +7,7 @@
 }
 
 :root {
-  /* Dynamic Theme Variables */
+  /* 0 = light, 1 = dark. Never in between: text and background would cross and become unreadable */
   --theme-progress: 0;
   --progress-percent: calc(var(--theme-progress, 0) * 100%);
 
@@ -15,20 +15,25 @@
   --color-midnight-ink-light: #0f1012;
   --color-ghost-white-light: #f2f2f4;
   --color-canvas-light: #fdfdfd;
-  --color-slate-comment-light: #6b6b6b; /* 4.5:1 or better on ghost-white and the hero gradient (was #8f8f8f, 2.9:1) */
+  --color-slate-comment-light: #606060; /* 4.5:1 or better on every light surface, pills and hero glow included */
   --color-border-light: rgba(15, 16, 18, 0.08);
+  --color-accent-text-light: #005bb5;
+  --color-error-light: #b3261e;
 
   /* Dark Theme Base Colors */
   --color-midnight-ink-dark: #fdfdfd;
   --color-ghost-white-dark: #0a0a0b;
   --color-canvas-dark: #0f1012;
-  --color-slate-comment-dark: #868788;
+  --color-slate-comment-dark: #9b9c9d;
   --color-border-dark: rgba(255, 255, 255, 0.08);
+  --color-accent-text-dark: #2997ff;
+  --color-error-dark: #ff8a80;
 
   /* Shared/Static Colors */
   --color-skyline-gray: #868788;
   --color-deep-graphite: #020201;
-  --color-future-blue: #0071e3;
+  --color-future-blue: #0071e3; /* Fills, borders and focus rings. For text use --color-accent-text */
+  --color-on-accent: #ffffff; /* Text on future-blue: 4.7:1 in both themes */
 
   /* Computed Dynamic Colors */
   --color-midnight-ink: color-mix(in srgb, var(--color-midnight-ink-dark) var(--progress-percent), var(--color-midnight-ink-light));
@@ -36,6 +41,10 @@
   --color-canvas: color-mix(in srgb, var(--color-canvas-dark) var(--progress-percent), var(--color-canvas-light));
   --color-slate-comment: color-mix(in srgb, var(--color-slate-comment-dark) var(--progress-percent), var(--color-slate-comment-light));
   --color-border: color-mix(in srgb, var(--color-border-dark) var(--progress-percent), var(--color-border-light));
+  --color-accent-text: color-mix(in srgb, var(--color-accent-text-dark) var(--progress-percent), var(--color-accent-text-light));
+  --color-error: color-mix(in srgb, var(--color-error-dark) var(--progress-percent), var(--color-error-light));
+  --color-field: color-mix(in srgb, var(--color-midnight-ink) 5%, transparent);
+  --color-border-hover: color-mix(in srgb, var(--color-midnight-ink) 15%, transparent);
 
   /* Typography — fuentes inyectadas por next/font en layout.tsx */
   --font-primary: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -159,7 +168,7 @@ body {
 }
 
 .badge--accent {
-  color: var(--color-future-blue);
+  color: var(--color-accent-text);
   background: color-mix(in srgb, var(--color-future-blue) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-future-blue) 20%, transparent);
 }
@@ -291,13 +300,20 @@ section[id] {
   margin-bottom: 0.5em;
 }
 
+/* Old posts carry colors pasted from an editor (dark gray text, white backgrounds).
+   They ignore the theme, so the theme wins. Code blocks keep their own colors. */
+.prose [style*="color"]:not(pre *, .ql-code-block-container *) {
+  color: inherit !important;
+  background-color: transparent !important;
+}
+
 .prose p {
   margin-bottom: 1.5em;
   color: var(--color-slate-comment);
 }
 
 .prose a {
-  color: var(--color-future-blue);
+  color: var(--color-accent-text);
   text-decoration: underline;
 }
 
@@ -344,7 +360,7 @@ section[id] {
 .prose :not(pre)>code,
 .prose p>code {
   background: var(--color-ghost-white);
-  color: var(--color-future-blue);
+  color: var(--color-accent-text);
   padding: 3px 6px;
   border-radius: 4px;
   font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;

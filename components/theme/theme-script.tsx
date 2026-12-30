@@ -1,38 +1,28 @@
-import React from 'react';
+import React from "react";
+import {
+  DAY_START,
+  NIGHT_START,
+  THEME_STORAGE_KEY,
+  type ThemeMode,
+} from "@/lib/theme/calculate-progress";
 
-export const ThemeScript = () => {
+/**
+ * Aplica el tema antes del primer pintado para evitar el destello.
+ * Las horas salen de `calculate-progress.ts`, igual que en `ThemeProvider`.
+ */
+export const ThemeScript = ({ forcedMode }: { forcedMode?: ThemeMode }) => {
   const code = `
     (function() {
+      var mode = ${JSON.stringify(forcedMode ?? null)};
       try {
-        var mode = localStorage.getItem('theme-mode') || 'dynamic';
-        var progress = 0;
-
-        if (mode === 'dark') {
-          progress = 1;
-        } else if (mode === 'light') {
-          progress = 0;
-        } else {
-          var now = new Date();
-          var h = now.getHours() + now.getMinutes() / 60;
-
-          // 1.5-hour windows: worst-case midpoint falls between whole hours,
-          // keeping WCAG AA contrast (≥4.5:1) at all practical times.
-          // Day 07:30–19:00 → light. Night 20:30–06:00 → dark.
-          function smoothstep(x) { return x * x * (3 - 2 * x); }
-
-          if (h >= 7.5 && h < 19) {
-            progress = 0;
-          } else if (h >= 20.5 || h < 6) {
-            progress = 1;
-          } else if (h >= 6 && h < 7.5) {
-            progress = 1 - smoothstep((h - 6) / 1.5);
-          } else {
-            progress = smoothstep((h - 19) / 1.5);
-          }
-        }
-
-        document.documentElement.style.setProperty('--theme-progress', progress);
+        mode = mode || localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
       } catch (e) {}
+      var now = new Date();
+      var h = now.getHours() + now.getMinutes() / 60;
+      var dark = mode === 'dark' || (mode !== 'light' && (h < ${DAY_START} || h >= ${NIGHT_START}));
+      var style = document.documentElement.style;
+      style.setProperty('--theme-progress', dark ? '1' : '0');
+      style.colorScheme = dark ? 'dark' : 'light';
     })();
   `;
 

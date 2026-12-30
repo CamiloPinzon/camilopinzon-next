@@ -20,8 +20,8 @@
 
 .card {
   position: relative;
-  /* Fondo de cada tarjeta un poco más profundo para contrastar con los bordes finos */
-  background: #0a0a0b;
+  /* Tarjeta siempre oscura: su texto usa valores fijos y no los del tema */
+  background: var(--color-ghost-white-dark);
   width: 100%;
   padding: var(--space-md) var(--space-sm);
   display: flex;
@@ -36,7 +36,7 @@
     transform 0.3s var(--ease);
 
   &:hover {
-    background: #121316;
+    background: var(--color-canvas-dark);
     transform: scale(1.03);
     z-index: 2;
     border-radius: var(--radius-md);
@@ -74,20 +74,24 @@
   transition: transform 0.3s var(--ease);
 }
 
+/* Iconos oscuros de origen: se pintan de blanco para que se vean sobre la tarjeta */
+.iconWhite {
+  filter: brightness(0) invert(1);
+}
+
 .name {
   font-family: var(--font-primary);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--color-midnight-ink);
+  color: var(--color-midnight-ink-dark);
 }
 
 .tag {
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent, var(--color-slate-comment));
-  opacity: 0.7;
+  color: color-mix(in srgb, var(--accent, var(--color-slate-comment-dark)) 50%, var(--color-midnight-ink-dark));
 }
 
 @media (max-width: 540px) {

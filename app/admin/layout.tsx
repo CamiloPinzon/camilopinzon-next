@@ -7,5 +7,10 @@ export const metadata = baseMetadata;
 export default function AdminRootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
-  return <SiteShell htmlLang="en">{children}</SiteShell>;
+  // El panel usa tarjetas blancas fijas: en tema oscuro su texto no se leería
+  return (
+    <SiteShell htmlLang="en" forcedTheme="light">
+      {children}
+    </SiteShell>
+  );
 }
