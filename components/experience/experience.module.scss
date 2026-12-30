@@ -98,7 +98,8 @@
   font-size: 14px;
   letter-spacing: -0.02em;
   color: var(--color-accent-text);
-  margin-bottom: 1.2rem;
+  padding: 6px 0;
+  margin-bottom: calc(1.2rem - 6px);
   text-decoration: none;
   
   &:hover {
@@ -156,5 +157,17 @@
   
   .card {
     padding: var(--space-md);
+  }
+}
+
+/* Sin margen lateral para la línea: el punto queda entre la fecha y la tarjeta */
+@media (max-width: 480px) {
+  .contentSide::before {
+    display: none;
+  }
+
+  .dot {
+    left: 0;
+    top: -1rem;
   }
 }

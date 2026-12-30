@@ -68,8 +68,13 @@ export default async function PublicLayout({
 
   return (
     <>
+      <a className="skip-link" href="#contenido">
+        {getTranslations(lang).nav.skipToContent}
+      </a>
       <MainNav />
-      {children}
+      <div id="contenido" tabIndex={-1}>
+        {children}
+      </div>
       <Footer lang={lang} />
       <WhatsAppFloat />
     </>

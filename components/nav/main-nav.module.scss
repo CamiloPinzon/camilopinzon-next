@@ -30,6 +30,9 @@
   text-decoration: none;
   position: relative;
   z-index: 201;
+  /* Zona de toque de 44 px sin agrandar la barra */
+  padding: 12px 0;
+  margin: -12px 0;
 }
 
 /* ── Desktop links ── */
@@ -126,8 +129,9 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  margin: -2px 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-canvas);
@@ -156,7 +160,7 @@
   align-items: center;
   gap: var(--space-md);
   /* Deja libre la barra fija y permite desplazar cuando el menú no cabe */
-  padding: 88px var(--space-md) var(--space-lg);
+  padding: 100px var(--space-md) var(--space-lg);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: color-mix(in srgb, var(--color-canvas) 98%, transparent);
@@ -251,7 +255,7 @@
 @media (max-height: 760px) {
   .drawer {
     gap: var(--space-sm);
-    padding-top: 80px;
+    padding-top: 96px;
   }
 
   .drawerLink {

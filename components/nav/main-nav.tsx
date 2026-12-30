@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -18,12 +18,53 @@ export default function MainNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Menú móvil abierto: Escape lo cierra, Tab no sale de él y el fondo no se desplaza
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      const toggle = toggleRef.current;
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        toggle?.focus();
+        return;
+      }
+      if (e.key !== "Tab" || !toggle) return;
+
+      const items = drawerRef.current?.querySelectorAll<HTMLElement>("a, button");
+      const last = items?.[items.length - 1];
+      if (e.shiftKey && document.activeElement === toggle) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        toggle.focus();
+      }
+    };
+
+    // En escritorio no hay botón para cerrarlo: al agrandar la ventana se cierra solo
+    const desktop = window.matchMedia("(min-width: 861px)");
+    const onDesktop = () => setMenuOpen(false);
+
+    const { style } = document.documentElement;
+    style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onDesktop);
+    };
+  }, [menuOpen]);
 
   // Extract current language from pathname
   const currentLang = pathname.split("/")[1] || "en";
@@ -74,6 +115,9 @@ export default function MainNav() {
     if (target) {
       e.preventDefault();
       target.scrollIntoView({ behavior: "smooth", block: "start" });
+      // El siguiente Tab debe seguir desde la sección, no desde el menú
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
     }
     setMenuOpen(false);
   };
@@ -89,7 +133,7 @@ export default function MainNav() {
         ]
           .filter(Boolean)
           .join(" ")}
-        aria-label="Navegación principal"
+        aria-label={t.nav.mainLabel}
       >
         <Link
           href={`/${currentLang}/`}
@@ -161,10 +205,10 @@ export default function MainNav() {
             );
           })}
           <li>
-            <LanguageSwitcher />
+            <LanguageSwitcher label={t.nav.languageLabel} />
           </li>
           <li>
-            <ThemeSelector />
+            <ThemeSelector labels={t.nav} />
           </li>
           <li>
             <Link
@@ -178,11 +222,13 @@ export default function MainNav() {
         </ul>
 
         <button
+          ref={toggleRef}
+          type="button"
           className={styles.hamburger}
           onClick={() => setMenuOpen((v) => !v)}
           aria-expanded={menuOpen ? "true" : "false"}
           aria-controls="mobile-drawer"
-          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
         >
           <HamburgerIcon open={menuOpen} />
         </button>
@@ -190,13 +236,14 @@ export default function MainNav() {
 
       {/* Mobile drawer */}
       <div
+        ref={drawerRef}
         id="mobile-drawer"
+        inert={!menuOpen}
         className={[styles.drawer, menuOpen ? styles.drawerOpen : ""]
           .filter(Boolean)
           .join(" ")}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menú de navegación"
+        role="navigation"
+        aria-label={t.nav.mainLabel}
       >
         {navLinks.map((link, i) => {
           const hashIndex = link.href.indexOf("#");
@@ -254,8 +301,8 @@ export default function MainNav() {
         })}
         <div className={styles.drawerDivider} />
         <div style={{ marginBottom: '10px', display: 'flex', gap: '10px', flexDirection: 'column' }}>
-          <LanguageSwitcher />
-          <ThemeSelector />
+          <LanguageSwitcher label={t.nav.languageLabel} />
+          <ThemeSelector labels={t.nav} />
         </div>
         <Link
           href={`/${currentLang}/#${CONTACT_HASH}`}

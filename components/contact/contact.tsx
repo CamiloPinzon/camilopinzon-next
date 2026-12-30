@@ -90,6 +90,7 @@ function ContactFormInner({
       {status.type === "success" ? (
         <div
           className={styles.successMessage}
+          role="status"
           style={{
             padding: "20px",
             background: "rgba(0, 200, 100, 0.1)",
@@ -111,6 +112,7 @@ function ContactFormInner({
         <form className={styles.form} onSubmit={handleSubmit}>
           {status.type === "error" && (
             <div
+              role="alert"
               style={{ color: "var(--color-error)", fontSize: "14px", marginBottom: "16px" }}
             >
               {status.message}
@@ -125,6 +127,7 @@ function ContactFormInner({
               type="text"
               id="name"
               name="name"
+              autoComplete="name"
               required
               className={styles.input}
               placeholder={t.contact.namePlaceholder}
@@ -140,6 +143,7 @@ function ContactFormInner({
               type="email"
               id="email"
               name="email"
+              autoComplete="email"
               required
               className={styles.input}
               placeholder={t.contact.emailPlaceholder}

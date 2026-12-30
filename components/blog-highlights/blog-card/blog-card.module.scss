@@ -164,8 +164,8 @@
   font-size: 13px;
   letter-spacing: -0.02em;
   cursor: pointer;
-  padding: 0;
-  margin-top: var(--space-xs);
+  padding: 14px 0;
+  margin: calc(var(--space-xs) - 14px) 0 -14px;
   transition: gap 0.2s;
 
   &:hover {

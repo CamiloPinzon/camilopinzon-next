@@ -48,6 +48,12 @@
   display: none;
 }
 
+@media (max-width: 860px) {
+  .heroCtaVisible {
+    visibility: hidden;
+  }
+}
+
 @media (min-width: 861px) {
   .float {
     width: auto;

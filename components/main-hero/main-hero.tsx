@@ -65,6 +65,7 @@ export default function MainHero({ lang }: { lang: string }) {
           {whatsappUrl ? (
             <WhatsAppLink
               className={styles.btnPrimary}
+              data-whatsapp-cta=""
               href={whatsappUrl}
               location="hero"
               lang={lang}

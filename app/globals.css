@@ -86,6 +86,41 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ════════ KEYBOARD NAVIGATION ════════ */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+/* Scroll targets that take focus from code, not from Tab */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* Keeps the focused control clear of the fixed header */
+:where(a, button, input, select, textarea) {
+  scroll-margin-top: 96px;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 300;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-midnight-ink);
+  color: var(--color-ghost-white);
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 .section-wrapper {
   position: relative;
   z-index: 1;
@@ -241,6 +276,8 @@ section[id] {
   transform: scale(0.97) translateY(8px);
 }
 
+/* A control must never take focus while its section is still hidden */
+[data-reveal]:focus-within,
 [data-reveal].is-visible {
   opacity: 1;
   transform: none;

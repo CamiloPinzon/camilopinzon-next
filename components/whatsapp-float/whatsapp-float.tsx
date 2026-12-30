@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getTranslations } from "@/lib/i18n/translations";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
@@ -44,11 +45,27 @@ export default function WhatsAppFloat() {
 
   const { message, packageSlug } = pickMessage(t, segments, lang);
   const url = getWhatsAppUrl(message);
+
+  // En el inicio, el hero ya tiene su botón de WhatsApp. Mientras se ve, en móvil
+  // este se oculta para no tapar el texto del hero.
+  const isHome = segments.length <= 1;
+  const [heroCtaVisible, setHeroCtaVisible] = useState(true);
+
+  useEffect(() => {
+    const cta = document.querySelector("[data-whatsapp-cta]");
+    if (!cta) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setHeroCtaVisible(entry.isIntersecting),
+    );
+    observer.observe(cta);
+    return () => observer.disconnect();
+  }, [pathname]);
+
   if (!url) return null;
 
   return (
     <WhatsAppLink
-      className={styles.float}
+      className={`${styles.float} ${isHome && heroCtaVisible ? styles.heroCtaVisible : ""}`}
       href={url}
       location="floating"
       packageSlug={packageSlug}

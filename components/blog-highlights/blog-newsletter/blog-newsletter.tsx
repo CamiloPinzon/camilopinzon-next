@@ -65,9 +65,10 @@ export default function BlogNewsletter({ lang = "en" }: { lang?: string }) {
     return (
       <div
         className={styles.newsletter}
+        role="status"
         style={{ justifyContent: "center", textAlign: "center" }}
       >
-        <h3 style={{ margin: 0, color: "var(--color-primary)", fontWeight: 500 }}>
+        <h3 style={{ margin: 0, color: "var(--color-midnight-ink)", fontWeight: 500 }}>
           {status.message}
         </h3>
         <p style={{ margin: 0, marginTop: "8px", fontSize: "14px" }}>
@@ -87,7 +88,7 @@ export default function BlogNewsletter({ lang = "en" }: { lang?: string }) {
         <h3>{t.blogNewsletter.title}</h3>
         <p>{t.blogNewsletter.subtitle}</p>
         {status.type === "error" && (
-          <p style={{ color: "var(--color-error)", fontSize: "12px", marginTop: "8px" }}>
+          <p role="alert" style={{ color: "var(--color-error)", fontSize: "12px", marginTop: "8px" }}>
             {status.message}
           </p>
         )}

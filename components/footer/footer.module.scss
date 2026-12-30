@@ -37,10 +37,17 @@
 .nav {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0;
   list-style: none;
 
   a {
+    display: inline-block;
+    padding: 6px 0;
+
+    @media (max-width: 860px) {
+      padding: 13px 0;
+    }
+
     font-size: 0.82rem;
     color: var(--color-slate-comment);
     text-decoration: none;
@@ -84,7 +91,12 @@
   color: var(--color-midnight-ink);
   font-family: var(--font-secondary);
   font-size: 0.82rem;
-  outline: none;
+
+  /* Con menos de 16 px, iOS hace zoom al enfocar */
+  @media (max-width: 860px) {
+    font-size: 16px;
+  }
+
   transition: border-color 0.2s;
 
   &::placeholder {
@@ -170,7 +182,7 @@
   .nav {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-md);
+    gap: 0 var(--space-md);
   }
 
   /* Newsletter en columna completa */
