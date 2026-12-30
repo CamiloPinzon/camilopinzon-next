@@ -1,0 +1,39 @@
+<h2>Qué pasó</h2>
+<p>El 29 de diciembre de 2026, WooCommerce publicó la versión 11.4.2 y la marcó como actualización de seguridad. WooCommerce es el plugin con el que muchas tiendas hechas en WordPress venden en línea.</p>
+<p>La lista de cambios tiene 25 correcciones de seguridad. Tocan el pago, los pedidos, los datos de clientes, los correos y la importación de productos.</p>
+<p>Si hace poco instalaste la <a href="/es/blog/woocommerce-11-3-2-security-update">11.3.2</a> o la <a href="/es/blog/woocommerce-11-4-ai-shopping">11.4.1</a>, te toca actualizar otra vez.</p>
+
+<h2>Qué significa</h2>
+<p>Piensa en una revisión de cerraduras: el cerrajero recorre el local y ajusta varias puertas en la misma visita. Estas son las que más le importan a un dueño de tienda:</p>
+<ul>
+  <li><strong>El pago.</strong> WooCommerce comprueba mejor el pedido antes de empezar a cobrar y controla mejor los intentos de pago que se cruzan.</li>
+  <li><strong>Los datos de clientes.</strong> Hay más controles sobre quién puede hacer ciertas operaciones con las cuentas de clientes y sobre el correo de facturación de los pedidos.</li>
+  <li><strong>Las páginas guardadas.</strong> Para cargar más rápido, muchos sitios guardan copias de sus páginas (eso es la caché). Ahora WooCommerce marca las páginas de la tienda para que no se guarden cuando el cliente tiene una sesión abierta o productos en el carrito.</li>
+  <li><strong>Los archivos.</strong> Revisa mejor los que se usan para importar productos y los informes que descargas en CSV, el formato que abres en Excel.</li>
+</ul>
+<p>WooCommerce no explica qué podría hacer un atacante con cada fallo. Tampoco dice qué tan graves son, desde qué versión existen ni si alguien los aprovechó.</p>
+
+<h2>Cómo te afecta</h2>
+<p><strong>Lo bueno.</strong> Todo viene en una sola actualización gratuita. De paso, arregla la edición de productos en grupo, que fallaba en tiendas con listas grandes de categorías o marcas.</p>
+<p><strong>Lo malo.</strong> Hay dos cosas que tener en cuenta:</p>
+<ul>
+  <li>La 11.4.2 cambia la base de datos, donde están tus productos y pedidos. Por eso no conviene actualizar sin una copia.</li>
+  <li>No encontramos un parche equivalente para la 11.3 ni para versiones anteriores. La <a href="https://developer.woocommerce.com/docs/contribution/releases/security-support/" target="_blank" rel="noopener noreferrer">política de WooCommerce</a> es corregir versiones viejas solo cuando el fallo tiene una gravedad de 9 o más sobre 10. En los demás casos, el arreglo sale para la versión más reciente. Si tu tienda sigue en una línea anterior, para recibir estos cambios tienes que pasar a la 11.4.2.</li>
+</ul>
+<p>Si tu sitio en WordPress no usa WooCommerce, esta noticia no te afecta.</p>
+
+<h2>Qué puedes hacer</h2>
+<p>WooCommerce recomienda instalar pronto las versiones con correcciones de seguridad, sin esperar a la revisión mensual. Este es el orden que proponemos, a partir de <a href="https://woocommerce.com/document/how-to-update-woocommerce/" target="_blank" rel="noopener noreferrer">su guía</a>:</p>
+<ol>
+  <li><strong>Mira qué versión tienes.</strong> En el panel de WordPress, entra en Plugins → Plugins instalados y busca WooCommerce. Si dice 11.4.2, ve al paso 5.</li>
+  <li><strong>Haz una copia de seguridad completa.</strong> Tiene que incluir los archivos y la base de datos.</li>
+  <li><strong>Prueba primero en una copia de la tienda.</strong> Muchos hostings te dejan crear una, y suelen llamarla "staging". Si algo falla ahí, tus clientes no lo ven.</li>
+  <li><strong>Actualiza la tienda real.</strong> Elige una hora con pocas ventas y activa el modo "Próximamente" para que nadie compre a mitad del cambio. Pulsa "Actualizar ahora" y espera a que termine.</li>
+  <li><strong>Completa la base de datos.</strong> Si aparece un aviso para actualizar la base de datos de WooCommerce, acéptalo. Es un paso aparte y es fácil pasarlo por alto.</li>
+  <li><strong>Haz una compra de prueba.</strong> Revisa el carrito, el envío, el pago y el correo de confirmación. Cuando todo funcione, quita el modo "Próximamente".</li>
+</ol>
+<p>Si otra persona mantiene tu tienda, mándale este artículo y pídele dos datos: el número de versión instalado y la fecha de la última copia.</p>
+
+<h2>Fuente</h2>
+<p>WooCommerce Developer Blog, <a href="https://developer.woocommerce.com/2026/12/29/woocommerce-11-4-2/" target="_blank" rel="noopener noreferrer">WooCommerce 11.4.2 Release Notes</a>, 29 de diciembre de 2026.</p>
+<p>También: <a href="https://github.com/woocommerce/woocommerce/blob/11.4.2/plugins/woocommerce/readme.txt#L175" target="_blank" rel="noopener noreferrer">lista completa de cambios</a>.</p>

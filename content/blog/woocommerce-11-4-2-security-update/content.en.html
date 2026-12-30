@@ -1,0 +1,39 @@
+<h2>What happened</h2>
+<p>On December 29, 2026, WooCommerce released version 11.4.2 and labeled it a security update. WooCommerce is the plugin that a lot of WordPress stores use to sell online.</p>
+<p>The changelog lists 25 security fixes. They touch checkout, orders, customer data, emails and product imports.</p>
+<p>If you recently installed <a href="/en/blog/woocommerce-11-3-2-security-update">11.3.2</a> or <a href="/en/blog/woocommerce-11-4-ai-shopping">11.4.1</a>, you need to update again.</p>
+
+<h2>What it means</h2>
+<p>Think of a locksmith who walks through your shop and tightens several doors in one visit. These are the ones a store owner will care about most:</p>
+<ul>
+  <li><strong>Checkout.</strong> WooCommerce does a better job of checking the order before it starts charging, and of handling payment attempts that overlap.</li>
+  <li><strong>Customer data.</strong> There are more checks on who can perform certain operations on customer accounts, and on the billing email attached to an order.</li>
+  <li><strong>Saved pages.</strong> To load faster, many sites keep ready-made copies of their pages (that's caching). WooCommerce now marks store pages so they aren't saved when a shopper has an open session or items in the cart.</li>
+  <li><strong>Files.</strong> It's stricter with the files used to import products and with the reports you download as CSV, the format you open in Excel.</li>
+</ul>
+<p>WooCommerce doesn't explain what an attacker could do with each flaw. It also doesn't say how serious they are, which version they started in, or whether anyone has used them.</p>
+
+<h2>How it affects you</h2>
+<p><strong>The good part.</strong> It all comes in one free update. It also repairs bulk product editing, which was failing in stores with long lists of categories or brands.</p>
+<p><strong>The bad part.</strong> There are two things to keep in mind:</p>
+<ul>
+  <li>11.4.2 changes your database, which is where your products and orders live. Don't update without a backup.</li>
+  <li>We didn't find an equivalent patch for 11.3 or anything older. <a href="https://developer.woocommerce.com/docs/contribution/releases/security-support/" target="_blank" rel="noopener noreferrer">WooCommerce's policy</a> is to patch older versions only when a flaw scores 9 or higher out of 10 for severity. Otherwise, the fix goes into the latest version. If your store is on an older line, you have to move to 11.4.2 to get these changes.</li>
+</ul>
+<p>If your WordPress site doesn't use WooCommerce, this one doesn't affect you.</p>
+
+<h2>What you can do</h2>
+<p>WooCommerce recommends installing security releases promptly instead of waiting for your monthly check. This is the order we suggest, based on <a href="https://woocommerce.com/document/how-to-update-woocommerce/" target="_blank" rel="noopener noreferrer">its guide</a>:</p>
+<ol>
+  <li><strong>Check your version.</strong> In your WordPress dashboard, go to Plugins → Installed Plugins and find WooCommerce. If it says 11.4.2, skip to step 5.</li>
+  <li><strong>Make a full backup.</strong> It has to include both your files and your database.</li>
+  <li><strong>Try it on a copy of the store first.</strong> Many hosts let you create one, usually called "staging". If something breaks there, your customers never see it.</li>
+  <li><strong>Update the live store.</strong> Pick a time when sales are slow and turn on "Coming soon" mode so nobody checks out halfway through. Click "Update now" and let it finish.</li>
+  <li><strong>Finish the database.</strong> If you see a notice asking you to update the WooCommerce database, accept it. It's a separate step and an easy one to miss.</li>
+  <li><strong>Place a test order.</strong> Check the cart, shipping, payment and the confirmation email. Once it all works, turn off "Coming soon" mode.</li>
+</ol>
+<p>If someone else looks after your store, send them this article and ask for two things: the version number that's installed and the date of the last backup.</p>
+
+<h2>Source</h2>
+<p>WooCommerce Developer Blog, <a href="https://developer.woocommerce.com/2026/12/29/woocommerce-11-4-2/" target="_blank" rel="noopener noreferrer">WooCommerce 11.4.2 Release Notes</a>, December 29, 2026.</p>
+<p>Also: <a href="https://github.com/woocommerce/woocommerce/blob/11.4.2/plugins/woocommerce/readme.txt#L175" target="_blank" rel="noopener noreferrer">full changelog</a>.</p>

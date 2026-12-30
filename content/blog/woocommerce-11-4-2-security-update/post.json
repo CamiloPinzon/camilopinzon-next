@@ -1,0 +1,62 @@
+{
+  "slug": "woocommerce-11-4-2-security-update",
+  "tag": "WordPress",
+  "readTime": "4 min",
+  "publishedAt": "2026-12-30",
+  "source": {
+    "name": "WooCommerce Developer Blog",
+    "url": "https://developer.woocommerce.com/2026/12/29/woocommerce-11-4-2/"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "WooCommerce publicó el 29 de diciembre la versión 11.4.2, con 25 correcciones de seguridad en el pago, los pedidos y los datos de clientes. También cambia la base de datos de la tienda, así que hay que hacer una copia antes de actualizar. Explicamos qué corrige y en qué orden instalarla para no interrumpir las ventas."
+  },
+  "translations": {
+    "en": {
+      "title": "WooCommerce 11.4.2: what it fixes and how to update your store safely",
+      "excerpt": "On December 29, WooCommerce released a version with 25 security fixes for checkout, orders and customer data. It also changes your database, so make a backup before you update.",
+      "coverImageAlt": "11.4.2 in large white type next to 25 blue squares with check marks, one per security fix",
+      "faqs": [
+        {
+          "question": "Was my store attacked?",
+          "answer": "The announcement doesn't mention any attacks, but it doesn't rule them out either. Update, and if you see orders or administrators you don't recognize, talk to whoever maintains your store."
+        },
+        {
+          "question": "I already installed 11.3.2 in December. Wasn't that enough?",
+          "answer": "Not for this. The changes in 11.4.2 came out later, on December 29, and they aren't in 11.3.2."
+        },
+        {
+          "question": "I have automatic updates on. Do I need to do anything?",
+          "answer": "Yes. Check that your dashboard shows 11.4.2, see if the database notice is still pending, and place a test order."
+        },
+        {
+          "question": "Can I wait until the holidays are over?",
+          "answer": "Don't leave it for your monthly check. If you can't test it today, make the backup now and set aside a quiet hour in the next few days."
+        }
+      ]
+    },
+    "es": {
+      "title": "WooCommerce 11.4.2: qué corrige y cómo actualizar tu tienda sin sustos",
+      "excerpt": "El 29 de diciembre WooCommerce publicó una versión con 25 correcciones de seguridad en el pago, los pedidos y los datos de clientes. También cambia la base de datos, así que haz una copia antes de actualizar.",
+      "coverImageAlt": "11.4.2 en letras blancas grandes junto a 25 cuadros azules con marca de verificación, uno por cada corrección",
+      "faqs": [
+        {
+          "question": "¿Atacaron mi tienda?",
+          "answer": "El anuncio no menciona ataques, pero tampoco los descarta. Actualiza y, si ves pedidos o administradores que no reconoces, consúltalo con quien mantiene tu tienda."
+        },
+        {
+          "question": "Ya instalé la 11.3.2 en diciembre. ¿No era suficiente?",
+          "answer": "No para esto. Los cambios de la 11.4.2 salieron después, el 29 de diciembre, y no están en la 11.3.2."
+        },
+        {
+          "question": "Tengo actualizaciones automáticas. ¿Tengo que hacer algo?",
+          "answer": "Sí. Comprueba que el panel muestre la 11.4.2, mira si quedó pendiente el aviso de la base de datos y haz una compra de prueba."
+        },
+        {
+          "question": "¿Puedo esperar a que pasen las fiestas?",
+          "answer": "Mejor no lo dejes para la revisión mensual. Si no puedes probarla hoy, haz la copia ya y reserva una hora de poco movimiento en los próximos días."
+        }
+      ]
+    }
+  }
+}
