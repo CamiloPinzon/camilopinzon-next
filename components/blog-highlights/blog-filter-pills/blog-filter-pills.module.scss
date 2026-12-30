@@ -25,11 +25,11 @@
   &.pillActive {
     background: var(--color-future-blue);
     border-color: var(--color-future-blue);
-    color: #0d1117;
+    color: var(--color-on-accent);
     font-weight: 700;
 
     &:hover {
-      color: #0d1117;
+      color: var(--color-on-accent);
     }
   }
 }

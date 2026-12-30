@@ -104,7 +104,7 @@
 
 .cta {
   background: var(--color-future-blue) !important;
-  color: #0d1117 !important;
+  color: var(--color-on-accent) !important;
   padding: 0.45rem 1.1rem !important;
   border-radius: 100px !important;
   font-weight: 700 !important;
@@ -141,7 +141,7 @@
 
   &:hover {
     border-color: var(--color-future-blue);
-    background: var(--color-canvas-2);
+    background: var(--color-canvas);
   }
 }
 
@@ -193,7 +193,7 @@
   }
 
   &.drawerLinkActive {
-    color: var(--color-future-blue) !important;
+    color: var(--color-accent-text) !important;
   }
 }
 
@@ -233,7 +233,7 @@
   border: none;
   border-radius: 100px;
   background: var(--color-future-blue);
-  color: #0d1117;
+  color: var(--color-on-accent);
   font-family: var(--font-primary);
   font-weight: 700;
   font-size: 0.9rem;

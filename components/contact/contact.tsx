@@ -111,7 +111,7 @@ function ContactFormInner({
         <form className={styles.form} onSubmit={handleSubmit}>
           {status.type === "error" && (
             <div
-              style={{ color: "red", fontSize: "14px", marginBottom: "16px" }}
+              style={{ color: "var(--color-error)", fontSize: "14px", marginBottom: "16px" }}
             >
               {status.message}
             </div>

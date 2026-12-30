@@ -6,6 +6,7 @@ interface Tech {
   icon: string;
   color: string;
   category: string;
+  darkIcon?: boolean;
 }
 
 interface TechCardProps {
@@ -37,7 +38,13 @@ export default function TechCard({ tech, index, styles }: TechCardProps) {
       <div className={styles.glow} />
       <span className={styles.icon} aria-hidden="true">
         {isUrl(tech.icon) ? (
-          <Image src={tech.icon} alt={tech.name} width={48} height={48} />
+          <Image
+            src={tech.icon}
+            alt={tech.name}
+            width={48}
+            height={48}
+            className={tech.darkIcon ? styles.iconWhite : undefined}
+          />
         ) : (
           <span style={{ fontSize: "2rem" }}>{tech.icon}</span>
         )}

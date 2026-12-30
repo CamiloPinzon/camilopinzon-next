@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeScript } from "@/components/theme/theme-script";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import type { ThemeMode } from "@/lib/theme/calculate-progress";
 
 import "@/app/globals.css";
 
@@ -32,8 +33,9 @@ const spaceGrotesk = Space_Grotesk({
  */
 export default function SiteShell({
   htmlLang,
+  forcedTheme,
   children,
-}: Readonly<{ htmlLang: string; children: ReactNode }>) {
+}: Readonly<{ htmlLang: string; forcedTheme?: ThemeMode; children: ReactNode }>) {
   return (
     <html
       lang={htmlLang}
@@ -42,10 +44,10 @@ export default function SiteShell({
     >
       {/* eslint-disable-next-line @next/next/no-head-element -- es App Router: next/head no aplica aquí */}
       <head>
-        <ThemeScript />
+        <ThemeScript forcedMode={forcedTheme} />
       </head>
       <body suppressHydrationWarning>
-        <ThemeProvider>
+        <ThemeProvider forcedMode={forcedTheme}>
           {/* Background atmosférico global — position:fixed, z-index:-1, sin clipping */}
           <GlobalBg />
           <RecaptchaProvider />

@@ -186,7 +186,7 @@ export default async function BlogPostPage({
           <span
             style={{
               backgroundColor: "rgba(0, 113, 227, 0.1)",
-              color: "var(--color-future-blue)",
+              color: "var(--color-accent-text)",
               padding: "4px 10px",
               borderRadius: "var(--radius-sm)",
               fontFamily: "var(--font-secondary)",

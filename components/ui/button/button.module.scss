@@ -17,7 +17,7 @@
 
   &.primary {
     background: var(--color-future-blue);
-    color: var(--color-canvas);
+    color: var(--color-on-accent);
 
     &:hover {
       background: #0062c3; /* Slightly darker blue */
@@ -30,7 +30,7 @@
     border: 1px solid transparent;
 
     &:hover {
-      background: rgba(12, 13, 15, 0.05); /* Subtle gray hover */
+      background: var(--color-field);
     }
   }
 }

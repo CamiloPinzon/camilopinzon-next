@@ -87,6 +87,10 @@
   outline: none;
   transition: border-color 0.2s;
 
+  &::placeholder {
+    color: var(--color-slate-comment);
+  }
+
   &:focus {
     border-color: var(--color-future-blue);
   }
@@ -97,7 +101,7 @@
   border: none;
   border-radius: var(--radius-sm);
   background: var(--color-future-blue);
-  color: #0d1117;
+  color: var(--color-on-accent);
   font-family: var(--font-primary);
   font-weight: 700;
   font-size: 0.75rem;

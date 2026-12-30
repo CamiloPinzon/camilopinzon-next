@@ -11,6 +11,8 @@ interface Tech {
   icon: string;
   color: string;
   category: string;
+  /** El icono original es oscuro y no se vería sobre la tarjeta */
+  darkIcon?: boolean;
 }
 
 const STACK: Tech[] = [
@@ -49,6 +51,7 @@ const STACK: Tech[] = [
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-original.svg",
     color: "#21759B",
     category: "cms",
+    darkIcon: true,
   },
   {
     name: "Git",
@@ -61,6 +64,7 @@ const STACK: Tech[] = [
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
     color: "#ffffff",
     category: "tool",
+    darkIcon: true,
   },
   {
     name: "SASS",
@@ -79,6 +83,7 @@ const STACK: Tech[] = [
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/netlify/netlify-plain.svg",
     color: "#00C7B7",
     category: "deploy",
+    darkIcon: true,
   },
   {
     name: "Next.js",
