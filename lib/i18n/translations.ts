@@ -543,7 +543,7 @@ const translations = {
       titleEm: "y precios",
       learnMore: "Ver detalles →",
       subtitle:
-        "Dos líneas de trabajo, cada paquete con plazo claro y todo en español e inglés. Elige según lo que necesitas que haga tu sitio.",
+        "Dos líneas de trabajo. Cada paquete tiene un plazo claro y todo va en español e inglés. Elige según lo que necesites que haga tu sitio.",
       fromLabel: "Desde",
       detailsLabel: "Ver detalles",
       groups: [

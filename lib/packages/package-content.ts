@@ -39,7 +39,7 @@ export const PACKAGE_CONTENT: Partial<
         "Página en español e inglés con botón de WhatsApp, formulario o agenda, SEO y GEO de base y perfil de Google. 2.400.000 COP, lista en 7 días hábiles.",
       problem: [
         "Quien busca lo que haces en Google, o le pregunta a ChatGPT, no te encuentra. O ya tienes una página y casi nadie la visita.",
-        "Arranque es una página corta y clara que muestra qué haces, dónde estás y cómo contactarte. El botón principal hace lo que tú necesitas: abrir tu WhatsApp con el mensaje ya escrito, pedirte una cotización o agendar en tu calendario. Sirve a negocios con cita, como peluquerías o spas, y también a profesionales independientes, bandas y negocios de barrio.",
+        "Arranque es una página corta y clara que muestra qué haces, dónde estás y cómo contactarte. Tú eliges qué hace su botón principal: que te escriban por WhatsApp con el mensaje ya listo, que te pidan una cotización o que agenden en tu calendario. Sirve para negocios que atienden con cita, como peluquerías o spas, y también para profesionales independientes, bandas y negocios de barrio.",
       ],
       includes: [
         "Una página con portada, tus servicios o productos, quiénes son, ubicación, preguntas frecuentes y contacto.",
@@ -65,7 +65,7 @@ export const PACKAGE_CONTENT: Partial<
         "Un sistema de reservas propio. Si quieres que agenden, enlazamos la agenda que ya usas.",
         "El seguimiento mensual de cómo te encuentran Google y los asistentes de IA. Eso es el Plan Visibilidad.",
         "Otros idiomas además de español e inglés.",
-        "Cambios después de publicar. La página no se edita sola: los hacemos nosotros, dentro de las 2 horas al mes del Plan Cuidado o cotizados a 120.000 COP la hora.",
+        "Cambios después de publicar. No los haces tú: los hacemos nosotros, dentro de las 2 horas al mes del Plan Cuidado o cotizados a 120.000 COP la hora.",
       ],
       payment:
         "Pagas 720.000 COP para empezar (30 %) y 1.680.000 COP contra entrega (70 %), antes de publicar. El Plan Cuidado es voluntario: 290.000 COP al mes, o 261.000 COP si lo contratas junto con la página. El Plan Visibilidad también: 590.000 COP al mes, o 531.000 COP junto con la página. Los dos son por mínimo 3 meses, desde el mes siguiente a la entrega. Precios finales, sin IVA.",
@@ -103,7 +103,7 @@ export const PACKAGE_CONTENT: Partial<
         "A Spanish and English page with a WhatsApp button, a quote form or your booking link, basic SEO and GEO, and your Google profile. COP 2,400,000, in 7 business days.",
       problem: [
         "People who search Google for what you do, or ask ChatGPT, can't find you. Or you already have a website and hardly anyone visits it.",
-        "Starter is a short, clear page that shows what you do, where you are and how to reach you. The main button does what you need: open your WhatsApp with the message already written, ask you for a quote or book a slot in your calendar. It works for appointment businesses like hair salons and spas, and also for freelancers, bands and neighborhood shops.",
+        "Starter is a short, clear page that shows what you do, where you are and how to reach you. You choose what its main button does: have people message you on WhatsApp with the text already written, ask you for a quote or book a slot in your calendar. It works for appointment businesses like hair salons and spas, and also for freelancers, bands and neighborhood shops.",
       ],
       includes: [
         "One page with a cover, your services or products, who you are, location, frequently asked questions and contact.",
@@ -169,7 +169,7 @@ export const PACKAGE_CONTENT: Partial<
         "Tienda WooCommerce en español e inglés, con Wompi o Mercado Pago y aviso de cada pedido. 7.900.000 COP, en 15 días hábiles.",
       problem: [
         "Cobras por transferencia, anotas los pedidos a mano y algunas ventas se pierden en el chat mientras confirmas un pago.",
-        "Con la tienda, tu cliente elige, paga y recibe la confirmación sin esperar a que le respondas. A ti te llega el aviso del pedido. Es para marcas de producto: café, cosmética, moda, alimentos y similares.",
+        "Con la tienda, tu cliente elige, paga y recibe la confirmación sin esperar a que le respondas, y a ti te llega el aviso del pedido. Está pensada para marcas que venden productos, como café, cosméticos, ropa o alimentos.",
       ],
       includes: [
         "Tienda en WooCommerce (la herramienta de tiendas en línea de WordPress) con hasta 30 productos cargados, con foto, descripción, precio y variantes simples como tamaño o sabor.",
@@ -232,7 +232,7 @@ export const PACKAGE_CONTENT: Partial<
         "A WooCommerce store in Spanish and English with Wompi or Mercado Pago and a notice for every order. COP 7,900,000, in 15 business days.",
       problem: [
         "You get paid by bank transfer, write orders down by hand and lose some sales in the chat while you check a payment.",
-        "With the store, your customer picks, pays and gets a confirmation without waiting for you to reply. You get a notice about the order. It is built for product brands: coffee, cosmetics, fashion, food and the like.",
+        "With the store, your customer picks, pays and gets a confirmation without waiting for you to reply, and you get a notice about the order. It is made for brands that sell products, such as coffee, cosmetics, clothing or food.",
       ],
       includes: [
         "A WooCommerce store (WordPress's tool for selling online) with up to 30 products loaded, with photo, description, price and simple variants such as size or flavor.",
@@ -297,7 +297,7 @@ export const PACKAGE_CONTENT: Partial<
         "Tu WhatsApp responde las preguntas de siempre y recuerda las citas, en español e inglés. 1.800.000 COP, en 5 días hábiles.",
       problem: [
         "Contestas las mismas preguntas todo el día: horarios, precios, ubicación. Y cuando se te pasa confirmar una cita, el cliente no llega.",
-        "La automatización responde lo de siempre y recuerda cada cita desde tu propio número, en el idioma que elija quien escribe. Lo que no entiende te lo pasa a ti. Es un adicional: se contrata con un Arranque o una Tienda, o sola si ya tienes una cuenta de WhatsApp Business verificada por Meta.",
+        "La automatización contesta las preguntas de siempre y recuerda las citas desde tu propio número. Quien te escribe elige español o inglés, y lo que no se entienda te llega a ti. Puedes sumarla a un Arranque o a una Tienda, o contratarla sola si ya tienes una cuenta de WhatsApp Business verificada por Meta.",
       ],
       includes: [
         "La cuenta de la API oficial de WhatsApp Business (la conexión autorizada por Meta para automatizar mensajes), a tu nombre. Si ya contrataste la Tienda, esta cuenta ya existe.",
@@ -355,7 +355,7 @@ export const PACKAGE_CONTENT: Partial<
         "Your WhatsApp answers the usual questions and reminds people of their appointments, in Spanish and English. COP 1,800,000, in 5 business days.",
       problem: [
         "You answer the same questions all day: hours, prices, location. And when you forget to confirm an appointment, the customer doesn't show up.",
-        "The automation answers the usual questions and reminds people of each appointment from your own number, in the language the sender picks. Anything it can't handle comes to you. It is an add-on: you take it with a Starter or a Store, or on its own if you already have a WhatsApp Business account verified by Meta.",
+        "The automation answers the usual questions and reminds people of their appointments from your own number. Whoever writes to you picks Spanish or English, and anything it can't understand comes to you. You can add it to a Starter or a Store, or take it on its own if you already have a WhatsApp Business account verified by Meta.",
       ],
       includes: [
         "An official WhatsApp Business API account (the connection Meta approves for automating messages), in your name. If you already took the Store, this account exists.",
@@ -637,8 +637,8 @@ export const PACKAGE_CONTENT: Partial<
         "Revisamos tu sitio y te decimos, en orden, qué le impide aparecer en Google y en asistentes de IA como ChatGPT. 1.200.000 COP, en 3 días hábiles.",
       problem: [
         "Tienes sitio web, pero casi nadie llega por Google. Y cuando alguien le pregunta a ChatGPT por un negocio como el tuyo, tu nombre no sale.",
-        "SEO es lo que hace que Google encuentre tu sitio, lo entienda y lo muestre cuando alguien busca lo que ofreces. GEO es lo mismo para los asistentes de IA: ChatGPT, Gemini o Perplexity buscan en internet y arman su respuesta con unas pocas fuentes, y GEO es trabajar para que tu sitio pueda ser una de ellas. Google dice que, para su buscador, eso sigue siendo SEO bien hecho. Por eso revisamos las dos cosas juntas.",
-        "La auditoría sirve para cualquier sitio, aunque no lo hayamos hecho nosotros. También si vas a rehacer tu sitio y quieres saber qué conservar.",
+        "SEO es el trabajo para que Google encuentre tu sitio, lo entienda y lo muestre cuando alguien busca lo que ofreces. GEO busca lo mismo en los asistentes de IA, como ChatGPT, Gemini o Perplexity: arman su respuesta con unas pocas páginas de internet, y la idea es que la tuya pueda ser una de ellas. Google dice que, para su buscador, eso sigue siendo SEO bien hecho, así que revisamos las dos cosas juntas.",
+        "Sirve para cualquier sitio, aunque no lo hayamos hecho nosotros. También sirve si vas a rehacerlo y quieres saber qué conservar.",
       ],
       includes: [
         "Revisión de todo el sitio con herramientas automáticas, y a mano de las 10 páginas más importantes.",
@@ -693,8 +693,8 @@ export const PACKAGE_CONTENT: Partial<
         "We review your website and tell you, in order, what keeps it from showing up on Google and in AI assistants like ChatGPT. COP 1,200,000, in 3 business days.",
       problem: [
         "You have a website, but hardly anyone arrives from Google. And when someone asks ChatGPT about a business like yours, your name doesn't come up.",
-        "SEO is what lets Google find your site, understand it and show it when someone searches for what you offer. GEO is the same idea for AI assistants: ChatGPT, Gemini or Perplexity search the web and build their answer from a handful of sources, and GEO means working so your site can be one of them. Google says that for its own search this is still good SEO. That is why we review both together.",
-        "The audit works for any website, even one we didn't build. It also helps if you're about to rebuild your site and want to know what to keep.",
+        "SEO is the work that lets Google find your site, understand it and show it when someone searches for what you offer. GEO aims for the same with AI assistants such as ChatGPT, Gemini or Perplexity: they build their answer from a handful of web pages, and the idea is that yours can be one of them. Google says that for its own search this is still good SEO, so we review both together.",
+        "It works for any website, even one we didn't build. It also helps if you're about to rebuild it and want to know what to keep.",
       ],
       includes: [
         "A review of the whole site with automated tools, plus a manual review of your 10 most important pages.",
@@ -750,8 +750,8 @@ export const PACKAGE_CONTENT: Partial<
       metaDescription:
         "Arreglamos los hallazgos de tu auditoría SEO y GEO a precio fijo, calculado a 120.000 COP la hora. Desde 480.000 COP y 2 días hábiles.",
       problem: [
-        "Ya tienes el informe de la auditoría y sabes qué le impide a tu sitio aparecer en Google y en los asistentes de IA. Ahora toca arreglarlo, y no todo se resuelve desde el panel de administración.",
-        "En los Ajustes resolvemos los hallazgos que elijas, con un precio fijo que conoces antes de empezar. Al terminar te mostramos el antes y el después de cada uno.",
+        "Ya tienes el informe de la auditoría y sabes qué le impide a tu sitio aparecer en Google y en los asistentes de IA. Ahora toca arreglarlo. Algunos arreglos piden trabajar en el código, no solo en el panel donde editas tu sitio.",
+        "Con los Ajustes arreglamos los puntos del informe que tú elijas, con un precio fijo que conoces antes de empezar. Al terminar te mostramos cómo estaba cada uno y cómo quedó.",
       ],
       includes: [
         "Los arreglos que elijas de la lista del informe, con precio fijo calculado a 120.000 COP la hora y un mínimo de 4 horas.",
@@ -796,8 +796,8 @@ export const PACKAGE_CONTENT: Partial<
       metaDescription:
         "We fix the findings of your SEO and GEO audit at a fixed price, worked out at COP 120,000 an hour. From COP 480,000 and 2 business days.",
       problem: [
-        "You have the audit report and you know what keeps your site from showing up on Google and in AI assistants. Now it needs fixing, and not everything can be solved from the admin panel.",
-        "With the Fixes we solve the findings you choose, at a fixed price you know before we start. When we finish, we show you the before and after of each one.",
+        "You have the audit report and you know what keeps your site from showing up on Google and in AI assistants. Now it needs fixing. Some fixes mean working in the code, not just in the panel where you edit your site.",
+        "With the Fixes we work through the points from the report that you choose, at a fixed price you know before we start. When we finish, we show you how each one was and how it turned out.",
       ],
       includes: [
         "The fixes you pick from the report, at a fixed price worked out at COP 120,000 an hour, with a 4-hour minimum.",
@@ -844,15 +844,15 @@ export const PACKAGE_CONTENT: Partial<
       metaDescription:
         "El Plan Cuidado más 2 horas al mes de SEO y GEO, informe de Search Console y prueba mensual en asistentes de IA. Desde 590.000 COP al mes.",
       problem: [
-        "Tu sitio funciona, pero no sabes si la gente te encuentra. Google cambia, los asistentes de IA cambian la forma de elegir sus fuentes, y un error nuevo puede dejar tu sitio por fuera sin que nadie lo note.",
-        "El Plan Visibilidad es el Plan Cuidado más un seguimiento cada mes de cómo te encuentran Google y los asistentes de IA. Es para sitios y tiendas que mantenemos nosotros, y es voluntario.",
+        "Tu sitio funciona, pero no sabes si la gente lo encuentra. Google y los asistentes de IA cambian con frecuencia la forma de elegir qué mostrar, y un error nuevo puede sacarte de los resultados sin que te des cuenta.",
+        "El Plan Visibilidad incluye todo lo del Plan Cuidado y, además, cada mes revisamos cómo te encuentran Google y los asistentes de IA y dedicamos 2 horas más a mejorar lo que haga falta. Está disponible para los sitios y tiendas que mantenemos nosotros.",
       ],
       includes: [
         "Todo lo del Plan Cuidado: hosting y dominio vigilados, copias de seguridad, actualizaciones, seguridad, 2 horas de cambios y el reporte mensual.",
         "2 horas más al mes para ajustes de SEO y GEO. Las horas que no uses no se acumulan.",
         "Un informe de Search Console (la herramienta gratuita de Google que muestra cómo ve tu sitio): qué buscan quienes llegan, cuántos hacen clic y qué páginas suben o bajan. Cuando haya datos, también cómo te va en las funciones de IA de Google.",
         "La misma prueba de 10 preguntas en ChatGPT, Gemini, Perplexity y Google con IA, cada mes, para ver si apareces y cómo te describen.",
-        "Revisión de que los rastreadores de búsqueda sigan entrando y de que no aparezcan errores nuevos.",
+        "Comprobamos que los rastreadores (los programas con los que Google y los asistentes de IA recorren tu sitio) sigan entrando y que no aparezcan errores nuevos.",
         "Tu perfil de Google al día, con los mismos datos del sitio.",
       ],
       excludes: [
@@ -892,15 +892,15 @@ export const PACKAGE_CONTENT: Partial<
       metaDescription:
         "The Care Plan plus 2 hours a month of SEO and GEO, a Search Console report and a monthly test in AI assistants. From COP 590,000 a month.",
       problem: [
-        "Your site works, but you don't know whether people find it. Google changes, AI assistants change how they pick their sources, and a new error can push your site out without anyone noticing.",
-        "The Visibility Plan is the Care Plan plus a monthly check on how Google and AI assistants find you. It is for sites and stores we maintain, and it is optional.",
+        "Your site works, but you don't know whether people find it. Google and AI assistants often change how they choose what to show, and a new error can drop you from the results without you noticing.",
+        "The Visibility Plan includes everything in the Care Plan and, on top of that, every month we check how Google and AI assistants find you and spend 2 more hours improving whatever needs it. It is available for the sites and stores we maintain.",
       ],
       includes: [
         "Everything in the Care Plan: hosting and domain monitoring, backups, updates, security, 2 hours of changes and the monthly report.",
         "2 more hours a month for SEO and GEO work. Hours you don't use don't carry over.",
         "A Search Console report (Google's free tool that shows how it sees your site): what people search for before they arrive, how many click and which pages go up or down. Once there is data, also how you do in Google's AI features.",
         "The same 10-question test in ChatGPT, Gemini, Perplexity and Google's AI features, every month, to see whether you appear and how you're described.",
-        "A check that search crawlers can still get in and that no new errors have shown up.",
+        "A check that search crawlers (the programs Google and AI assistants use to go through your site) can still get in and that no new errors have shown up.",
         "Your Google profile kept current, with the same details as your site.",
       ],
       excludes: [
