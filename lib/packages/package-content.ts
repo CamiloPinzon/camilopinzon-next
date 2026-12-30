@@ -414,9 +414,10 @@ export const PACKAGE_CONTENT: Partial<
       metaDescription:
         "Mantenemos tu sitio en línea, actualizado y seguro, con 2 horas al mes para cambios. Desde 290.000 COP al mes, mínimo 3 meses.",
       problem: [
-        "Tu página se publicó y quedó funcionando. Pero un sitio no se cuida solo: los plugins se desactualizan, un vencimiento se pasa y cuando algo se rompe nadie sabe a quién llamar.",
-        "El Plan Cuidado es el mantenimiento mensual de tu sitio o tu Tienda. Nos encargamos de que siga en línea, al día y seguro, en español y en inglés, para que no tengas que pensar en eso. Es voluntario.",
-        "Se parece a contratar un webmaster, pero no es igual. Un webmaster de mantenimiento cuida que el sitio funcione, y eso lo hacemos. Si además quieres que revisemos cada mes cómo te encuentran Google y los asistentes de IA, eso es el Plan Visibilidad.",
+        "Tu página ya está publicada y funcionando. Pero un sitio no se cuida solo: los plugins se desactualizan, el dominio se vence sin que nadie se dé cuenta y, cuando algo se daña, no sabes a quién llamar.",
+        "El Plan Cuidado es el mantenimiento mensual de tu sitio o tu Tienda. Nos encargamos de que las versiones en español y en inglés sigan en línea, al día y seguras, para que no tengas que pensar en eso.",
+        "Somos quienes cuidamos que tu sitio funcione.",
+        "También te puede interesar el Plan Visibilidad, que le suma a este plan trabajo de SEO y GEO para que te encuentren Google y los asistentes de IA.",
       ],
       includes: [
         "Administración del hosting (el servicio que mantiene tu sitio en internet) y del dominio: vigilamos que el sitio esté arriba y que nada se venza.",
@@ -467,9 +468,10 @@ export const PACKAGE_CONTENT: Partial<
       metaDescription:
         "We keep your site online, updated and secure, with 2 hours a month for changes. From COP 290,000 a month, 3 months minimum.",
       problem: [
-        "Your site went live and it works. But a website doesn't look after itself: plugins fall out of date, a renewal slips by, and when something breaks nobody knows who to call.",
-        "The Care Plan is the monthly upkeep for your website or your Store. We make sure it stays online, updated and secure, in Spanish and English, so you don't have to think about it. It is optional.",
-        "It is similar to hiring a webmaster, but not the same. A maintenance webmaster makes sure the site works, and that is what we do. If you also want us to check every month how Google and AI assistants find you, that is the Visibility Plan.",
+        "Your site is live and working. But a website doesn't look after itself: plugins fall out of date, the domain expires without anyone noticing, and when something breaks you don't know who to call.",
+        "The Care Plan is the monthly upkeep for your website or your Store. We make sure the Spanish and English versions stay online, up to date and secure, so you don't have to think about it.",
+        "We're the ones who make sure your site keeps working.",
+        "You might also like the Visibility Plan, which adds SEO and GEO work to this plan so Google and AI assistants can find you.",
       ],
       includes: [
         "Management of your hosting (the service that keeps your site on the internet) and your domain: we check that the site is up and that nothing expires.",
