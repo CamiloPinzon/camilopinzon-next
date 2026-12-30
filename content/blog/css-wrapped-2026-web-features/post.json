@@ -1,0 +1,62 @@
+{
+  "slug": "css-wrapped-2026-web-features",
+  "tag": "Frontend y UI",
+  "readTime": "5 min",
+  "publishedAt": "2026-12-10",
+  "source": {
+    "name": "Chrome for Developers",
+    "url": "https://developer.chrome.com/blog/css-wrapped-2026"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "Chrome publicó su resumen de lo nuevo para construir páginas web en 2026: 33 funciones. Elegimos las ocho que más se notan en un negocio, como texto que respeta la letra grande del celular o tablas con encabezados fijos, y explicamos en qué navegadores funcionan. No hay que tocar nada hoy, pero sirve para planear el próximo rediseño."
+  },
+  "translations": {
+    "en": {
+      "title": "What's new on the web in 2026, according to Chrome: what helps your site and what can wait",
+      "excerpt": "On December 8, Chrome published its yearly roundup of what's new for building web pages: 33 features. We picked the eight a business will notice most, which browsers support them and what to do about them.",
+      "coverImageAlt": "33 in large type next to a grid of 33 squares, eight of them in blue, on a dark background",
+      "faqs": [
+        {
+          "question": "Do I need to change anything on my site?",
+          "answer": "No. None of this is required, and your site keeps working the same. These are new tools for the next time you improve it."
+        },
+        {
+          "question": "Do they work on iPhone?",
+          "answer": "It depends on the feature. The roundup covers what shipped in Chrome. Some, like contrast-color(), already work in every modern browser. For the rest, the Chrome team explains how to give browsers without support a fallback."
+        },
+        {
+          "question": "Will my site load faster just because of this?",
+          "answer": "Not on its own. The gain comes when your team replaces JavaScript or old workarounds with these features."
+        },
+        {
+          "question": "What is CSS Wrapped?",
+          "answer": "It's the yearly roundup from Chrome's developer relations team. The 2026 edition is the fourth."
+        }
+      ]
+    },
+    "es": {
+      "title": "Lo nuevo de la web en 2026 según Chrome: qué le sirve a tu sitio y qué no corre prisa",
+      "excerpt": "El 8 de diciembre Chrome publicó su resumen anual de lo nuevo para construir páginas web: 33 funciones. Elegimos las ocho que más se notan en un negocio, en qué navegadores funcionan y qué conviene hacer con ellas.",
+      "coverImageAlt": "33 en letras grandes junto a una cuadrícula de 33 cuadros, ocho de ellos en azul, sobre fondo oscuro",
+      "faqs": [
+        {
+          "question": "¿Tengo que cambiar algo en mi sitio?",
+          "answer": "No. Nada de esto es obligatorio y tu sitio sigue funcionando igual. Son herramientas nuevas para cuando toque mejorarlo."
+        },
+        {
+          "question": "¿Funcionan en iPhone?",
+          "answer": "Depende de cada una. El resumen recoge lo que llegó a Chrome. Algunas, como contrast-color(), ya están en todos los navegadores modernos. Para el resto, el equipo de Chrome explica cómo dar una alternativa a los navegadores que no las tienen."
+        },
+        {
+          "question": "¿Mi sitio va a cargar más rápido solo por esto?",
+          "answer": "No por sí solo. La mejora llega cuando tu equipo cambia código JavaScript o trucos viejos por estas funciones."
+        },
+        {
+          "question": "¿Qué es CSS Wrapped?",
+          "answer": "Es el resumen anual del equipo de relaciones con desarrolladores de Chrome. La edición de 2026 es la cuarta."
+        }
+      ]
+    }
+  }
+}

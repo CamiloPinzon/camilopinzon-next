@@ -2,8 +2,13 @@
 
 import { adminDb } from "@/lib/firebase/admin";
 import { Resend } from "resend";
-import { contactSchema } from "@/lib/validation/schemas";
+import {
+  contactSchema,
+  CONTACT_CHANNELS,
+  CONTACT_PACKAGES,
+} from "@/lib/validation/schemas";
 import { getTranslations } from "@/lib/i18n/translations";
+import { PRIVACY_POLICY_VERSION } from "@/lib/config/privacy";
 import {
   renderContactAutoReplyHtml,
   renderAdminContactNotificationHtml,
@@ -11,12 +16,40 @@ import {
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// El aviso interno siempre va en español, sin importar el idioma del visitante.
+const CHANNEL_LABELS_ES: Record<(typeof CONTACT_CHANNELS)[number], string> = {
+  referrals: "Recomendaciones",
+  website: "Su sitio web",
+  instagram: "Instagram",
+  whatsapp: "WhatsApp",
+  physical: "Tienda o local",
+  marketplace: "Marketplace (Mercado Libre, Rappi, etc.)",
+  none: "Está empezando",
+  other: "Otro",
+};
+
+const PACKAGE_LABELS_ES: Record<(typeof CONTACT_PACKAGES)[number], string> = {
+  starter: "Arranque",
+  corporate: "Sitio corporativo",
+  audit: "Auditoría SEO y GEO",
+  fixes: "Ajustes SEO y GEO",
+  store: "Tienda lista para vender",
+  automation: "Automatización de WhatsApp",
+  care: "Plan Cuidado",
+  visibility: "Plan Visibilidad",
+  unsure: "No sabe, quiere que le recomendemos",
+};
+
 export async function submitContact(formData: FormData) {
   try {
     const raw = {
       name: formData.get("name"),
       email: formData.get("email"),
-      message: formData.get("message"),
+      sells: formData.get("sells"),
+      channel: formData.get("channel"),
+      package: formData.get("package"),
+      whatsapp: formData.get("whatsapp") ?? "",
+      privacy: formData.get("privacy"),
     };
     const recaptchaToken = formData.get("recaptchaToken") as string | null;
     const lang = (formData.get("lang") as string) || "en";
@@ -31,7 +64,7 @@ export async function submitContact(formData: FormData) {
       return { success: false, error: firstError };
     }
 
-    const { name, email, message } = parsed.data;
+    const { name, email, sells, channel, package: pkg, whatsapp } = parsed.data;
 
     // 2. Validar reCAPTCHA (Solo en Producción)
     const secretKey = process.env.RECAPTCHA_SECRET_KEY;
@@ -62,8 +95,15 @@ export async function submitContact(formData: FormData) {
     await contactRef.set({
       name,
       email,
-      message,
+      sells,
+      channel,
+      package: pkg,
+      whatsapp: whatsapp ?? null,
       lang,
+      // Prueba de la autorización (art. 8 del decreto 1377 de 2013).
+      privacyAccepted: true,
+      privacyVersion: PRIVACY_POLICY_VERSION,
+      privacyAcceptedAt: new Date(),
       createdAt: new Date(),
       status: "new",
     });
@@ -77,12 +117,16 @@ export async function submitContact(formData: FormData) {
       await resend.emails.send({
         from: `Website <${senderEmail}>`,
         to: myEmail,
-        subject: `Nuevo contacto en la web (${lang.toUpperCase()}): ${name}`,
+        subject: `Nueva solicitud de diagnóstico (${lang.toUpperCase()}): ${name}`,
+        replyTo: email,
         html: renderAdminContactNotificationHtml({
           name,
           email,
           lang,
-          message,
+          sells,
+          channel: CHANNEL_LABELS_ES[channel],
+          packageName: PACKAGE_LABELS_ES[pkg],
+          whatsapp,
         }),
       });
 

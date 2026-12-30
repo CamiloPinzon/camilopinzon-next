@@ -2,6 +2,7 @@ import { getExperience } from "@/lib/firebase/server-queries";
 import Experience from "@/components/experience/experience";
 import { Metadata } from "next";
 import { getTranslations } from "@/lib/i18n/translations";
+import { SITE_URL } from "@/lib/constants";
 
 export const revalidate = 3600;
 
@@ -38,17 +39,17 @@ export default async function ExperiencePage({
   const aboutPageJsonLd = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "@id": `https://camilopinzon.dev/${lang}/experience#about`,
-    url: `https://camilopinzon.dev/${lang}/experience`,
+    "@id": `${SITE_URL}/${lang}/experience#about`,
+    url: `${SITE_URL}/${lang}/experience`,
     name: lang === "es" ? "Experiencia Profesional - Camilo Pinzón" : "Professional Experience - Camilo Pinzón",
     description: lang === "es"
       ? "Trayectoria profesional de Camilo Pinzón: empresas, roles y tecnologías a lo largo de su carrera."
       : "Professional journey of Camilo Pinzón: companies, roles and technologies throughout his career.",
     mainEntity: {
       "@type": "Person",
-      "@id": `https://camilopinzon.dev/${lang}#person`,
+      "@id": `${SITE_URL}/${lang}#person`,
       name: "Camilo Pinzón",
-      url: `https://camilopinzon.dev/${lang}`,
+      url: `${SITE_URL}/${lang}`,
     }
   };
 

@@ -1,0 +1,38 @@
+// Solo lo propio de la página de agencias; el resto sale de package-page.module.scss.
+
+.packages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--space-sm) var(--space-lg);
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-secondary);
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.packageLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-primary);
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  color: var(--color-midnight-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--color-future-blue);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-future-blue);
+    outline-offset: 3px;
+  }
+}

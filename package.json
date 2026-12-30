@@ -10,6 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "blog:publish": "node --env-file=.env.local scripts/publish-post.mts",
+    "blog:excerpts": "node --env-file=.env.local scripts/update-excerpts.mts",
+    "test-accounts": "node --env-file=.env.local scripts/create-test-accounts.mts",
     "instagram:publish": "node --env-file=.env.local scripts/publish-instagram.mts"
   },
   "dependencies": {
@@ -21,7 +23,7 @@
     "firebase": "^13.2.0",
     "firebase-admin": "~13.10.0",
     "lucide-react": "^1.14.0",
-    "next": "16.4.5",
+    "next": "16.5.2",
     "react": "19.2.9",
     "react-dom": "19.2.9",
     "react-google-recaptcha-v3": "^1.11.0",
@@ -33,7 +35,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.5",
+    "eslint-config-next": "16.5.2",
     "minimatch": "file:./vendor/minimatch-v3-compat",
     "sass": "^1.99.0",
     "typescript": "^5",

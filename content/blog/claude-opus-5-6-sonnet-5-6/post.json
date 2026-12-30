@@ -1,0 +1,62 @@
+{
+  "slug": "claude-opus-5-6-sonnet-5-6",
+  "tag": "IA aplicada a productos web",
+  "readTime": "3 min",
+  "publishedAt": "2026-12-23",
+  "source": {
+    "name": "Anthropic",
+    "url": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "Anthropic lanzó Claude Opus 5.6 y Claude Sonnet 5.6 el 21 de diciembre, al mismo precio que las versiones anteriores. Si tu negocio ya usa Claude o un producto construido con su API, la calidad sube sin que te cobren más. Explicamos qué revisar si pagas un plan y hasta cuándo corre el doble de uso de fin de año."
+  },
+  "translations": {
+    "en": {
+      "title": "Claude Opus 5.6 and Sonnet 5.6: what changes if your business uses AI",
+      "excerpt": "On December 21, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 at the same price as before, with up to double usage for paid accounts through January 3.",
+      "coverImageAlt": "Two abstract shapes of equal size next to the number 5.6 in blue, on a light background",
+      "faqs": [
+        {
+          "question": "Did the price of using Claude go up?",
+          "answer": "No. Opus 5.6 costs $4 per million input tokens and $20 per million output tokens; Sonnet 5.6 costs $2 and $10. Those are the same prices as the previous versions."
+        },
+        {
+          "question": "Do I need to change anything if I'm on the free plan?",
+          "answer": "No. The free plan at claude.ai already uses Sonnet 5.6 by default."
+        },
+        {
+          "question": "Is the double usage permanent?",
+          "answer": "No. It only runs from December 21 to January 3, and only for paid accounts that existed before December 21."
+        },
+        {
+          "question": "Does this automatically upgrade my chatbot or site?",
+          "answer": "Only if that chatbot or site uses the Anthropic API and gets updated to use the new models. It doesn't happen on its own."
+        }
+      ]
+    },
+    "es": {
+      "title": "Claude Opus 5.6 y Sonnet 5.6: qué cambia si usas IA en tu negocio",
+      "excerpt": "El 21 de diciembre, Anthropic lanzó Claude Opus 5.6 y Claude Sonnet 5.6 al mismo precio que sus versiones anteriores, con hasta el doble de uso para cuentas de pago hasta el 3 de enero.",
+      "coverImageAlt": "Dos formas abstractas del mismo tamaño junto al número 5.6 en azul, sobre fondo claro",
+      "faqs": [
+        {
+          "question": "¿Subió el precio de usar Claude?",
+          "answer": "No. Opus 5.6 cuesta 4 dólares por millón de tokens de entrada y 20 por millón de salida; Sonnet 5.6, 2 y 10. Son los mismos precios de las versiones anteriores."
+        },
+        {
+          "question": "¿Tengo que cambiar algo si uso el plan gratuito?",
+          "answer": "No. El plan gratuito de claude.ai ya usa Sonnet 5.6 por defecto."
+        },
+        {
+          "question": "¿El doble de uso es permanente?",
+          "answer": "No. Solo corre del 21 de diciembre al 3 de enero, y solo para cuentas de pago que existían antes del 21 de diciembre."
+        },
+        {
+          "question": "¿Esto mejora automáticamente mi chatbot o mi sitio?",
+          "answer": "Solo si ese chatbot o sitio usa la API de Anthropic y lo actualizan para usar los modelos nuevos; no ocurre solo."
+        }
+      ]
+    }
+  }
+}

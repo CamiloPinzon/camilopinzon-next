@@ -1,0 +1,38 @@
+<h2>Qué pasó</h2>
+<p>El 15 de diciembre de 2026 el equipo de Next.js publicó su parche de seguridad. Corrige ocho fallos: cinco de gravedad alta y tres de gravedad media. Las versiones corregidas son la 16.5.2 y la 15.5.31.</p>
+<p>Esta nota actualiza la que publicamos antes del parche. El aviso previo hablaba de diez fallos, pero Next.js decidió tratar dos como errores normales y no van en esta entrega. También decía que la corrección saldría para la 16.5. Al final la línea 15.5 también la recibió.</p>
+
+<h2>Qué significa</h2>
+<p>Next.js es la herramienta con la que se construyen muchos sitios y aplicaciones web. Si tu sitio fuera un edificio, serían los cimientos: no se ven, pero todo se apoya en ellos.</p>
+<p>Estos son los fallos, sin jerga:</p>
+<ul>
+  <li>En sitios alojados en Vercel, una combinación concreta de redirecciones puede entregar a un tercero las credenciales de la plataforma, que son como las llaves de servicio del edificio.</li>
+  <li>Cuatro permiten tumbar o exponer un servidor en ciertas configuraciones. Dos de ellos usan la función que ajusta el tamaño de las imágenes, y uno deja a la vista una clave de cifrado si la carpeta de compilación quedó en un lugar público.</li>
+  <li>Uno permite ejecutar código ajeno en el navegador de tus visitantes a través de ciertos enlaces.</li>
+  <li>Otro permite saltarse un control de acceso repitiendo un dato en la dirección de la página.</li>
+  <li>El último afecta a la descarga de tipografías de Google mientras se construye el sitio.</li>
+</ul>
+<p>Casi todos dependen de cómo esté hecho cada sitio. Eso lo tiene que revisar tu equipo. Actualizar los cubre todos.</p>
+
+<h2>Cómo te afecta</h2>
+<p><strong>Lo bueno.</strong> La solución es instalar una actualización. Si ya habías pasado a la 16.5, es un cambio pequeño.</p>
+<p><strong>Lo malo.</strong> Los fallos ya son públicos, con la explicación de cómo se producen. Un sitio sin actualizar queda más expuesto que antes del anuncio.</p>
+<p><strong>Según tu versión:</strong></p>
+<ul>
+  <li>Entre la 16.0 y la 16.5.1: hay que pasar a la 16.5.2. Esto incluye a quien instaló la 16.5 para prepararse.</li>
+  <li>Entre la 15.0 y la 15.5: hay que pasar a la 15.5.31.</li>
+  <li>13 o 14: no hay versión corregida para esas líneas. Toca planear el salto a la 15.5.31 o a la 16.5.2.</li>
+</ul>
+<p><strong>Si tu sitio está en Vercel,</strong> estar ahí no te cubre: el fallo de las credenciales afecta justamente a sitios alojados en esa plataforma y el aviso no ofrece otra solución que actualizar.</p>
+<p><strong>Si no usas Next.js,</strong> nada de esto te afecta. Si no sabes con qué está hecho tu sitio, pregúntale a quien lo desarrolló.</p>
+
+<h2>Qué puedes hacer</h2>
+<ol>
+  <li>Pregunta a tu equipo qué versión exacta de Next.js está publicada hoy. Importan los tres números: 16.5.0 no es lo mismo que 16.5.2.</li>
+  <li>Pide que actualicen a la 16.5.2 o a la 15.5.31 esta semana.</li>
+  <li>Pide que prueben las páginas principales, los formularios, el inicio de sesión y los pagos. Las versiones corregidas dejan de optimizar las imágenes TIFF y las PNG de tamaño extremo, así que conviene mirar las imágenes si tu sitio recibe archivos de usuarios.</li>
+  <li>Si están en Vercel y usan redirecciones desde formularios o acciones del servidor, pregunta si conviene cambiar las credenciales. El aviso no lo pide; es una precaución que tu equipo puede valorar.</li>
+</ol>
+
+<h2>Fuente</h2>
+<p>Esta nota se basa en el anuncio oficial <a href="https://nextjs.org/blog/december-2026-security-release" target="_blank" rel="noopener noreferrer">December 2026 Security Release</a>, del 15 de diciembre de 2026, y en los ocho avisos de seguridad que Next.js publicó en GitHub.</p>

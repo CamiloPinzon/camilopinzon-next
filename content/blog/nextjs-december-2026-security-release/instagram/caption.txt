@@ -1,0 +1,7 @@
+Next.js publicará el 15 de diciembre un parche que corrige 10 fallos de seguridad, ocho de ellos de gravedad alta. Hay un detalle: solo llegará a la versión 16.5, que salió el 2 de diciembre.
+
+Si tu sitio está en la 16.4 o en una anterior, conviene pasar a la 16.5 estos días y no el mismo día del parche. En el carrusel te contamos qué pasó y qué pedirle a tu equipo.
+
+La explicación completa está en nuestro blog: enlace en el perfil o camilopinzon.dev/es/blog
+
+#NextJS #Ciberseguridad #DesarrolloWeb #React

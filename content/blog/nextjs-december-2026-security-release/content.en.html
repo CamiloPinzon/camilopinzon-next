@@ -1,0 +1,38 @@
+<h2>What happened</h2>
+<p>On December 15, 2026, the Next.js team published its security release. It fixes eight flaws: five rated high severity and three medium. The patched versions are 16.5.2 and 15.5.31.</p>
+<p>This post updates the one we published before the patch. The advance notice mentioned ten flaws, but Next.js decided to treat two of them as ordinary bugs, and they are not part of this release. It also said the fix would ship for 16.5. In the end, the 15.5 line got it too.</p>
+
+<h2>What it means</h2>
+<p>Next.js is the tool many websites and web apps are built with. If your site were a building, it would be the foundation: you don't see it, but everything rests on it.</p>
+<p>Here are the flaws in plain words:</p>
+<ul>
+  <li>On sites hosted on Vercel, a specific chain of redirects can hand the platform's credentials to a third party. Think of them as the building's service keys.</li>
+  <li>Four can crash or expose a server in certain setups. Two of them go through the feature that resizes images, and one leaves an encryption key in view if the build folder ended up somewhere public.</li>
+  <li>One lets someone else's code run in your visitors' browsers through certain links.</li>
+  <li>Another lets someone get past an access check by repeating a value in the page address.</li>
+  <li>The last one affects how Google fonts are downloaded while the site is being built.</li>
+</ul>
+<p>Most of them depend on how each site is built. Your team has to check that. Upgrading covers all of them.</p>
+
+<h2>How it affects you</h2>
+<p><strong>The good news.</strong> The fix is an update. If you had already moved to 16.5, it's a small one.</p>
+<p><strong>The bad news.</strong> The flaws are now public, along with an explanation of how they happen. A site that has not been updated is more exposed than it was before the announcement.</p>
+<p><strong>Depending on your version:</strong></p>
+<ul>
+  <li>16.0 to 16.5.1: move to 16.5.2. That includes anyone who installed 16.5 to get ready.</li>
+  <li>15.0 to 15.5: move to 15.5.31.</li>
+  <li>13 or 14: there is no patched release for these lines. Plan the move to 15.5.31 or 16.5.2.</li>
+</ul>
+<p><strong>If your site is on Vercel,</strong> being there doesn't cover you: the credentials flaw affects sites hosted on that platform, and the advisory offers no fix other than upgrading.</p>
+<p><strong>If you don't use Next.js,</strong> none of this affects you. If you're not sure what your site is built with, ask whoever built it.</p>
+
+<h2>What you can do</h2>
+<ol>
+  <li>Ask your team which exact Next.js version is live today. All three numbers matter: 16.5.0 is not the same as 16.5.2.</li>
+  <li>Ask them to upgrade to 16.5.2 or 15.5.31 this week.</li>
+  <li>Ask them to test your main pages, forms, login and payments. The patched versions stop optimizing TIFF images and extremely large PNGs, so check your images if your site accepts files from users.</li>
+  <li>If you're on Vercel and use redirects from forms or server actions, ask whether it makes sense to change your credentials. The advisory doesn't require it; it's a precaution your team can weigh.</li>
+</ol>
+
+<h2>Source</h2>
+<p>This post is based on the official <a href="https://nextjs.org/blog/december-2026-security-release" target="_blank" rel="noopener noreferrer">December 2026 Security Release</a> announcement of December 15, 2026, and the eight security advisories Next.js published on GitHub.</p>

@@ -1,0 +1,70 @@
+/* Botón fijo de WhatsApp. Va por encima del badge de reCAPTCHA (abajo a la derecha)
+   y por debajo de la barra y del menú móvil. */
+.float {
+  position: fixed;
+  right: var(--space-md);
+  bottom: calc(var(--space-md) + 72px);
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-future-blue);
+  color: var(--color-canvas);
+  text-decoration: none;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-midnight-ink) 28%, transparent);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+
+  &:hover {
+    background: #0062c3;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-future-blue);
+    outline-offset: 3px;
+  }
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+/* En móvil solo el ícono; el texto sigue disponible para lectores de pantalla
+   por el aria-label del enlace. */
+.label {
+  display: none;
+}
+
+@media (min-width: 861px) {
+  .float {
+    width: auto;
+    padding: 0 var(--space-md) 0 18px;
+  }
+
+  .label {
+    display: inline;
+    font-family: var(--font-secondary);
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    transition: none;
+  }
+}

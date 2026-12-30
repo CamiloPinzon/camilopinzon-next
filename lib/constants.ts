@@ -1,5 +1,12 @@
 // Shared application constants
 
+/**
+ * Public site origin, with www because that is the host Vercel serves: the apex redirects here.
+ * Fixed on purpose so sitemap, canonicals, metadataBase and newsletter links always match;
+ * an env fallback used to produce camilopinzon.com URLs.
+ */
+export const SITE_URL = "https://www.camilopinzon.dev";
+
 export interface Brand {
   name: string;
   url: string;
@@ -21,11 +28,6 @@ export const BRANDS: Brand[] = [
     name: "P&L Constructor",
     url: "https://pylconstructor183.com/",
     logo: "/brands/pyl-constructor.webp",
-  },
-  {
-    name: "Divina Granola",
-    url: "https://divinagranola.com.co/",
-    logo: "/brands/divina-granola.png",
   },
   {
     name: "DELASIERRA",

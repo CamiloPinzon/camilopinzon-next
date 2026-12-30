@@ -1,0 +1,34 @@
+<h2>Qué pasó</h2>
+<p>El 8 de diciembre de 2026 el equipo de Chrome publicó CSS Wrapped 2026, su resumen anual de novedades para construir páginas web. Es la cuarta edición y reúne 33 funciones de CSS, HTML e interfaz que llegaron a Chrome este año. En 2025 fueron 22. Cada una trae ejemplos que se pueden probar en el navegador.</p>
+
+<h2>Qué significa</h2>
+<p>HTML es la estructura de una página y CSS es lo que decide cómo se ve: colores, tamaños, posiciones, animaciones. Cuando algo no se podía hacer con ellos, los desarrolladores lo resolvían con JavaScript, que es código extra que el navegador tiene que descargar y ejecutar. Es como armar a mano una pieza que ahora viene de fábrica.</p>
+<p>Casi todo el resumen va en esa dirección. Cosas que antes pedían JavaScript o trucos, ahora las hace el navegador solo. Para un negocio eso suele significar menos código que mantener.</p>
+<p>De las 33 funciones, estas ocho son las que más se notan fuera del equipo técnico:</p>
+<ol>
+  <li><strong>Texto que respeta el tamaño de letra del celular.</strong> Según Chrome, más del 30 % de las personas en Android y en iOS cambió el tamaño de letra en los ajustes de accesibilidad del teléfono. Los navegadores móviles lo ignoraban en las páginas web para no descuadrar diseños viejos. Desde Chrome 146 un sitio puede pedir que se respete, con una sola etiqueta en su código. La condición es que el diseño aguante letras más grandes.</li>
+  <li><strong>Ventanas emergentes que no arrastran la página de fondo.</strong> Abres un formulario o un carrito en una ventana encima de la página, te desplazas dentro y la página de atrás también se mueve. Chrome lo describe como un problema de hace mucho tiempo. Desde Chrome 144 se evita con unas pocas líneas de CSS.</li>
+  <li><strong>Tablas con la primera fila y la primera columna fijas.</strong> En una tabla ancha de precios, horarios o comparativas, la fila de títulos se queda arriba al bajar y la primera columna se queda quieta al moverte de lado. Antes las dos cosas chocaban entre sí. Funciona desde Chrome 156.</li>
+  <li><strong>Menú que se esconde al bajar y vuelve al subir.</strong> En el celular deja más pantalla para el contenido. Desde Chrome 144 se hace solo con CSS. En los navegadores que no lo tienen, el menú se queda fijo como siempre.</li>
+  <li><strong>Listas de opciones con el diseño de tu marca.</strong> Las listas de los formularios (las de elegir país, talla o servicio) son de lo más difícil de personalizar. Ahora Chrome también deja diseñar las listas que se muestran abiertas y las de selección múltiple. En otros navegadores aparece la lista de siempre, que sigue funcionando.</li>
+  <li><strong>Texto legible sobre cualquier color.</strong> La función <code>contrast-color()</code> elige sola entre texto negro o blanco según el color de fondo, con el criterio de contraste de las pautas de accesibilidad WCAG 2. Es de las pocas de esta lista que, según Chrome, ya funciona en todos los navegadores modernos. Solo elige entre negro y blanco, y con colores de tono medio conviene revisarla a ojo.</li>
+  <li><strong>Contenido incrustado sin barras de desplazamiento dobles.</strong> Los comentarios, las publicaciones de redes o los widgets de terceros suelen ir dentro de un iframe, que es como una ventana a otra página. Ahora el navegador puede ajustar el alto de esa ventana a lo que hay dentro. Tienen que aceptarlo las dos partes: tu sitio y el de quien ofrece el widget.</li>
+  <li><strong>Páginas que muestran primero lo importante.</strong> Con una función nueva de HTML, el servidor puede mandar primero el esqueleto de la página y completar después lo que tarda más, como fotos que hay que buscar en una base de datos o un menú muy pesado. Antes eso necesitaba JavaScript. Para los navegadores que todavía no lo tienen hay un polyfill, un parche que imita la función.</li>
+</ol>
+
+<h2>Cómo te afecta</h2>
+<p><strong>Lo bueno.</strong> Menos JavaScript suele significar páginas más livianas y menos piezas que se rompen con cada actualización. Además, varias de las ocho son de accesibilidad o pensadas para el celular.</p>
+<p><strong>Lo que hay que tener claro.</strong> El resumen cuenta lo que llegó a Chrome. Salvo algunas funciones, como <code>contrast-color()</code>, no dice que ya estén en Safari o Firefox. Por eso cada ejemplo trae una salida para navegadores sin soporte: en muchos casos el navegador ignora la función y la página se ve como antes. Tu sitio no se rompe por esto.</p>
+<p><strong>No es urgente.</strong> Nada de esto corrige un fallo de seguridad ni es obligatorio. Si tu sitio funciona bien, hoy no tienes que tocar nada. Le saca más provecho quien está por rediseñar, construir una app o limpiar un sitio lleno de código viejo.</p>
+
+<h2>Qué puedes hacer</h2>
+<ol>
+  <li><strong>Si planeas un rediseño o un lanzamiento para 2027, pásale este resumen a quien desarrolle tu sitio.</strong> La pregunta útil es qué partes hechas hoy con JavaScript se podrían reemplazar.</li>
+  <li><strong>Pide una revisión de tu sitio con letra grande.</strong> Chrome trae en sus herramientas para desarrolladores una opción para simular el tamaño de letra del teléfono. Si el diseño aguanta, activar la función es una línea de código.</li>
+  <li><strong>Abre tus formularios y ventanas emergentes en el celular.</strong> Si la página de fondo se mueve o las listas no se parecen al resto del sitio, ahora hay una solución más simple.</li>
+  <li><strong>Si tienes tablas largas de precios o comparativas, pregunta por los encabezados fijos.</strong></li>
+  <li><strong>No reescribas lo que ya funciona.</strong> Lo sensato es usar estas funciones como mejora: quien tiene un navegador nuevo ve la versión mejor y los demás ven el sitio de siempre.</li>
+</ol>
+
+<h2>Fuente</h2>
+<p>Chrome for Developers, <a href="https://developer.chrome.com/blog/css-wrapped-2026" target="_blank" rel="noopener noreferrer">CSS Wrapped 2026</a>, 8 de diciembre de 2026, y su página interactiva con las 33 funciones: <a href="https://chrome.dev/css-wrapped-2026/" target="_blank" rel="noopener noreferrer">chrome.dev/css-wrapped-2026</a>.</p>

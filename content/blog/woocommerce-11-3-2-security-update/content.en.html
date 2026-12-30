@@ -1,0 +1,47 @@
+<h2>What happened</h2>
+<p>On December 10, 2026, WooCommerce released version 11.3.2 with security fixes. WooCommerce is the plugin that a lot of WordPress stores use to sell online. The flaws affect versions 9.8.7 through 11.3.1, and the advisory asks store owners to update as soon as possible.</p>
+<p>A day later, the team added a list of patches for stores that are still on an older version.</p>
+<p>If you moved to 11.3.1 in November, when <a href="/en/blog/woocommerce-11-3-1-security-release">we covered that release</a>, you need to update again.</p>
+
+<h2>What it means</h2>
+<p>According to WooCommerce, the flaws could let someone without permission see a store's data or make changes to it. It's like finding out the stockroom door doesn't latch. You don't know if anyone walked in, but you fix it today.</p>
+<p>The advisory doesn't explain how the flaws work. Several people asked for details in the comments, and the team said it would rather not share them, since that would make it easier to attack stores that haven't updated yet. It also doesn't say what data could be exposed, how serious the flaws are, or whether anyone has already used them.</p>
+
+<h2>How it affects you</h2>
+<p><strong>The good part.</strong> Every affected release line has a patch, so you can fix this without jumping to the newest version. And unlike 11.3.1, this release doesn't change your database. It also fixes a problem where the Checkout block could fail to load if the shopper's session changed while the page was opening.</p>
+<p><strong>The bad part.</strong> Unauthorized access may leave no visible signs. A store that looks normal isn't proof that it's safe.</p>
+<p>Find your version here:</p>
+<ul>
+  <li>11.3.0 or 11.3.1: install 11.3.2</li>
+  <li>11.2.x: install 11.2.3</li>
+  <li>11.1.x: install 11.1.3</li>
+  <li>11.0.x: install 11.0.2</li>
+  <li>10.9.x: install 10.9.5</li>
+  <li>10.8.x: install 10.8.2</li>
+  <li>10.7.x: install 10.7.1</li>
+  <li>10.6.x: install 10.6.3</li>
+  <li>10.5.x: install 10.5.4</li>
+  <li>10.4.x: install 10.4.5</li>
+  <li>10.3.x: install 10.3.9</li>
+  <li>10.2.x: install 10.2.5</li>
+  <li>10.1.x: install 10.1.5</li>
+  <li>10.0.x: install 10.0.7</li>
+  <li>9.9.x: install 9.9.8</li>
+  <li>9.8.7: install 9.8.8</li>
+</ul>
+<p>The "x" stands for any final number, so 10.4.2 falls under 10.4.x. WooCommerce recommends going to 11.3.2 if you can. The older patches are for stores that need to stay on their current line.</p>
+
+<h2>What you can do</h2>
+<ol>
+  <li><strong>Check your version.</strong> In your WordPress dashboard, go to Plugins → Installed Plugins and find WooCommerce. Do this even if automatic updates are on.</li>
+  <li><strong>Back up your store</strong> before you update.</li>
+  <li><strong>Update.</strong> If the dashboard offers a fixed version, click "Update now". If you need a patch for an older line, you'll find it in the <a href="https://developer.woocommerce.com/2026/12/10/security-update-for-woocommerce-9-8-7-11-3-1/" target="_blank" rel="noopener noreferrer">official advisory</a>. If someone else looks after your store, ask them to install it and tell you the version number.</li>
+  <li><strong>Make sure it installed.</strong> Go back to the plugin list and look at the number. Then place a test order. That last bit is our advice, not the advisory's.</li>
+  <li><strong>Look for anything odd.</strong> Under Users, check that you recognize every administrator. Under Plugins, check that there's nothing your team didn't install. If you keep activity logs, go through the days before the update too.</li>
+  <li><strong>Don't forget test copies.</strong> If a staging or development version of your store is open to the internet, it needs the patch as well.</li>
+</ol>
+<p>If something looks wrong, open a ticket with WooCommerce support. Include your version, what you saw and when.</p>
+
+<h2>Source</h2>
+<p>WooCommerce Developer Blog, <a href="https://developer.woocommerce.com/2026/12/10/security-update-for-woocommerce-9-8-7-11-3-1/" target="_blank" rel="noopener noreferrer">Security update for WooCommerce 9.8.7–11.3.1</a>, December 10, 2026, updated December 11.</p>
+<p>Also: <a href="https://developer.woocommerce.com/2026/12/10/woocommerce-11-3-2/" target="_blank" rel="noopener noreferrer">WooCommerce 11.3.2 Release Notes</a>, December 10, 2026.</p>

@@ -1,0 +1,29 @@
+{
+    "hooks":  {
+                  "UserPromptSubmit":  [
+                                           {
+                                               "hooks":  [
+                                                             {
+                                                                 "type":  "command",
+                                                                 "command":  "powershell -NoProfile -File .claude/skills/selector-modelo/scripts/hook.ps1 -Event Prompt"
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                  "Stop":  [
+                               {
+                                   "hooks":  [
+                                                 {
+                                                     "type":  "command",
+                                                     "command":  "powershell -NoProfile -File .claude/skills/selector-modelo/scripts/hook.ps1 -Event Stop"
+                                                 }
+                                             ]
+                               }
+                           ]
+              },
+    "permissions":  {
+                        "allow":  [
+                                      "Bash(powershell -NoProfile -File .claude/skills/wbs-proyecto/scripts/wbs.ps1:*)"
+                                  ]
+                    }
+}

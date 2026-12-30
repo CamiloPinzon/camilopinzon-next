@@ -1,0 +1,62 @@
+{
+  "slug": "search-console-ai-clicks-ctr",
+  "tag": "Rendimiento y SEO técnico",
+  "readTime": "4 min",
+  "publishedAt": "2026-12-02",
+  "source": {
+    "name": "Google Search Central Blog",
+    "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "Desde el 1 de diciembre, Search Console muestra cuántos clics te llegan desde las respuestas con IA de Google, y no solo cuántas veces apareces en ellas. Por fin se puede medir si esa IA te manda clientes o solo te menciona. Explicamos qué datos ya están para todos, cuáles llegan de a poco y qué revisar esta semana."
+  },
+  "translations": {
+    "en": {
+      "title": "Google now shows how many visitors its AI sends you: how to check in Search Console",
+      "excerpt": "On December 1, Google added clicks from its AI answers to Search Console, not just how often you appear in them. Here's what changed, which data hasn't reached everyone yet, and what to check this week.",
+      "coverImageAlt": "AI clicks in large type next to a chart of tall gray bars and shorter blue ones, with a cursor on the last blue bar",
+      "faqs": [
+        {
+          "question": "Do I need to turn anything on to see clicks from AI?",
+          "answer": "No. Google added them to Search Console's generative AI performance report on December 1. Your site just needs to be verified there."
+        },
+        {
+          "question": "Why can't I see query groups or property groups?",
+          "answer": "Google is rolling them out in stages, starting with a subset of accounts worldwide. It hasn't given a date for everyone else."
+        },
+        {
+          "question": "Can I see exactly what people asked the AI before reaching my site?",
+          "answer": "No. Google says many of those questions are one of a kind and it can't show them individually without breaking its privacy standards. That's why it groups them by topic."
+        },
+        {
+          "question": "Do I need a different kind of SEO for Google's AI?",
+          "answer": "According to Google, no. Its AI answers use the same ranking and quality systems as Search, so the usual advice still applies."
+        }
+      ]
+    },
+    "es": {
+      "title": "Google ya te dice cuántas visitas te manda su IA: cómo verlo en Search Console",
+      "excerpt": "El 1 de diciembre Google añadió a Search Console los clics que recibes desde sus respuestas con IA, y no solo cuántas veces apareces en ellas. Te contamos qué cambió, qué datos todavía no llegan a todos y qué revisar esta semana.",
+      "coverImageAlt": "AI clicks en letras grandes junto a un gráfico de barras grises altas y azules más bajas; un cursor señala la última azul",
+      "faqs": [
+        {
+          "question": "¿Tengo que activar algo para ver los clics desde la IA?",
+          "answer": "No. Google los agregó al informe de rendimiento de IA generativa de Search Console a partir del 1 de diciembre. Solo necesitas tener tu sitio verificado ahí."
+        },
+        {
+          "question": "¿Por qué no veo los grupos de búsquedas ni los grupos de propiedades?",
+          "answer": "Google los está activando por partes, empezando por un grupo de cuentas en todo el mundo. No dio fecha para el resto."
+        },
+        {
+          "question": "¿Puedo ver exactamente qué le preguntaron a la IA antes de llegar a mi sitio?",
+          "answer": "No. Google dice que muchas de esas preguntas son únicas y que no puede mostrarlas una por una sin romper sus normas de privacidad. Por eso las agrupa por tema."
+        },
+        {
+          "question": "¿Hay que hacer un SEO distinto para la IA de Google?",
+          "answer": "Según Google, no. Sus respuestas con IA usan los mismos sistemas de clasificación y calidad del buscador, así que las recomendaciones de siempre siguen valiendo."
+        }
+      ]
+    }
+  }
+}

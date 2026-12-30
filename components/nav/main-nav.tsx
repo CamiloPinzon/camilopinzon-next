@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { getTranslations } from "@/lib/i18n/translations";
-import { NAV_LINKS, CONTACT_HASH } from "@/lib/config/nav-links";
+import { NAV_LINKS, CONTACT_HASH, packageHref } from "@/lib/config/nav-links";
+import { trackEvent } from "@/lib/analytics";
 
 import LanguageSwitcher from "./language-switcher";
 import ThemeSelector from "../theme/theme-selector";
@@ -31,7 +32,23 @@ export default function MainNav() {
   const navLinks = NAV_LINKS.map((link) => ({
     label: t.nav[link.labelKey],
     href: `/${currentLang}/#${link.hash}`,
+    hasPackages: link.labelKey === "services",
   }));
+
+  const packageLinks = t.services.items.map((pkg) => ({
+    slug: pkg.slug,
+    label: pkg.title,
+    href: packageHref(currentLang, pkg.slug),
+  }));
+
+  const onPackageClick = (slug: string) => {
+    trackEvent("package_click", {
+      package: slug,
+      lang: currentLang,
+      location: "menu",
+    });
+    setMenuOpen(false);
+  };
 
   useEffect(() => {
     const sections = NAV_LINKS.map((link) => link.hash)
@@ -108,7 +125,10 @@ export default function MainNav() {
               : pathname.startsWith(link.href);
 
             return (
-              <li key={link.label}>
+              <li
+                key={link.label}
+                className={link.hasPackages ? styles.hasSubmenu : undefined}
+              >
                 <Link
                   href={link.href}
                   className={isActive ? styles.linkActive : undefined}
@@ -120,6 +140,23 @@ export default function MainNav() {
                 >
                   {link.label}
                 </Link>
+                {link.hasPackages && (
+                  <ul className={styles.submenu} aria-label={link.label}>
+                    {packageLinks.map((pkg) => (
+                      <li key={pkg.slug}>
+                        <Link
+                          href={pkg.href}
+                          className={
+                            pathname === pkg.href ? styles.linkActive : undefined
+                          }
+                          onClick={() => onPackageClick(pkg.slug)}
+                        >
+                          {pkg.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             );
           })}
@@ -174,24 +211,45 @@ export default function MainNav() {
             : pathname.startsWith(link.href);
 
           return (
-            <Link
-              key={link.label}
-              href={link.href}
-              className={[
-                styles.drawerLink,
-                isActive ? styles.drawerLinkActive : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              onClick={
-                isAnchor && sectionId
-                  ? (e) => handleAnchorClick(e, sectionId)
-                  : () => setMenuOpen(false)
-              }
-              style={{ animationDelay: `${i * 50}ms` }}
-            >
-              {link.label}
-            </Link>
+            <Fragment key={link.label}>
+              <Link
+                href={link.href}
+                className={[
+                  styles.drawerLink,
+                  isActive ? styles.drawerLinkActive : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                onClick={
+                  isAnchor && sectionId
+                    ? (e) => handleAnchorClick(e, sectionId)
+                    : () => setMenuOpen(false)
+                }
+                style={{ animationDelay: `${i * 50}ms` }}
+              >
+                {link.label}
+              </Link>
+              {link.hasPackages && (
+                <ul className={styles.drawerSub} aria-label={link.label}>
+                  {packageLinks.map((pkg) => (
+                    <li key={pkg.slug}>
+                      <Link
+                        href={pkg.href}
+                        className={[
+                          styles.drawerSubLink,
+                          pathname === pkg.href ? styles.drawerLinkActive : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" ")}
+                        onClick={() => onPackageClick(pkg.slug)}
+                      >
+                        {pkg.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Fragment>
           );
         })}
         <div className={styles.drawerDivider} />

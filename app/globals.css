@@ -15,7 +15,7 @@
   --color-midnight-ink-light: #0f1012;
   --color-ghost-white-light: #f2f2f4;
   --color-canvas-light: #fdfdfd;
-  --color-slate-comment-light: #8f8f8f;
+  --color-slate-comment-light: #6b6b6b; /* 4.5:1 or better on ghost-white and the hero gradient (was #8f8f8f, 2.9:1) */
   --color-border-light: rgba(15, 16, 18, 0.08);
 
   /* Dark Theme Base Colors */

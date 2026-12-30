@@ -1,0 +1,62 @@
+{
+  "why-react-moving-to-the-linux-foundation-matters-for-front-end-developers": {
+    "es": "Meta entregó React a la Linux Foundation, que lo administrará con una fundación propia. Te contamos por qué lo hizo y qué cambia si trabajas en front-end.",
+    "en": "Meta handed React over to the Linux Foundation, which will run it through a new React Foundation. Here is why, and what changes for front-end developers."
+  },
+  "what-is-and-how-works-the-javascript-engine": {
+    "es": "El motor de JavaScript es el programa que lee tu código y lo ejecuta en el navegador o en Node.js. Mira cómo trabaja por dentro y cuáles son los más usados.",
+    "en": "A JavaScript engine is the program that reads your code and runs it in the browser or Node.js. See how it works inside and which engines are most common."
+  },
+  "understanding-variables-and-data-types-in-javascript": {
+    "es": "Una variable es una caja con nombre donde guardas un dato. Aprende cuándo usar var, let o const y qué tipos de datos maneja JavaScript, con ejemplos cortos.",
+    "en": "A variable is a labeled box that holds a piece of data. Learn when to use var, let or const, and which data types JavaScript has, with short examples."
+  },
+  "key-concepts-every-developer-should-know": {
+    "es": "Algoritmos, control de versiones, programación orientada a objetos: un repaso de las bases que te sirven en cualquier lenguaje de programación.",
+    "en": "Algorithms, version control, object-oriented programming: a walk through the basics that help you in any programming language."
+  },
+  "the-studio-ghibli-ai-trend-a-wake-up-call-for-responsible-ai-use": {
+    "es": "Las imágenes de IA al estilo Ghibli llenaron las redes, muchas veces sin permiso de los artistas. Qué problema hay detrás y cómo usar la IA con más respeto.",
+    "en": "Ghibli-style AI images filled social media, often without the artists' consent. What the problem is, and how to use AI with more respect for their work."
+  },
+  "how-to-customize-your-github-profile-with-a-readme-md": {
+    "es": "Crea un repositorio con tu nombre de usuario, agrega un README.md y tu perfil de GitHub mostrará quién eres y qué haces. Paso a paso y con un ejemplo.",
+    "en": "Create a repository named after your username, add a README.md, and your GitHub profile will show who you are and what you do. Step by step, with an example."
+  },
+  "react-19-s-game-changer-the-react-compiler": {
+    "es": "React Compiler evita renderizados innecesarios sin que escribas useMemo ni useCallback a mano. Qué hace y en qué se diferencia de optimizar por tu cuenta.",
+    "en": "React Compiler skips needless re-renders without you writing useMemo or useCallback by hand. What it does and how it differs from optimizing yourself."
+  },
+  "the-harsh-reality-of-being-a-react-developer-in-2025-and-how-i-m-adapting": {
+    "es": "Saber React ya no alcanza para conseguir trabajo: hay más competencia y la IA hace lo repetitivo. Así se está adaptando Camilo, con backend y Next.js.",
+    "en": "Knowing React is no longer enough to get hired: there is more competition, and AI does the repetitive work. How Camilo is adapting, with backend and Next.js."
+  },
+  "how-much-water-does-ai-really-use-myths-realities-and-surprising-comparisons": {
+    "es": "Entrenar GPT-3 gastó cerca de 700.000 litros de agua, según un estudio de 2023. Lo comparamos con el agua que hay detrás de un café o una hamburguesa.",
+    "en": "Training GPT-3 used about 700,000 liters of water, according to a 2023 study. We compare that with the water behind a cup of coffee or a hamburger."
+  },
+  "component-lifecycle-methods-or-hooks-": {
+    "es": "Un ejercicio de React para practicar useEffect: creas un componente que pide datos a una API, los guarda con useState y los muestra en pantalla.",
+    "en": "A React exercise to practice useEffect: you build a component that requests data from an API, stores it with useState and shows it on screen."
+  },
+  "type-vs-interface-in-typescript-when-and-how-to-use-each": {
+    "es": "En TypeScript, interface va mejor para describir objetos y clases; type, para uniones y tipos primitivos. Mira las diferencias con ejemplos de código.",
+    "en": "In TypeScript, interface works best for objects and classes, and type for unions and primitives. See the differences with code examples."
+  },
+  "kiss-the-principle-every-dev-should-mentally-tattoo": {
+    "es": "KISS pide algo fácil de decir y difícil de cumplir: escribir código simple. Cuatro ejemplos de lo que no debes hacer y cómo aplicarlo en tu próximo proyecto.",
+    "en": "KISS asks for something easy to say and hard to do: write simple code. Four examples of what to avoid, and how to apply it in your next project."
+  },
+  "exploring-the-key-features-of-react-19": {
+    "es": "Un resumen de lo nuevo en React 19: el compilador que optimiza por ti, las Actions para formularios y los títulos de página sin librerías aparte.",
+    "en": "A summary of what is new in React 19: a compiler that optimizes for you, Actions for forms, and page titles without extra libraries."
+  },
+  "react-19-actions-say-goodbye-to-boilerplate-and-hello-to-cleaner-code": {
+    "es": "Las Actions de React 19 juntan en un solo lugar el envío de un formulario, su espera y su resultado. Compara el código de antes con el nuevo.",
+    "en": "React 19 Actions keep a form's submission, its waiting state and its result in one place. Compare the old code with the new version."
+  },
+  "vibe-coding-and-the-future-of-developers": {
+    "es": "Programar dejándose llevar por la IA es rápido, pero puedes terminar con código que no entiendes. Qué se gana, qué se arriesga y cómo usarla para aprender.",
+    "en": "Letting AI lead while you code is fast, but you can end up with code you don't understand. What you gain, what you risk and how to use it to learn."
+  }
+}

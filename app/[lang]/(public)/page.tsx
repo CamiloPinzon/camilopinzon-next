@@ -5,11 +5,14 @@ import BlogHighlights from "@/components/blog-highlights/blog-highlights";
 import Brands from "@/components/brands/brands";
 import { getRecentPosts, getRecentNews } from "@/lib/firebase/server-queries";
 import Services from "@/components/services/services";
-import Portfolio from "@/components/portfolio/portfolio";
+// import Portfolio from "@/components/portfolio/portfolio"; // Casos de éxito: oculto temporalmente, ver CLAUDE.md
+import HowWeWork from "@/components/how-we-work/how-we-work";
 import News from "@/components/news/news";
 import Contact from "@/components/contact/contact";
 
 import { getTranslations } from "@/lib/i18n/translations";
+import { buildHomeJsonLd } from "@/lib/seo/home-json-ld";
+import { buildAlternates, localizedUrl } from "@/lib/seo/alternates";
 
 export const revalidate = 3600;
 
@@ -22,21 +25,15 @@ export async function generateMetadata({
   const t = getTranslations(lang);
 
   return {
-    title: t.seo.title,
+    title: { absolute: t.seo.title },
     description: t.seo.description,
     keywords: t.seo.keywords,
-    alternates: {
-      canonical: `https://camilopinzon.dev/${lang}`,
-      languages: {
-        en: "https://camilopinzon.dev/en",
-        es: "https://camilopinzon.dev/es",
-      },
-    },
+    alternates: buildAlternates(lang),
     openGraph: {
       type: "website",
       title: t.seo.ogTitle,
       description: t.seo.ogDescription,
-      url: `https://camilopinzon.dev/${lang}`,
+      url: localizedUrl(lang),
       siteName: "Camilo Pinzón",
       locale: lang === "es" ? "es_CO" : "en_US",
       images: [
@@ -67,48 +64,7 @@ export default async function Home({
   const posts = await getRecentPosts(lang, 7);
   const newsList = await getRecentNews(lang, 3);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `https://camilopinzon.dev/${lang}#organization`,
-        name: "Camilo Pinzón",
-        url: `https://camilopinzon.dev/${lang}`,
-        logo: "https://camilopinzon.dev/profile.webp",
-        sameAs: [
-          "https://github.com/CamiloPinzon",
-          "https://www.linkedin.com/in/camilo-pinzon/",
-        ],
-        description:
-          lang === "es"
-            ? "Empresa de desarrollo web y soluciones de software de alto impacto. Nos especializamos en React, Next.js y experiencias digitales premium."
-            : "Custom web development agency specializing in React, Next.js, and high-impact digital solutions.",
-        address: {
-          "@type": "PostalAddress",
-          addressCountry: "CO",
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": `https://camilopinzon.dev/${lang}#website`,
-        url: `https://camilopinzon.dev/${lang}`,
-        name: "Camilo Pinzón",
-        publisher: {
-          "@id": `https://camilopinzon.dev/${lang}#organization`
-        }
-      },
-      {
-        "@type": "ContactPage",
-        "@id": `https://camilopinzon.dev/${lang}#contacto`,
-        url: `https://camilopinzon.dev/${lang}#contacto`,
-        name: lang === "es" ? "Contacto - Camilo Pinzón" : "Contact - Camilo Pinzón",
-        mainEntity: {
-          "@id": `https://camilopinzon.dev/${lang}#organization`
-        }
-      }
-    ]
-  };
+  const jsonLd = buildHomeJsonLd(lang);
 
   return (
     <main>
@@ -118,11 +74,13 @@ export default async function Home({
       />
       <MainHero lang={lang} />
       <Services lang={lang} />
-      <Portfolio lang={lang} />
-      <News newsList={newsList} lang={lang} />
-      <TechStack lang={lang} />
-      <BlogHighlights posts={posts} lang={lang} />
+      <HowWeWork lang={lang} />
       <Contact lang={lang} />
+      {/* Casos de éxito: oculta temporalmente, ver CLAUDE.md. Se retomará con casos propios de camilopinzon.dev */}
+      {/* <Portfolio lang={lang} /> */}
+      <TechStack lang={lang} />
+      <News newsList={newsList} lang={lang} />
+      <BlogHighlights posts={posts} lang={lang} />
       <Brands lang={lang} />
     </main>
   );

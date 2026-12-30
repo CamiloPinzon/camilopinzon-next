@@ -1,0 +1,34 @@
+<h2>What happened</h2>
+<p>On December 8, 2026, the Chrome team published CSS Wrapped 2026, its yearly roundup of what's new for building web pages. This is the fourth edition, and it covers 33 CSS, HTML and UI features that shipped in Chrome this year. Last year's had 22. Each one comes with examples you can try in the browser.</p>
+
+<h2>What it means</h2>
+<p>HTML is a page's structure, and CSS decides how it looks: colors, sizes, positions, animations. When something couldn't be done with those two, developers reached for JavaScript, which is extra code the browser has to download and run. Think of it as building a part by hand that now comes standard from the factory.</p>
+<p>Most of the roundup points the same way. Things that used to take JavaScript or workarounds, the browser now handles on its own. For a business, that usually means less code to maintain.</p>
+<p>Out of the 33 features, these eight are the ones people outside the tech team will notice most:</p>
+<ol>
+  <li><strong>Text that follows the phone's font size.</strong> According to Chrome, over 30% of people on Android and iOS have changed the font size in their phone's accessibility settings. Mobile browsers ignored that setting on websites so older layouts wouldn't break. Since Chrome 146, a site can ask for it to be respected with a single tag in its code. The catch: the design has to hold up with bigger text.</li>
+  <li><strong>Pop-ups that don't drag the page behind them.</strong> You open a form or a cart in a window over the page, scroll inside it, and the page in the back scrolls too. Chrome calls it a problem developers have dealt with for ages. Since Chrome 144, a few lines of CSS prevent it.</li>
+  <li><strong>Tables with a fixed first row and first column.</strong> In a wide table of prices, schedules or comparisons, the header row stays on top as you scroll down and the first column stays put as you scroll sideways. Before, those two behaviors got in each other's way. It works from Chrome 156.</li>
+  <li><strong>A menu that hides as you scroll down and comes back as you scroll up.</strong> On a phone, that frees up screen space for the content. Since Chrome 144 it takes only CSS. In browsers without it, the menu just stays in place as usual.</li>
+  <li><strong>Option lists that match your brand.</strong> The lists in forms (pick a country, a size, a service) are among the hardest things to style. Chrome now lets you design the lists that show up already open and the ones that allow several choices. Other browsers show the regular list, which still works.</li>
+  <li><strong>Readable text on any color.</strong> The <code>contrast-color()</code> function picks black or white text on its own based on the background, using the contrast rules from the WCAG 2 accessibility guidelines. It's one of the few on this list that, according to Chrome, already works in every modern browser. It only chooses between black and white, and with mid-tone colors it's worth checking by eye.</li>
+  <li><strong>Embedded content without double scrollbars.</strong> Comments, social posts and third-party widgets usually sit inside an iframe, which is like a window into another page. The browser can now size that window to fit what's inside. Both sides have to opt in: your site and the site that provides the widget.</li>
+  <li><strong>Pages that show the important part first.</strong> With a new HTML feature, the server can send the page's skeleton first and fill in the slower parts later, like photos that have to be looked up in a database or a very heavy menu. That used to require JavaScript. For browsers that don't support it yet there's a polyfill, a patch that mimics the feature.</li>
+</ol>
+
+<h2>How it affects you</h2>
+<p><strong>The good part.</strong> Less JavaScript usually means lighter pages and fewer pieces that break with every update. Several of the eight are also about accessibility or built with phones in mind.</p>
+<p><strong>What to keep in mind.</strong> The roundup covers what shipped in Chrome. Apart from a few features, like <code>contrast-color()</code>, it doesn't say they're in Safari or Firefox yet. That's why every example includes a fallback for browsers without support: in many cases the browser ignores the feature and the page looks the way it did before. Your site won't break because of this.</p>
+<p><strong>No rush.</strong> None of this fixes a security issue, and none of it is required. If your site works well, you don't need to touch anything today. It pays off most for anyone about to redesign, build an app or clean up a site full of old code.</p>
+
+<h2>What you can do</h2>
+<ol>
+  <li><strong>If you're planning a redesign or a launch for 2027, send this roundup to whoever builds your site.</strong> The useful question is which parts done in JavaScript today could be replaced.</li>
+  <li><strong>Ask for a check of your site with large text.</strong> Chrome's developer tools have an option that simulates the phone's font size setting. If the design holds up, turning the feature on is one line of code.</li>
+  <li><strong>Open your forms and pop-ups on a phone.</strong> If the page behind them moves, or the lists don't look like the rest of your site, there's now a simpler fix.</li>
+  <li><strong>If you have long pricing or comparison tables, ask about fixed headers.</strong></li>
+  <li><strong>Don't rewrite what already works.</strong> The sensible approach is to add these features as an upgrade: people on newer browsers get the better version, and everyone else sees the site they always have.</li>
+</ol>
+
+<h2>Source</h2>
+<p>Chrome for Developers, <a href="https://developer.chrome.com/blog/css-wrapped-2026" target="_blank" rel="noopener noreferrer">CSS Wrapped 2026</a>, December 8, 2026, and its interactive page with all 33 features: <a href="https://chrome.dev/css-wrapped-2026/" target="_blank" rel="noopener noreferrer">chrome.dev/css-wrapped-2026</a>.</p>

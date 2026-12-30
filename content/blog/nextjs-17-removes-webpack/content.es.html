@@ -1,0 +1,29 @@
+<h2>Qué pasó</h2>
+<p>El 16 de diciembre, el equipo de Next.js anunció que la versión 17 quitará webpack. Saldrá a comienzos de 2027 y tendrá un solo empaquetador: Turbopack.</p>
+<h2>Qué significa</h2>
+<p>Next.js es una herramienta muy usada para construir sitios y aplicaciones web. Antes de publicar, alguien tiene que tomar todos los archivos del proyecto y armar la versión que descargará el navegador. Ese trabajo lo hace el empaquetador, algo así como quien empaca una mudanza y decide qué va en cada caja.</p>
+<p>Durante años ese empacador fue webpack. Turbopack es su reemplazo, y según Next.js ya hace más del 90&nbsp;% de las compilaciones en la versión 16.</p>
+<p>Tus visitantes no deberían notar nada por el solo cambio de nombre. El trabajo es del equipo que mantiene tu sitio.</p>
+<h2>Cómo te afecta</h2>
+<p>Lo bueno:</p>
+<ul>
+<li>Compilar puede tardar mucho menos. En proyectos que probaron los dos, Next.js midió un 70&nbsp;% menos de tiempo en máquinas de 4 núcleos y hasta un 85&nbsp;% menos en las de 30. Son cifras del propio fabricante, y en tu proyecto pueden ser distintas.</li>
+<li>Hay fecha y plazo conocidos, así que se puede planear.</li>
+</ul>
+<p>Lo que pide cuidado:</p>
+<ul>
+<li>Si tu proyecto tiene ajustes propios de webpack (complementos o reglas que alguien escribió a la medida), hay que comprobar que funcionen en Turbopack. La mayoría tiene soporte, pero Next.js reconoce que quedan casos sin resolver.</li>
+<li>Quedarse en la versión 16 es válido por un tiempo. Recibirá correcciones críticas y parches de seguridad durante al menos 18 meses después de que salga la 17, es decir, hasta finales de 2028. Las novedades llegarán a la 17.</li>
+</ul>
+<p>Si tu sitio no está hecho con Next.js, por ejemplo si usa WordPress, este cambio no te toca.</p>
+<h2>Qué puedes hacer</h2>
+<ol>
+<li>Pregunta a tu equipo si el sitio usa Next.js, en qué versión está y si todavía compila con webpack.</li>
+<li>Si no hay ajustes propios, Next.js indica que casi siempre basta con actualizar a la 16.5 y quitar la opción <code>--webpack</code> de los comandos del proyecto.</li>
+<li>Si los hay, sigan la guía oficial de migración y prueben en una copia del sitio antes de publicar.</li>
+<li>Si algo no funciona, repórtenlo al equipo de Next.js, que está cerrando los pendientes antes de la 17.</li>
+<li>Si no alcanzan a migrar, quédense en la 16 con los parches al día y pongan fecha al cambio antes de finales de 2028.</li>
+</ol>
+<p>No hace falta correr esta semana. Sí conviene saber la respuesta a la primera pregunta antes de que salga la 17.</p>
+<h2>Fuente</h2>
+<p><a href="https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack" target="_blank" rel="noopener noreferrer">Blog de Next.js: Deprecating webpack support as Next.js moves to Turbopack</a> (16 de diciembre de 2026).</p>

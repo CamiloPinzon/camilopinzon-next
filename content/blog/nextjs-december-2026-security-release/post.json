@@ -1,0 +1,62 @@
+{
+  "slug": "nextjs-december-2026-security-release",
+  "tag": "Next.js",
+  "readTime": "4 min",
+  "publishedAt": "2026-12-16",
+  "source": {
+    "name": "Next.js Blog",
+    "url": "https://nextjs.org/blog/december-2026-security-release"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "Actualizamos nuestra nota: el parche de seguridad de Next.js ya salió y corrige ocho fallos. Si tu sitio lo usa, pide que lo pasen a la 16.5.2 o a la 15.5.31, porque instalar la 16.5 a secas no basta."
+  },
+  "translations": {
+    "en": {
+      "title": "The Next.js security patch is out: which version your site should be on",
+      "excerpt": "On December 15, Next.js fixed eight security flaws. If your site uses it, ask for an upgrade to 16.5.2 or 15.5.31. Having plain 16.5 installed is not enough.",
+      "coverImageAlt": "Next.js versions 16.5.2 and 15.5.31, and eight squares for the flaws fixed in the December 15 patch",
+      "faqs": [
+        {
+          "question": "I already upgraded to 16.5. Am I protected?",
+          "answer": "Only if you have 16.5.2. Versions 16.5.0 and 16.5.1 are affected."
+        },
+        {
+          "question": "Is there a patch for Next.js 15?",
+          "answer": "Yes, 15.5.31. It covers anyone on any 15 release."
+        },
+        {
+          "question": "My site runs Next.js 14. What should I do?",
+          "answer": "Next.js did not publish a patched release for 14. Ask your team for a plan to move to a patched line."
+        },
+        {
+          "question": "Could something break when upgrading?",
+          "answer": "From 16.5 it's a small change. From an older version there are more differences, so test before going live."
+        }
+      ]
+    },
+    "es": {
+      "title": "Ya salió el parche de seguridad de Next.js: a qué versión debe pasar tu sitio",
+      "excerpt": "El 15 de diciembre Next.js corrigió ocho fallos de seguridad. Si tu sitio lo usa, pide que lo actualicen a la versión 16.5.2 o a la 15.5.31. Instalar la 16.5 a secas no basta.",
+      "coverImageAlt": "Las versiones 16.5.2 y 15.5.31 de Next.js, y ocho cuadros por los fallos que corrige el parche del 15 de diciembre",
+      "faqs": [
+        {
+          "question": "Ya actualicé a la 16.5. ¿Estoy protegido?",
+          "answer": "Solo si tienes la 16.5.2. La 16.5.0 y la 16.5.1 están afectadas."
+        },
+        {
+          "question": "¿Hay parche para Next.js 15?",
+          "answer": "Sí, la 15.5.31. Cubre a quienes están en cualquier versión 15."
+        },
+        {
+          "question": "Mi sitio usa Next.js 14. ¿Qué hago?",
+          "answer": "Next.js no publicó una versión corregida para la 14. Pide a tu equipo un plan para pasar a una línea con parche."
+        },
+        {
+          "question": "¿Puede dejar de funcionar algo al actualizar?",
+          "answer": "Desde la 16.5 el cambio es pequeño. Desde una versión más antigua hay más diferencias, así que conviene probar antes de publicar."
+        }
+      ]
+    }
+  }
+}

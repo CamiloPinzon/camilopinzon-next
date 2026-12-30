@@ -1,0 +1,7 @@
+El 10 de diciembre WooCommerce corrigió fallos de seguridad que podrían dar acceso a los datos de una tienda. Afectan de la versión 9.8.7 a la 11.3.1, así que si actualizaste en noviembre te toca hacerlo otra vez.
+
+En el carrusel está la lista de versiones con su parche, cómo comprobar la tuya y qué revisar después de actualizar. Si otra persona mantiene tu tienda, envíaselo.
+
+La explicación completa está en nuestro blog: enlace en el perfil o camilopinzon.dev/es/blog
+
+#WooCommerce #WordPress #Ciberseguridad #TiendaOnline #Ecommerce
