@@ -12,6 +12,7 @@ import Contact from "@/components/contact/contact";
 
 import { getTranslations } from "@/lib/i18n/translations";
 import { buildHomeJsonLd } from "@/lib/seo/home-json-ld";
+import { buildAlternates, localizedUrl } from "@/lib/seo/alternates";
 
 export const revalidate = 3600;
 
@@ -27,18 +28,12 @@ export async function generateMetadata({
     title: { absolute: t.seo.title },
     description: t.seo.description,
     keywords: t.seo.keywords,
-    alternates: {
-      canonical: `https://camilopinzon.dev/${lang}`,
-      languages: {
-        en: "https://camilopinzon.dev/en",
-        es: "https://camilopinzon.dev/es",
-      },
-    },
+    alternates: buildAlternates(lang),
     openGraph: {
       type: "website",
       title: t.seo.ogTitle,
       description: t.seo.ogDescription,
-      url: `https://camilopinzon.dev/${lang}`,
+      url: localizedUrl(lang),
       siteName: "Camilo Pinzón",
       locale: lang === "es" ? "es_CO" : "en_US",
       images: [

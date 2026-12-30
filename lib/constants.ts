@@ -1,10 +1,11 @@
 // Shared application constants
 
 /**
- * Public site origin. Fixed on purpose so the sitemap and newsletter links match
- * the canonicals and metadataBase; an env fallback used to produce camilopinzon.com URLs.
+ * Public site origin, with www because that is the host Vercel serves: the apex redirects here.
+ * Fixed on purpose so sitemap, canonicals, metadataBase and newsletter links always match;
+ * an env fallback used to produce camilopinzon.com URLs.
  */
-export const SITE_URL = "https://camilopinzon.dev";
+export const SITE_URL = "https://www.camilopinzon.dev";
 
 export interface Brand {
   name: string;

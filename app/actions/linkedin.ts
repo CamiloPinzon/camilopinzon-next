@@ -1,6 +1,7 @@
 'use server';
 
 import { verifyAdminSession } from "@/lib/firebase/admin";
+import { SITE_URL } from "@/lib/constants";
 
 export interface BlogPostPayload {
   id?: string;
@@ -37,7 +38,7 @@ export async function publishToLinkedInAction(post: BlogPostPayload) {
     const slug = post.slug || post.id; // Fallback to id if slug is missing
     const coverImage = post.image || post.coverImage;
 
-    const postUrl = `https://www.camilopinzon.dev/es/blog/${slug}`;
+    const postUrl = `${SITE_URL}/es/blog/${slug}`;
 
     const textContent = `He publicado un nuevo artículo: ${title}\n\n${excerpt}\n\nLee el artículo completo aquí: ${postUrl}`;
 

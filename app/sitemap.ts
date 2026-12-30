@@ -1,66 +1,32 @@
 import { MetadataRoute } from "next";
 import { getRecentPosts } from "@/lib/firebase/server-queries";
 import { getPackageSlugs } from "@/lib/packages/package-content";
-import { SITE_URL } from "@/lib/constants";
+import { AGENCIES_PATH, REFERRALS_PATH } from "@/lib/config/nav-links";
+import { PRIVACY_PATH } from "@/lib/config/privacy";
+import { LOCALES } from "@/lib/i18n/locales";
+import { languageUrls, localizedUrl } from "@/lib/seo/alternates";
+
+/**
+ * Una entrada por idioma. `lastModified` solo va cuando hay una fecha real: Google lo
+ * ignora si no es fiable, y nunca usa `priority` ni `changefreq`, así que no se envían.
+ */
+function entries(path: string, lastModified?: string): MetadataRoute.Sitemap {
+  return LOCALES.map((lang) => ({
+    url: localizedUrl(lang, path),
+    ...(lastModified ? { lastModified } : {}),
+    alternates: { languages: languageUrls(path) },
+  }));
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = SITE_URL;
-  const langs = ["en", "es"];
-  const now = new Date();
-
-  // Páginas estáticas principales
-  const staticPriority: Record<string, number> = {
-    "": 1.0,
-    "/blog": 0.8,
-    "/agencias": 0.6,
-    "/referidos": 0.5,
-    "/privacy": 0.3,
-  };
-  const staticRoutes = Object.keys(staticPriority).flatMap((route) =>
-    langs.map((lang) => ({
-      url: `${baseUrl}/${lang}${route}`,
-      lastModified: now,
-      changeFrequency: route === "" ? ("weekly" as const) : ("daily" as const),
-      priority: staticPriority[route],
-      alternates: {
-        languages: Object.fromEntries(
-          langs.map((l) => [l, `${baseUrl}/${l}${route}`])
-        ),
-      },
-    }))
-  );
-
-  // Traer todos los posts activos de Firebase
-  // Pasamos un límite muy alto para asegurar que los traiga todos
+  // Pasamos un límite muy alto para asegurar que los traiga todos (vienen del más nuevo al más viejo)
   const posts = await getRecentPosts("es", 1000);
 
-  const dynamicPostRoutes = posts.flatMap((post) =>
-    langs.map((lang) => ({
-      url: `${baseUrl}/${lang}/blog/${post.slug}`,
-      lastModified: new Date(post.publishedAt),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-      alternates: {
-        languages: Object.fromEntries(
-          langs.map((l) => [l, `${baseUrl}/${l}/blog/${post.slug}`])
-        ),
-      },
-    }))
-  );
-
-  const packageRoutes = getPackageSlugs().flatMap((slug) =>
-    langs.map((lang) => ({
-      url: `${baseUrl}/${lang}/servicios/${slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-      alternates: {
-        languages: Object.fromEntries(
-          langs.map((l) => [l, `${baseUrl}/${l}/servicios/${slug}`])
-        ),
-      },
-    }))
-  );
-
-  return [...staticRoutes, ...packageRoutes, ...dynamicPostRoutes];
+  return [
+    ...entries(""),
+    ...entries("blog", posts[0]?.publishedAt),
+    ...[AGENCIES_PATH, REFERRALS_PATH, PRIVACY_PATH].flatMap((path) => entries(path)),
+    ...getPackageSlugs().flatMap((slug) => entries(`servicios/${slug}`)),
+    ...posts.flatMap((post) => entries(`blog/${post.slug}`, post.publishedAt)),
+  ];
 }

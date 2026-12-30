@@ -32,7 +32,7 @@ import { renderNewPostHtml } from "../lib/emails/templates.ts";
 import { getTranslations } from "../lib/i18n/translations.ts";
 
 const LANGS = ["en", "es"] as const;
-const SITE_URL = "https://camilopinzon.dev";
+const SITE_URL = "https://www.camilopinzon.dev";
 // Sends go one at a time; the pause keeps a large list under Resend's rate limit.
 const NEWSLETTER_SEND_DELAY_MS = 600;
 

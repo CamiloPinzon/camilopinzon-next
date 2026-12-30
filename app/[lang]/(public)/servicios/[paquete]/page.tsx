@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PackagePage from "@/components/package-page/package-page";
 import { getPackageContent, getPackageSlugs } from "@/lib/packages/package-content";
+import { buildAlternates } from "@/lib/seo/alternates";
 
 interface PageProps {
   params: Promise<{ lang: string; paquete: string }>;
@@ -25,10 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: content.metaTitle,
     description: content.metaDescription,
-    alternates: {
-      canonical: `/${lang}/${path}`,
-      languages: { es: `/es/${path}`, en: `/en/${path}` },
-    },
+    alternates: buildAlternates(lang, path),
     openGraph: {
       type: "website",
       locale: lang === "es" ? "es_CO" : "en_US",

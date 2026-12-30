@@ -35,7 +35,7 @@ camilopinzon.dev is the sales site of a small web studio with two service lines 
   - `sitemap.ts`, `robots.ts`.
 - **`/components`**: one folder per domain (`main-hero`, `services`, `how-we-work`, `contact`, `package-page`, `agency-page`, `referral-page`, `portfolio`, `blog-highlights`, `theme`, `whatsapp-float`, ...).
 - **`/lib`**
-  - `constants.ts`: `SITE_URL` (always `https://camilopinzon.dev`; use it for absolute URLs) and the brands marquee.
+  - `constants.ts`: `SITE_URL` (always `https://www.camilopinzon.dev`; use it for absolute URLs) and the brands marquee.
   - `i18n/translations.ts`: UI copy in es and en.
   - `packages/`, `agencies/`, `referrals/`, `legal/`: page content in es and en.
   - `whatsapp.ts`: WhatsApp links with prefilled messages.
@@ -76,7 +76,7 @@ Design and UI changes go through the `ui-ux-pro-max` skill and these tokens. Che
 
 1. **Sales site:** home in the order hero, packages and prices (grouped by line: `t.services.groups`, each item has a `line`), how we work, contact form, then tools, news and blog. Eight package pages with problem, scope, price, deadline, guarantee and FAQ, each with Service, BreadcrumbList and FAQPage JSON-LD (`lib/seo/package-json-ld.ts`; prices in `lib/packages/package-prices.ts`). Agencies and referral pages. WhatsApp button on every page.
 2. **Blog:** bilingual posts published from `content/blog/` with `npm run blog:publish`, each closing with the related package. LinkedIn posts are written by hand (the automation never worked).
-3. **SEO and GEO:** canonical, hreflang and Open Graph on every public page (package pages set their own Open Graph URL). `robots.ts` allows the AI search crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User) and blocks training crawlers (GPTBot, CCBot, Bytespider). `/es/blog` and `/en/blog` have their own title and description. Sitemap URLs use `SITE_URL`.
+3. **SEO and GEO:** canonical, hreflang and Open Graph on every public page (package pages set their own Open Graph URL). `robots.ts` allows the AI search crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User) and blocks training crawlers (GPTBot, CCBot, Bytespider). `/es/blog` and `/en/blog` have their own title and description. Sitemap URLs use `SITE_URL`, and `lastmod` appears only where there is a real date. Canonical and hreflang (with `x-default` to Spanish) come from `lib/seo/alternates.ts`. `/` redirects by `Accept-Language`, Spanish by default (`lib/i18n/locales.ts`). There are two root layouts (`app/[lang]` and `app/admin`) over `components/site-shell`, so `<html lang>` matches the route; unknown `[lang]` values return 404.
 4. **Theme system:** `ThemeProvider` (light, dark, dynamic), `ThemeSelector`, inline `theme-script.tsx` to avoid a flash. Dynamic mode is fully light 07:30–19:00, fully dark 20:30–06:00, with short transitions at dawn and dusk.
 5. **Quality:** `npx tsc --noEmit`, `npm run lint`, `npm test` (71 tests) and `npm run build` pass on `main`.
 
@@ -89,7 +89,7 @@ Copy that visitors read is written with the `copy-camilopinzon` skill and then p
 The work plan for the site is `.wbs/plan.md` (not versioned). Check `/wbs-status` before choosing what to do.
 
 Open items from the 2026-12-23 review:
-1. **Primary domain (owner, in Vercel):** make `camilopinzon.dev` the primary domain so `www` redirects to it. Today the apex redirects to `www` with a 307 while canonicals point to the apex.
+1. **Primary domain (owner, in Vercel):** `www.camilopinzon.dev` is the only public host (decided 2026-12-30) and the code already uses it. Done 2026-12-30: the apex → `www` redirect in Vercel is 308 (permanent).
 2. **Portfolio link (owner, in the CMS):** the Azahar project description links to a product page that returns 404.
 3. **Dynamic theme transitions:** around 06:45 and 19:45 the secondary gray and the background get close in tone. The contrast tests check whole hours only.
 

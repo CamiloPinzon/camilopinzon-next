@@ -1,15 +1,14 @@
 import { getTranslations } from "@/lib/i18n/translations";
 import { buildOffer } from "@/lib/packages/package-prices";
-
-const SITE = "https://camilopinzon.dev";
+import { SITE_URL } from "@/lib/constants";
 
 export function buildHomeJsonLd(lang: string) {
   const t = getTranslations(lang);
   const es = lang === "es";
-  const orgId = `${SITE}/${lang}#organization`;
+  const orgId = `${SITE_URL}/${lang}#organization`;
 
   const offers = t.services.items.flatMap((item) => {
-    const offer = buildOffer(item.slug, `${SITE}/${lang}/servicios/${item.slug}`);
+    const offer = buildOffer(item.slug, `${SITE_URL}/${lang}/servicios/${item.slug}`);
     if (!offer) return [];
     return [
       {
@@ -31,9 +30,9 @@ export function buildHomeJsonLd(lang: string) {
         "@type": "ProfessionalService",
         "@id": orgId,
         name: "Camilo Pinzón",
-        url: `${SITE}/${lang}`,
-        logo: `${SITE}/profile.webp`,
-        image: `${SITE}/social/og-image.png`,
+        url: `${SITE_URL}/${lang}`,
+        logo: `${SITE_URL}/profile.webp`,
+        image: `${SITE_URL}/social/og-image.png`,
         description: t.seo.description,
         priceRange: es ? "290.000 a 7.900.000 COP" : "COP 290,000 to 7,900,000",
         currenciesAccepted: "COP",
@@ -62,16 +61,16 @@ export function buildHomeJsonLd(lang: string) {
       },
       {
         "@type": "WebSite",
-        "@id": `${SITE}/${lang}#website`,
-        url: `${SITE}/${lang}`,
+        "@id": `${SITE_URL}/${lang}#website`,
+        url: `${SITE_URL}/${lang}`,
         name: "Camilo Pinzón",
         inLanguage: es ? "es-CO" : "en",
         publisher: { "@id": orgId },
       },
       {
         "@type": "ContactPage",
-        "@id": `${SITE}/${lang}#contacto`,
-        url: `${SITE}/${lang}#contacto`,
+        "@id": `${SITE_URL}/${lang}#contacto`,
+        url: `${SITE_URL}/${lang}#contacto`,
         name: es ? "Contacto - Camilo Pinzón" : "Contact - Camilo Pinzón",
         mainEntity: { "@id": orgId },
       },

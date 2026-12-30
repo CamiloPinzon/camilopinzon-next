@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import MainNav from "@/components/nav/main-nav";
 import Footer from "@/components/footer/footer";
 import WhatsAppFloat from "@/components/whatsapp-float/whatsapp-float";
+import { notFound } from "next/navigation";
 import { getTranslations } from "@/lib/i18n/translations";
+import { isLocale } from "@/lib/i18n/locales";
+import { localizedUrl } from "@/lib/seo/alternates";
 
 export async function generateMetadata({
   params,
@@ -19,7 +22,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: lang === "es" ? "es_CO" : "en_US",
-      url: `https://camilopinzon.dev/${lang}`,
+      url: localizedUrl(lang),
       title: t.seo.ogTitle,
       description: t.seo.ogDescription,
       siteName: "Camilo Pinzón",
@@ -60,6 +63,8 @@ export default async function PublicLayout({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
+  // [lang] acepta cualquier texto: sin esto, /llms.txt o /wp-login.php mostraban el inicio con 200.
+  if (!isLocale(lang)) notFound();
 
   return (
     <>

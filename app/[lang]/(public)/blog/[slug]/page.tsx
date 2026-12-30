@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { getTranslations } from "@/lib/i18n/translations";
+import { SITE_URL } from "@/lib/constants";
+import { buildAlternates, localizedUrl } from "@/lib/seo/alternates";
 import BlogCta from "@/components/blog-cta/blog-cta";
 import { Metadata } from "next";
 
@@ -21,18 +23,12 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
-    alternates: {
-      canonical: `https://camilopinzon.dev/${lang}/blog/${slug}`,
-      languages: {
-        en: `https://camilopinzon.dev/en/blog/${slug}`,
-        es: `https://camilopinzon.dev/es/blog/${slug}`,
-      },
-    },
+    alternates: buildAlternates(lang, `blog/${slug}`),
     openGraph: {
       title: post.title,
       description: post.excerpt,
       type: "article",
-      url: `https://camilopinzon.dev/${lang}/blog/${slug}`,
+      url: localizedUrl(lang, `blog/${slug}`),
       images: post.coverImage
         ? [{ url: post.coverImage, width: 1200, height: 630, alt: post.coverImageAlt || post.title }]
         : [],
@@ -120,13 +116,13 @@ export default async function BlogPostPage({
       {
         "@type": "Person",
         name: post.author?.name || "Camilo Pinzón",
-        url: "https://camilopinzon.dev",
+        url: SITE_URL,
       },
     ],
     description: post.excerpt,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://camilopinzon.dev/${lang}/blog/${slug}`,
+      "@id": localizedUrl(lang, `blog/${slug}`),
     },
   };
 

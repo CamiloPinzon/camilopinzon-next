@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-
-const locales = ['en', 'es'];
-const defaultLocale = 'en';
+import { LOCALES, pickLocale } from '@/lib/i18n/locales';
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -19,14 +17,14 @@ export function proxy(request: NextRequest) {
   }
 
   // Check if there is any supported locale in the pathname
-  const pathnameHasLocale = locales.some(
+  const pathnameHasLocale = LOCALES.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
 
   if (pathnameHasLocale) return;
 
-  // If no locale in pathname, redirect to default locale
-  const locale = defaultLocale;
+  // Sin idioma en la ruta: el del navegador si es español o inglés; si no, español
+  const locale = pickLocale(request.headers.get('accept-language'));
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${pathname === '/' ? '' : pathname}`;
   return NextResponse.redirect(url);

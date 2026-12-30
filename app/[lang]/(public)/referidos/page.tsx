@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ReferralPage from "@/components/referral-page/referral-page";
 import { getReferralContent } from "@/lib/referrals/referral-content";
 import { REFERRALS_PATH } from "@/lib/config/nav-links";
+import { buildAlternates } from "@/lib/seo/alternates";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -14,10 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: content.metaTitle,
     description: content.metaDescription,
-    alternates: {
-      canonical: `/${lang}/${REFERRALS_PATH}`,
-      languages: { es: `/es/${REFERRALS_PATH}`, en: `/en/${REFERRALS_PATH}` },
-    },
+    alternates: buildAlternates(lang, REFERRALS_PATH),
   };
 }
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PolicyDocument from "@/components/legal/policy-document";
 import { getPrivacyContent } from "@/lib/legal/privacy-content";
 import { PRIVACY_PATH, PRIVACY_POLICY_VERSION } from "@/lib/config/privacy";
+import { buildAlternates } from "@/lib/seo/alternates";
 
 export async function generateMetadata({
   params,
@@ -14,13 +15,7 @@ export async function generateMetadata({
   return {
     title: content.metaTitle,
     description: content.metaDescription,
-    alternates: {
-      canonical: `/${lang}/${PRIVACY_PATH}`,
-      languages: {
-        es: `/es/${PRIVACY_PATH}`,
-        en: `/en/${PRIVACY_PATH}`,
-      },
-    },
+    alternates: buildAlternates(lang, PRIVACY_PATH),
   };
 }
 
