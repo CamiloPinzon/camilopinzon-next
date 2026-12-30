@@ -1,14 +1,16 @@
 /**
- * Publishes an approved Instagram carousel for a blog post through Meta's official API
- * ("Instagram API with Instagram Login"). Setup: .claude/skills/blog-pipeline/SKILL.md, "Instagram".
+ * Publishes an approved Instagram carousel for a blog post or a sales promo through Meta's official
+ * API ("Instagram API with Instagram Login"). Setup: .claude/skills/blog-pipeline/SKILL.md, "Instagram".
  *
  * Usage:
  *   npm run instagram:publish -- whoami                            # check the token and account
  *   npm run instagram:publish -- refresh-token                     # renew the 60-day token in .env.local
  *   npm run instagram:publish -- content/blog/<slug>               # dry run
  *   npm run instagram:publish -- content/blog/<slug> --commit      # publish
+ *   npm run instagram:publish -- content/promos/<slug> [--commit]  # same, for a sales promo
  *
- * Post folder: content/blog/<slug>/instagram/ with 01.png ... (2 to 10 slides) and caption.txt.
+ * Folder: content/{blog,promos}/<slug>/instagram/ with 01.png ... (2 to 10 slides) and caption.txt.
+ * A blog post remembers its Instagram id in Firestore; a promo, in instagram/published.json.
  */
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -82,9 +84,9 @@ async function loadCarousel(dir: string) {
 }
 
 // Instagram only accepts JPEG and downloads it from a public URL.
-async function uploadSlide(slug: string, file: string): Promise<string> {
+async function uploadSlide(uploadPath: string, file: string): Promise<string> {
   const upload = await cloudinary.uploader.upload(file, {
-    folder: `camilopinzon-cms/instagram/${slug}`,
+    folder: `camilopinzon-cms/instagram/${uploadPath}`,
     public_id: path.parse(file).name,
     format: "jpg",
     overwrite: true,
@@ -106,10 +108,50 @@ async function publishWithRetry(creationId: string): Promise<string> {
   }
 }
 
+interface PublishRecord {
+  publishedId?: string;
+  save: (instagramPostId: string, instagramSharedAt: string) => Promise<void>;
+}
+
+async function blogRecord(slug: string): Promise<PublishRecord> {
+  const key = process.env.FIREBASE_SERVICE_ACCOUNT_KEY;
+  if (!key || key === "{}") throw new Error("FIREBASE_SERVICE_ACCOUNT_KEY is not set");
+  const db = getFirestore(initializeApp({ credential: cert(JSON.parse(key) as Record<string, string>) }));
+  const ref = db.collection("posts").doc(slug);
+  const existing = await ref.get();
+  if (!existing.exists) throw new Error(`Post "${slug}" is not on the blog yet. Publish it first.`);
+  return {
+    publishedId: existing.data()?.instagramPostId as string | undefined,
+    save: async (instagramPostId, instagramSharedAt) => {
+      await ref.update({ instagramPostId, instagramSharedAt });
+    },
+  };
+}
+
+// Promos are not blog posts, so there is no Firestore document to hold the id.
+async function promoRecord(dir: string): Promise<PublishRecord> {
+  const file = path.join(dir, "instagram", "published.json");
+  let publishedId: string | undefined;
+  try {
+    publishedId = (JSON.parse(await readFile(file, "utf8")) as { instagramPostId?: string }).instagramPostId;
+  } catch (error: unknown) {
+    // Only a missing file means "never published"; an unreadable one must stop the run.
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
+  return {
+    publishedId,
+    save: async (instagramPostId, instagramSharedAt) => {
+      await writeFile(file, `${JSON.stringify({ instagramPostId, instagramSharedAt }, null, 2)}\n`);
+    },
+  };
+}
+
 async function publish(dir: string, commit: boolean) {
   const slug = path.basename(dir);
   const { slides, caption } = await loadCarousel(dir);
-  console.log(`Carousel for "${slug}": ${slides.length} slides, caption of ${caption.length} characters.`);
+  const isPromo = path.basename(path.dirname(dir)) === "promos";
+  const kind = isPromo ? "promo" : "blog post";
+  console.log(`Carousel for ${kind} "${slug}": ${slides.length} slides, caption of ${caption.length} characters.`);
   slides.forEach((slide) => console.log(`  ${slide}`));
   console.log(caption.replace(/^/gm, "    | "));
   if (!commit) {
@@ -117,14 +159,9 @@ async function publish(dir: string, commit: boolean) {
     return;
   }
 
-  const key = process.env.FIREBASE_SERVICE_ACCOUNT_KEY;
-  if (!key || key === "{}") throw new Error("FIREBASE_SERVICE_ACCOUNT_KEY is not set");
-  const db = getFirestore(initializeApp({ credential: cert(JSON.parse(key) as Record<string, string>) }));
-  const ref = db.collection("posts").doc(slug);
-  const existing = await ref.get();
-  if (!existing.exists) throw new Error(`Post "${slug}" is not on the blog yet. Publish it first.`);
-  if (existing.data()?.instagramPostId) {
-    console.log(`Instagram: already published (${existing.data()?.instagramPostId}), skipping.`);
+  const record = isPromo ? await promoRecord(dir) : await blogRecord(slug);
+  if (record.publishedId) {
+    console.log(`Instagram: already published (${record.publishedId}), skipping.`);
     return;
   }
 
@@ -136,7 +173,7 @@ async function publish(dir: string, commit: boolean) {
   const children: string[] = [];
   for (const slide of slides) {
     const { id } = await graph("POST", `${userId()}/media`, {
-      image_url: await uploadSlide(slug, slide),
+      image_url: await uploadSlide(isPromo ? `promos/${slug}` : slug, slide),
       is_carousel_item: "true",
     });
     if (!id) throw new Error("Meta returned no container id for a slide");
@@ -153,7 +190,7 @@ async function publish(dir: string, commit: boolean) {
   await waitFinished(creationId);
 
   const instagramPostId = await publishWithRetry(creationId);
-  await ref.update({ instagramPostId, instagramSharedAt: new Date().toISOString() });
+  await record.save(instagramPostId, new Date().toISOString());
   const { permalink } = await graph("GET", instagramPostId, { fields: "permalink" }).catch(() => ({ permalink: undefined }));
   console.log(`Instagram: published (${instagramPostId})${permalink ? ` ${permalink}` : ""}`);
 }
@@ -184,7 +221,7 @@ async function main() {
   const args = process.argv.slice(2);
   const target = args.find((a) => !a.startsWith("--"));
   if (!target) {
-    throw new Error("Usage: scripts/publish-instagram.mts <whoami | refresh-token | post-folder> [--commit]");
+    throw new Error("Usage: scripts/publish-instagram.mts <whoami | refresh-token | post-or-promo-folder> [--commit]");
   }
   if (target === "whoami") return whoami();
   if (target === "refresh-token") return refreshToken();

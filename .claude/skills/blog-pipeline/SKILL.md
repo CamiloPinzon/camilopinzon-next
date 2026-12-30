@@ -125,8 +125,10 @@ claro y centrado. Referencia: `content/promos/wordpress-7-2-plan-cuidado/`.
    no con el de la sección 4; revisar que se lea a 320 px de ancho.
 3. **Aprobación del post de venta:** presentar textos, imágenes y alt. El "publica" del blog no
    la cubre.
-4. **Publicar a mano:** el usuario publica en LinkedIn y en Instagram. `npm run instagram:publish`
-   no sirve aquí porque exige que el post exista en el blog.
+4. **Publicar.** LinkedIn lo publica el usuario a mano. En Instagram,
+   `npm run instagram:publish -- content/promos/<slug>` valida sin escribir nada; tras un "publica
+   en Instagram" explícito, repetir con `--commit`. Guarda el id en `instagram/published.json` y no
+   vuelve a publicar si ya existe: no borrar ese archivo.
 5. `content/promos/` no se sube al repositorio. Para no repetir una promo, revisar sus carpetas
    antes de proponer.
 
