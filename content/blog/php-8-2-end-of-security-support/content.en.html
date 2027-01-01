@@ -1,0 +1,36 @@
+<h2>What happened</h2>
+<p>Security support for PHP 8.2 ended on December 31, 2026. PHP is the language that runs WordPress and a large part of the web.</p>
+<p>Two weeks earlier, on December 17, the PHP team released security versions for PHP 8.2, 8.3, 8.4, 8.5 and 8.6. The day before, it had warned that the highest severity in that batch was critical.</p>
+
+<h2>What it means</h2>
+<p>PHP is like a car engine: you don't see it, but your site won't start without it. Each version gets repairs for four years. Once that time is up, new flaws are no longer fixed in it.</p>
+<p>The last release of the 8.2 line is 8.2.37. Your site won't switch off if you stay there, but it won't get patches for anything found from now on.</p>
+<p>About the December 17 flaws, the PHP team says the critical ones only happen with settings that aren't on by default or with unusual setups. Among the 15 fixes with a security identifier are problems that, in specific cases, would let someone slip commands into the database or the server, and others that can take a site down. PHP doesn't say which ones are critical or whether anyone has used them.</p>
+
+<h2>How it affects you</h2>
+<p><strong>If your site runs PHP 8.3 or newer.</strong> It still gets security patches. Check that it has the December 17 release:</p>
+<ul>
+  <li><strong>8.3:</strong> version 8.3.38, with security support until December 31, 2027.</li>
+  <li><strong>8.4:</strong> version 8.4.29, until December 31, 2028.</li>
+  <li><strong>8.5:</strong> version 8.5.14, until December 31, 2029.</li>
+  <li><strong>8.6:</strong> version 8.6.1, until December 31, 2030.</li>
+</ul>
+<p><strong>If it runs PHP 8.2 or older.</strong> It's time to plan the move. PHP 8.1 had already lost support on December 31, 2025.</p>
+<p>The move carries one risk: an old theme or plugin may not work with the new version. That's why you should try it on a copy of your site first.</p>
+
+<h2>What you can do</h2>
+<p>WordPress recommends PHP 8.3 or higher. This is the order we suggest, based on its <a href="https://wordpress.org/support/update-php/" target="_blank" rel="noopener noreferrer">guide to updating PHP</a>:</p>
+<ol>
+  <li><strong>Find your version.</strong> In your WordPress dashboard, go to Tools, then Site Health and the Info tab. Open the Server section and look for "PHP version".</li>
+  <li><strong>Make a full backup,</strong> with both files and database.</li>
+  <li><strong>Update WordPress, your theme and your plugins,</strong> and check that everything works.</li>
+  <li><strong>Try the new PHP version on a copy of your site.</strong> Many hosts call it "staging".</li>
+  <li><strong>Change the version on your live site.</strong> You do it from your hosting panel. If you can't find the option, ask your host's support.</li>
+  <li><strong>Check what brings you customers:</strong> forms, cart and checkout.</li>
+</ol>
+<p>If someone else maintains your site, ask them for two things: the exact PHP version and the date of the last backup.</p>
+<p>If your site doesn't use PHP, this news doesn't affect you. Whoever built it, or your host, can confirm that.</p>
+
+<h2>Source</h2>
+<p>PHP, <a href="https://www.php.net/eol.php" target="_blank" rel="noopener noreferrer">unsupported versions</a> and <a href="https://www.php.net/news/2026-12-17-1/php-8-2-37-php-8-3-38-php-8-4-29-php-8-5-14-and-php-8-6-1-released" target="_blank" rel="noopener noreferrer">security release announcement</a>, December 17, 2026.</p>
+<p>Also: the <a href="https://www.php.net/news/2026-12-16-1/upcoming-critical-php-security-release" target="_blank" rel="noopener noreferrer">December 16 advance notice</a> and the <a href="https://www.php.net/ChangeLog-8.php" target="_blank" rel="noopener noreferrer">changelog</a>.</p>

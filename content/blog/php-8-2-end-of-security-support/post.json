@@ -1,0 +1,54 @@
+{
+  "slug": "php-8-2-end-of-security-support",
+  "tag": "WordPress",
+  "readTime": "3 min",
+  "publishedAt": "2027-01-01",
+  "source": {
+    "name": "PHP",
+    "url": "https://www.php.net/eol.php"
+  },
+  "linkedin": {
+    "lang": "es",
+    "text": "PHP 8.2 terminó su soporte de seguridad el 31 de diciembre. Si tu sitio en WordPress sigue en esa versión, ya no recibirá parches para los fallos que se descubran. Explicamos cómo saber cuál usas y en qué orden cambiarla."
+  },
+  "translations": {
+    "en": {
+      "title": "PHP 8.2 no longer gets security patches: how to check which version your site runs",
+      "excerpt": "Security support for PHP 8.2 ended on December 31, 2026, and patches for five versions came out on December 17. Here is how to check yours.",
+      "coverImageAlt": "Support timeline for PHP 8.2 to 8.6: the 8.2 bar ends in 2026 and the blue ones run on to 2030",
+      "faqs": [
+        {
+          "question": "Will my site stop working if it stays on PHP 8.2?",
+          "answer": "No. It keeps running, but it no longer gets security fixes from PHP."
+        },
+        {
+          "question": "Which version should I move to?",
+          "answer": "WordPress recommends 8.3 or higher. The newer the line, the longer it is supported, as long as your theme and plugins work with it."
+        },
+        {
+          "question": "Does updating WordPress also update PHP?",
+          "answer": "No. PHP is changed on your hosting, and your host decides which versions you can use."
+        }
+      ]
+    },
+    "es": {
+      "title": "PHP 8.2 ya no recibe parches de seguridad: cómo saber qué versión usa tu sitio",
+      "excerpt": "PHP 8.2 terminó su soporte de seguridad el 31 de diciembre de 2026, y el 17 salieron parches para cinco versiones. Así puedes revisar la de tu sitio.",
+      "coverImageAlt": "Línea de soporte de PHP 8.2 a 8.6: la barra de 8.2 termina en 2026 y las azules siguen hasta 2030",
+      "faqs": [
+        {
+          "question": "¿Mi sitio deja de funcionar por seguir en PHP 8.2?",
+          "answer": "No. Sigue funcionando, pero ya no recibe correcciones de seguridad de PHP."
+        },
+        {
+          "question": "¿A qué versión me paso?",
+          "answer": "WordPress recomienda 8.3 o superior. Entre más nueva la línea, más tiempo de soporte tiene, siempre que tu tema y tus plugins funcionen con ella."
+        },
+        {
+          "question": "¿Actualizar WordPress actualiza PHP?",
+          "answer": "No. PHP se cambia en el hosting, que es quien define qué versiones puedes usar."
+        }
+      ]
+    }
+  }
+}
