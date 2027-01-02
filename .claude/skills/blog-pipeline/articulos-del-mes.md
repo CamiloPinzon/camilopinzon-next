@@ -11,7 +11,7 @@ decidir cuál toca en la rotación. Todavía no se ha publicado ninguno.
 
 ## 2027-01
 
-- 2027-01-01 | php-8-2-end-of-security-support | PHP: fin del soporte de seguridad de PHP 8.2 (31 dic 2026), versiones de seguridad del 17 dic (8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1; gravedad máxima crítica, 15 correcciones con CVE), fechas de soporte de 8.3 a 8.6, cómo ver la versión en Salud del sitio y cambiarla; WordPress recomienda 8.3 o superior | Publicado en blog con `--skip-linkedin`; newsletter sin envíos (0 suscriptores activos). LinkedIn lo publica Camilo a mano (la validación del 2027-01-01 respondió 401 DISABLED_APPLICATION). Instagram del artículo: pendiente. Post de venta (Plan Cuidado) listo en `content/promos/php-8-2-plan-cuidado/`, sin publicar. No cubre: detalle de cada CVE.
+- 2027-01-01 | php-8-2-end-of-security-support | PHP: fin del soporte de seguridad de PHP 8.2 (31 dic 2026), versiones de seguridad del 17 dic (8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1; gravedad máxima crítica, 15 correcciones con CVE), fechas de soporte de 8.3 a 8.6, cómo ver la versión en Salud del sitio y cambiarla; WordPress recomienda 8.3 o superior | Publicado en blog con `--skip-linkedin`; newsletter sin envíos (0 suscriptores activos). LinkedIn lo publica Camilo a mano (la validación del 2027-01-01 respondió 401 DISABLED_APPLICATION). Instagram del artículo: publicado el 2027-01-01 (https://www.instagram.com/p/DhqIPJonE26/). Post de venta (Plan Cuidado) listo en `content/promos/php-8-2-plan-cuidado/`, sin publicar. No cubre: detalle de cada CVE.
 
 ## 2026-12
 
